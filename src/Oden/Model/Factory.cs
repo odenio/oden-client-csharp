@@ -46,13 +46,15 @@ namespace Oden.Model
         /// <param name="name">name.</param>
         /// <param name="secondaryName">secondaryName.</param>
         /// <param name="timezone">timezone.</param>
+        /// <param name="visible">Hidden factories are kept but not shown to users..</param>
         /// <param name="match">match.</param>
-        public Factory(Guid id = default, string name = default, string secondaryName = default, string timezone = default, Match? match = default)
+        public Factory(Guid id = default, string name = default, string secondaryName = default, string timezone = default, bool visible = default, Match? match = default)
         {
             this.Id = id;
             this.Name = name;
             this.SecondaryName = secondaryName;
             this.Timezone = timezone;
+            this.Visible = visible;
             this.Match = match;
         }
 
@@ -81,6 +83,27 @@ namespace Oden.Model
         public string Timezone { get; set; }
 
         /// <summary>
+        /// Gets or Sets OrganizationId
+        /// </summary>
+        [DataMember(Name = "organization_id", EmitDefaultValue = false)]
+        public Guid OrganizationId { get; private set; }
+
+        /// <summary>
+        /// Returns false as OrganizationId should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeOrganizationId()
+        {
+            return false;
+        }
+        /// <summary>
+        /// Hidden factories are kept but not shown to users.
+        /// </summary>
+        /// <value>Hidden factories are kept but not shown to users.</value>
+        [DataMember(Name = "visible", EmitDefaultValue = true)]
+        public bool Visible { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,6 +115,8 @@ namespace Oden.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  SecondaryName: ").Append(SecondaryName).Append("\n");
             sb.Append("  Timezone: ").Append(Timezone).Append("\n");
+            sb.Append("  OrganizationId: ").Append(OrganizationId).Append("\n");
+            sb.Append("  Visible: ").Append(Visible).Append("\n");
             sb.Append("  Match: ").Append(Match).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

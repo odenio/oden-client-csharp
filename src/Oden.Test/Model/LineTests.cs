@@ -92,6 +92,42 @@ namespace Oden.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Visible'
+        /// </summary>
+        [Fact]
+        public void VisibleTest()
+        {
+            // TODO unit test for the property 'Visible'
+        }
+
+        /// <summary>
+        /// Test the property 'WorkflowRuns'
+        /// </summary>
+        [Fact]
+        public void WorkflowRunsTest()
+        {
+            // TODO unit test for the property 'WorkflowRuns'
+        }
+
+        /// <summary>
+        /// Test the property 'WorkflowBatches'
+        /// </summary>
+        [Fact]
+        public void WorkflowBatchesTest()
+        {
+            // TODO unit test for the property 'WorkflowBatches'
+        }
+
+        /// <summary>
+        /// Test the property 'WorkflowStates'
+        /// </summary>
+        [Fact]
+        public void WorkflowStatesTest()
+        {
+            // TODO unit test for the property 'WorkflowStates'
+        }
+
+        /// <summary>
         /// Test the property 'Match'
         /// </summary>
         [Fact]

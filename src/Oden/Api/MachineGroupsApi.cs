@@ -29,6 +29,27 @@ namespace Oden.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Search devices
+        /// </summary>
+        /// <remarks>
+        /// Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <returns>List&lt;Device&gt;</returns>
+        List<Device> SearchDevices(SearchDevicesRequest searchDevicesRequest);
+
+        /// <summary>
+        /// Search devices
+        /// </summary>
+        /// <remarks>
+        /// Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <returns>ApiResponse of List&lt;Device&gt;</returns>
+        ApiResponse<List<Device>> SearchDevicesWithHttpInfo(SearchDevicesRequest searchDevicesRequest);
+        /// <summary>
         /// Search factories
         /// </summary>
         /// <remarks>
@@ -70,6 +91,111 @@ namespace Oden.Api
         /// <param name="line"></param>
         /// <returns>ApiResponse of List&lt;Line&gt;</returns>
         ApiResponse<List<Line>> SearchLinesWithHttpInfo(Line line);
+        /// <summary>
+        /// List the machines on a line
+        /// </summary>
+        /// <remarks>
+        /// Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <returns>List&lt;Machine&gt;</returns>
+        List<Machine> SearchMachines(SearchMachinesRequest searchMachinesRequest);
+
+        /// <summary>
+        /// List the machines on a line
+        /// </summary>
+        /// <remarks>
+        /// Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <returns>ApiResponse of List&lt;Machine&gt;</returns>
+        ApiResponse<List<Machine>> SearchMachinesWithHttpInfo(SearchMachinesRequest searchMachinesRequest);
+        /// <summary>
+        /// Create or update a device
+        /// </summary>
+        /// <remarks>
+        /// Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <returns>Device</returns>
+        Device SetDevice(SetDeviceRequest setDeviceRequest);
+
+        /// <summary>
+        /// Create or update a device
+        /// </summary>
+        /// <remarks>
+        /// Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <returns>ApiResponse of Device</returns>
+        ApiResponse<Device> SetDeviceWithHttpInfo(SetDeviceRequest setDeviceRequest);
+        /// <summary>
+        /// Create or update a factory
+        /// </summary>
+        /// <remarks>
+        /// **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <returns>Factory</returns>
+        Factory SetFactory(SetFactoryRequest setFactoryRequest);
+
+        /// <summary>
+        /// Create or update a factory
+        /// </summary>
+        /// <remarks>
+        /// **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <returns>ApiResponse of Factory</returns>
+        ApiResponse<Factory> SetFactoryWithHttpInfo(SetFactoryRequest setFactoryRequest);
+        /// <summary>
+        /// Create or update a production line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <returns>Line</returns>
+        Line SetLine(SetLineRequest setLineRequest);
+
+        /// <summary>
+        /// Create or update a production line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <returns>ApiResponse of Line</returns>
+        ApiResponse<Line> SetLineWithHttpInfo(SetLineRequest setLineRequest);
+        /// <summary>
+        /// Create or update a machine on a line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <returns>Machine</returns>
+        Machine SetMachine(SetMachineRequest setMachineRequest);
+
+        /// <summary>
+        /// Create or update a machine on a line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <returns>ApiResponse of Machine</returns>
+        ApiResponse<Machine> SetMachineWithHttpInfo(SetMachineRequest setMachineRequest);
         #endregion Synchronous Operations
     }
 
@@ -79,6 +205,29 @@ namespace Oden.Api
     public interface IMachineGroupsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Search devices
+        /// </summary>
+        /// <remarks>
+        /// Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;Device&gt;</returns>
+        System.Threading.Tasks.Task<List<Device>> SearchDevicesAsync(SearchDevicesRequest searchDevicesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Search devices
+        /// </summary>
+        /// <remarks>
+        /// Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;Device&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<Device>>> SearchDevicesWithHttpInfoAsync(SearchDevicesRequest searchDevicesRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search factories
         /// </summary>
@@ -125,6 +274,121 @@ namespace Oden.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Line&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<Line>>> SearchLinesWithHttpInfoAsync(Line line, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the machines on a line
+        /// </summary>
+        /// <remarks>
+        /// Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;Machine&gt;</returns>
+        System.Threading.Tasks.Task<List<Machine>> SearchMachinesAsync(SearchMachinesRequest searchMachinesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the machines on a line
+        /// </summary>
+        /// <remarks>
+        /// Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;Machine&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<Machine>>> SearchMachinesWithHttpInfoAsync(SearchMachinesRequest searchMachinesRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update a device
+        /// </summary>
+        /// <remarks>
+        /// Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Device</returns>
+        System.Threading.Tasks.Task<Device> SetDeviceAsync(SetDeviceRequest setDeviceRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a device
+        /// </summary>
+        /// <remarks>
+        /// Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Device)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Device>> SetDeviceWithHttpInfoAsync(SetDeviceRequest setDeviceRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update a factory
+        /// </summary>
+        /// <remarks>
+        /// **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Factory</returns>
+        System.Threading.Tasks.Task<Factory> SetFactoryAsync(SetFactoryRequest setFactoryRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a factory
+        /// </summary>
+        /// <remarks>
+        /// **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Factory)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Factory>> SetFactoryWithHttpInfoAsync(SetFactoryRequest setFactoryRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update a production line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Line</returns>
+        System.Threading.Tasks.Task<Line> SetLineAsync(SetLineRequest setLineRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a production line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Line)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Line>> SetLineWithHttpInfoAsync(SetLineRequest setLineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update a machine on a line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Machine</returns>
+        System.Threading.Tasks.Task<Machine> SetMachineAsync(SetMachineRequest setMachineRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a machine on a line
+        /// </summary>
+        /// <remarks>
+        /// Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Machine)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Machine>> SetMachineWithHttpInfoAsync(SetMachineRequest setMachineRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -336,6 +600,133 @@ namespace Oden.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Search devices Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <returns>List&lt;Device&gt;</returns>
+        public List<Device> SearchDevices(SearchDevicesRequest searchDevicesRequest)
+        {
+            Oden.Client.ApiResponse<List<Device>> localVarResponse = SearchDevicesWithHttpInfo(searchDevicesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search devices Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <returns>ApiResponse of List&lt;Device&gt;</returns>
+        public Oden.Client.ApiResponse<List<Device>> SearchDevicesWithHttpInfo(SearchDevicesRequest searchDevicesRequest)
+        {
+            // verify the required parameter 'searchDevicesRequest' is set
+            if (searchDevicesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchDevicesRequest' when calling MachineGroupsApi->SearchDevices");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchDevicesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<Device>>("/v2/device/search", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchDevices", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search devices Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;Device&gt;</returns>
+        public async System.Threading.Tasks.Task<List<Device>> SearchDevicesAsync(SearchDevicesRequest searchDevicesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<Device>> localVarResponse = await SearchDevicesWithHttpInfoAsync(searchDevicesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search devices Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchDevicesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;Device&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<Device>>> SearchDevicesWithHttpInfoAsync(SearchDevicesRequest searchDevicesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'searchDevicesRequest' is set
+            if (searchDevicesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchDevicesRequest' when calling MachineGroupsApi->SearchDevices");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchDevicesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<Device>>("/v2/device/search", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchDevices", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>
@@ -586,6 +977,641 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SearchLines", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the machines on a line Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <returns>List&lt;Machine&gt;</returns>
+        public List<Machine> SearchMachines(SearchMachinesRequest searchMachinesRequest)
+        {
+            Oden.Client.ApiResponse<List<Machine>> localVarResponse = SearchMachinesWithHttpInfo(searchMachinesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the machines on a line Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <returns>ApiResponse of List&lt;Machine&gt;</returns>
+        public Oden.Client.ApiResponse<List<Machine>> SearchMachinesWithHttpInfo(SearchMachinesRequest searchMachinesRequest)
+        {
+            // verify the required parameter 'searchMachinesRequest' is set
+            if (searchMachinesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchMachinesRequest' when calling MachineGroupsApi->SearchMachines");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchMachinesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<Machine>>("/v2/machine/search", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchMachines", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the machines on a line Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;Machine&gt;</returns>
+        public async System.Threading.Tasks.Task<List<Machine>> SearchMachinesAsync(SearchMachinesRequest searchMachinesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<Machine>> localVarResponse = await SearchMachinesWithHttpInfoAsync(searchMachinesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the machines on a line Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMachinesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;Machine&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<Machine>>> SearchMachinesWithHttpInfoAsync(SearchMachinesRequest searchMachinesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'searchMachinesRequest' is set
+            if (searchMachinesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchMachinesRequest' when calling MachineGroupsApi->SearchMachines");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchMachinesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<Machine>>("/v2/machine/search", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchMachines", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a device Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <returns>Device</returns>
+        public Device SetDevice(SetDeviceRequest setDeviceRequest)
+        {
+            Oden.Client.ApiResponse<Device> localVarResponse = SetDeviceWithHttpInfo(setDeviceRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a device Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <returns>ApiResponse of Device</returns>
+        public Oden.Client.ApiResponse<Device> SetDeviceWithHttpInfo(SetDeviceRequest setDeviceRequest)
+        {
+            // verify the required parameter 'setDeviceRequest' is set
+            if (setDeviceRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setDeviceRequest' when calling MachineGroupsApi->SetDevice");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setDeviceRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Device>("/v2/device/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetDevice", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a device Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Device</returns>
+        public async System.Threading.Tasks.Task<Device> SetDeviceAsync(SetDeviceRequest setDeviceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<Device> localVarResponse = await SetDeviceWithHttpInfoAsync(setDeviceRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a device Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setDeviceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Device)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Device>> SetDeviceWithHttpInfoAsync(SetDeviceRequest setDeviceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setDeviceRequest' is set
+            if (setDeviceRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setDeviceRequest' when calling MachineGroupsApi->SetDevice");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setDeviceRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Device>("/v2/device/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetDevice", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a factory **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <returns>Factory</returns>
+        public Factory SetFactory(SetFactoryRequest setFactoryRequest)
+        {
+            Oden.Client.ApiResponse<Factory> localVarResponse = SetFactoryWithHttpInfo(setFactoryRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a factory **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <returns>ApiResponse of Factory</returns>
+        public Oden.Client.ApiResponse<Factory> SetFactoryWithHttpInfo(SetFactoryRequest setFactoryRequest)
+        {
+            // verify the required parameter 'setFactoryRequest' is set
+            if (setFactoryRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setFactoryRequest' when calling MachineGroupsApi->SetFactory");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setFactoryRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Factory>("/v2/factory/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetFactory", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a factory **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Factory</returns>
+        public async System.Threading.Tasks.Task<Factory> SetFactoryAsync(SetFactoryRequest setFactoryRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<Factory> localVarResponse = await SetFactoryWithHttpInfoAsync(setFactoryRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a factory **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setFactoryRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Factory)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Factory>> SetFactoryWithHttpInfoAsync(SetFactoryRequest setFactoryRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setFactoryRequest' is set
+            if (setFactoryRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setFactoryRequest' when calling MachineGroupsApi->SetFactory");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setFactoryRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Factory>("/v2/factory/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetFactory", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a production line Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <returns>Line</returns>
+        public Line SetLine(SetLineRequest setLineRequest)
+        {
+            Oden.Client.ApiResponse<Line> localVarResponse = SetLineWithHttpInfo(setLineRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a production line Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <returns>ApiResponse of Line</returns>
+        public Oden.Client.ApiResponse<Line> SetLineWithHttpInfo(SetLineRequest setLineRequest)
+        {
+            // verify the required parameter 'setLineRequest' is set
+            if (setLineRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setLineRequest' when calling MachineGroupsApi->SetLine");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setLineRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Line>("/v2/line/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetLine", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a production line Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Line</returns>
+        public async System.Threading.Tasks.Task<Line> SetLineAsync(SetLineRequest setLineRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<Line> localVarResponse = await SetLineWithHttpInfoAsync(setLineRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a production line Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setLineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Line)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Line>> SetLineWithHttpInfoAsync(SetLineRequest setLineRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setLineRequest' is set
+            if (setLineRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setLineRequest' when calling MachineGroupsApi->SetLine");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setLineRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Line>("/v2/line/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetLine", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a machine on a line Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <returns>Machine</returns>
+        public Machine SetMachine(SetMachineRequest setMachineRequest)
+        {
+            Oden.Client.ApiResponse<Machine> localVarResponse = SetMachineWithHttpInfo(setMachineRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a machine on a line Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <returns>ApiResponse of Machine</returns>
+        public Oden.Client.ApiResponse<Machine> SetMachineWithHttpInfo(SetMachineRequest setMachineRequest)
+        {
+            // verify the required parameter 'setMachineRequest' is set
+            if (setMachineRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMachineRequest' when calling MachineGroupsApi->SetMachine");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMachineRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Machine>("/v2/machine/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMachine", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a machine on a line Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Machine</returns>
+        public async System.Threading.Tasks.Task<Machine> SetMachineAsync(SetMachineRequest setMachineRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<Machine> localVarResponse = await SetMachineWithHttpInfoAsync(setMachineRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a machine on a line Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMachineRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Machine)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Machine>> SetMachineWithHttpInfoAsync(SetMachineRequest setMachineRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setMachineRequest' is set
+            if (setMachineRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMachineRequest' when calling MachineGroupsApi->SetMachine");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMachineRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Machine>("/v2/machine/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMachine", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

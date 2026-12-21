@@ -288,6 +288,555 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/factory/set:
+    post:
+      description: |
+        **Create** (no `id`): requires an Oden admin token. `name` and `timezone`
+        (an IANA zone such as `America/New_York`) are required; `visible`
+        defaults to true. The factory is created in your organization, or in
+        `organization_id` when given. A factory with the same `name` already in
+        that organization is a 409 naming the existing id, so a retried create
+        never makes a duplicate.
+
+        **Update** (with `id`): requires an organization admin of the factory's
+        organization (or an Oden admin) with write access to the factory. Fields
+        you omit keep their current value; send `secondary_name: ""` to clear it.
+        A factory never changes organization: `organization_id`, if sent on
+        update, must equal the factory's current organization.
+
+        Set `visible: false` to hide a factory instead of deleting it.
+      operationId: set_factory
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a factory
+                value:
+                  name: Factory A
+                  timezone: America/New_York
+              Rename:
+                summary: Rename a factory and set its secondary name
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  name: Factory A (North)
+                  secondary_name: FAC-A
+              Hide:
+                summary: Hide a factory
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  visible: false
+            schema:
+              $ref: "#/components/schemas/set_factory_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Factory"
+          description: The factory after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a factory
+      tags:
+      - Machine Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/line/set:
+    post:
+      description: |
+        Requires an organization admin token (or an Oden admin).
+
+        **Create** (no `id`): `name` and `factory` (by `id`, or by `name` within
+        your organization) are required. The factory must belong to your
+        organization and you need write access to it. `visible` defaults to
+        true and each workflow (`workflow_runs`, `workflow_batches`,
+        `workflow_states`) defaults to `off`. A line with the same `name`
+        already in that factory is a 409 naming the existing id.
+
+        **Update** (with `id`): you need write access to the line. Fields you
+        omit keep their current value; send `secondary_name: ""` to clear it.
+        Sending a different `factory` moves the line, which is only allowed to
+        another factory of the same organization; a line never changes
+        organization.
+
+        Workflows: `auto` lets Oden's workflows create the intervals, `manual`
+        means they are entered by hand or through the API, `off` disables them.
+      operationId: set_line
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a line in a factory
+                value:
+                  name: Line 01
+                  factory:
+                    name: Factory A
+                  workflow_runs: manual
+              Update workflows:
+                summary: Turn on automatic states for a line
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  workflow_states: auto
+              Hide:
+                summary: Hide a line
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  visible: false
+            schema:
+              $ref: "#/components/schemas/set_line_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Line"
+          description: The line after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a production line
+      tags:
+      - Machine Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/machine/search:
+    post:
+      description: |
+        Returns the machines on `line` (required; by `id`, or by `name` and
+        `factory`), each with the device it reads from. Filter by machine `id`
+        or `name`; omit both to list all. Requires read access to the line.
+      operationId: search_machines
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All machines on a line:
+                summary: List every machine on a line
+                value:
+                  line:
+                    name: Line 01
+                    factory:
+                      name: Factory A
+              By name:
+                summary: One machine by name
+                value:
+                  line:
+                    id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  name: Extruder
+            schema:
+              $ref: "#/components/schemas/search_machines_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Machine"
+                type: array
+          description: The matching machines; an empty list when none match.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List the machines on a line
+      tags:
+      - Machine Groups
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/machine/set:
+    post:
+      description: |
+        Requires an organization admin token (or an Oden admin) and write
+        access to `line`, which is required (by `id`, or by `name` and
+        `factory`).
+
+        `device` (by `id`, or by `display_name` within the line's factory) is
+        the device the machine reads from; it must be in the same factory as
+        the line.
+
+        **Create** (no `id`): `name` and `device` are required. A machine with
+        the same `name` already on the line is a 409 naming the existing id.
+
+        **Update** (with `id`): the machine must belong to the same
+        organization as `line`. Omitted `name` and `device` keep their current
+        value. If `line` differs from the machine's current line the machine
+        moves there, which also needs write access to the current line.
+        Switching to a device with a different tag schema is refused.
+      operationId: set_machine
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a machine and map it to a device
+                value:
+                  line:
+                    name: Line 01
+                    factory:
+                      name: Factory A
+                  name: Extruder
+                  device:
+                    display_name: Factory A Kepware
+              Remap:
+                summary: Map an existing machine to another device
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  line:
+                    id: 9b2f0c1e-5a37-4c6e-8f3b-2d1e7a6c4b10
+                  device:
+                    id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            schema:
+              $ref: "#/components/schemas/set_machine_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Machine"
+          description: The machine after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a machine on a line
+      tags:
+      - Machine Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/device/search:
+    post:
+      description: |
+        Returns devices (the data sources machines read tags from) in your
+        organization. Filter by `id`, by `factory` (by `id` or `name`), or by
+        `display_name`; omit all to list every device you can read. Devices in
+        factories you cannot read are left out of an unfiltered listing.
+      operationId: search_devices
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All devices in a factory:
+                summary: List the devices of a factory
+                value:
+                  factory:
+                    name: Factory A
+              By id:
+                summary: One device by id
+                value:
+                  id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            schema:
+              $ref: "#/components/schemas/search_devices_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Device"
+                type: array
+          description: The matching devices; an empty list when none match.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search devices
+      tags:
+      - Machine Groups
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/device/set:
+    post:
+      description: |
+        Requires an Oden admin token. Writes the device record and its
+        configuration file; it does not provision cloud resources.
+
+        **Create** (no `id`): `factory` (by `id` or `name`) and `display_name`
+        are required. `customer_slug` and `site_slug` default to the
+        organization and factory names. A device with the same `display_name`
+        already in the factory is a 409 naming the existing id.
+
+        **Update** (with `id`): omitted, empty or zero fields keep their current
+        value, so `edge_address`, `port` and `batch_size` cannot be cleared.
+        A device never changes factory (`factory`, if sent, must be its
+        current factory) and its slugs cannot be changed.
+      operationId: set_device
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a device in a factory
+                value:
+                  factory:
+                    name: Factory A
+                  display_name: Factory A Kepware
+                  edge_address: 10.0.0.12
+                  port: 49320
+                  batch_size: 100
+              Rename:
+                summary: Rename a device
+                value:
+                  id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+                  display_name: Factory A Ignition
+            schema:
+              $ref: "#/components/schemas/set_device_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Device"
+          description: The device after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a device
+      tags:
+      - Machine Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
   /v2/metric_group/search:
     post:
       description: |
@@ -4447,6 +4996,8 @@ components:
         name: name
         secondary_name: secondary_name
         timezone: timezone
+        organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        visible: true
         match: unique
       properties:
         id:
@@ -4459,6 +5010,13 @@ components:
           type: string
         timezone:
           type: string
+        organization_id:
+          format: uuid
+          readOnly: true
+          type: string
+        visible:
+          description: Hidden factories are kept but not shown to users.
+          type: boolean
         match:
           $ref: "#/components/schemas/Match"
       type: object
@@ -4473,7 +5031,13 @@ components:
           name: name
           secondary_name: secondary_name
           timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
           match: unique
+        visible: true
+        workflow_runs: "false"
+        workflow_batches: null
+        workflow_states: null
         match: null
       properties:
         id:
@@ -4485,8 +5049,123 @@ components:
           type: string
         factory:
           $ref: "#/components/schemas/Factory"
+        visible:
+          description: Hidden lines are kept but not shown to users.
+          type: boolean
+        workflow_runs:
+          $ref: "#/components/schemas/WorkflowMode"
+        workflow_batches:
+          $ref: "#/components/schemas/WorkflowMode"
+        workflow_states:
+          $ref: "#/components/schemas/WorkflowMode"
         match:
           $ref: "#/components/schemas/Match"
+      type: object
+    WorkflowMode:
+      description: |
+        How intervals of a kind are created on a line: `auto` by Oden's
+        workflows, `manual` by hand or through the API, `off` not at all.
+      enum:
+      - "false"
+      - auto
+      - manual
+      type: string
+    Machine:
+      description: A machine on a line and the device it reads its tags from.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        device:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          display_name: display_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          edge_address: edge_address
+          port: 5248
+          batch_size: 1294386358
+          customer_slug: customer_slug
+          site_slug: site_slug
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          type: string
+        line:
+          $ref: "#/components/schemas/Line"
+        device:
+          $ref: "#/components/schemas/Device"
+      type: object
+    Device:
+      description: |
+        A device: the data source in a factory that machines read tags from.
+        When referenced from another entity, identify it by `id` or by `display_name`.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        display_name: display_name
+        factory:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
+          match: unique
+        edge_address: edge_address
+        port: 5248
+        batch_size: 1294386358
+        customer_slug: customer_slug
+        site_slug: site_slug
+      properties:
+        id:
+          format: uuid
+          type: string
+        display_name:
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
+        edge_address:
+          type: string
+        port:
+          format: int64
+          maximum: 65535
+          minimum: 0
+          type: integer
+        batch_size:
+          format: int64
+          maximum: 2147483647
+          minimum: 0
+          type: integer
+        customer_slug:
+          readOnly: true
+          type: string
+        site_slug:
+          readOnly: true
+          type: string
       type: object
     Product:
       description: An entity representing a product
@@ -4520,7 +5199,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         match: unique
       properties:
@@ -4611,7 +5296,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         target_value: 0.8008281904610115
         lsl: 6.027456183070403
@@ -4655,7 +5346,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         start_time: 2000-01-23T04:56:07.000+00:00
         end_time: 2000-01-23T04:56:07.000+00:00
@@ -4802,7 +5499,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
@@ -4812,7 +5515,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         category:
           id: 6
@@ -4846,7 +5555,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
       properties:
         id:
@@ -4873,7 +5588,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
@@ -4883,7 +5604,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         category:
           id: 6
@@ -4924,7 +5651,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         intervals:
         - id: id
@@ -4942,7 +5675,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00
@@ -4965,7 +5704,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00
@@ -4999,7 +5744,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         intervals:
         - id: id
@@ -5017,7 +5768,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00
@@ -5040,7 +5797,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00
@@ -5074,7 +5837,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         start_time: 2000-01-23T04:56:07.000+00:00
         end_time: 2000-01-23T04:56:07.000+00:00
@@ -5233,7 +6002,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00
@@ -5248,6 +6023,8 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
           schema: schema
           description: description
@@ -5279,6 +6056,8 @@ components:
           name: name
           secondary_name: secondary_name
           timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
           match: unique
         schema: schema
         description: description
@@ -5461,7 +6240,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         machine:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -5789,7 +6574,13 @@ components:
             name: name
             secondary_name: secondary_name
             timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
             match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
           match: null
         started_at: 2000-01-23T04:56:07.000+00:00
         completed_at: 2000-01-23T04:56:07.000+00:00
@@ -5892,6 +6683,126 @@ components:
       - error
       - id
       - retryable
+      type: object
+    set_factory_request:
+      description: |
+        Create (omit `id`; `name` and `timezone` required; Oden admins only) or
+        update (with `id`; omitted fields are preserved) a factory.
+      properties:
+        id:
+          format: uuid
+          type: string
+        organization_id:
+          description: |
+            Create only, Oden admins: the organization to create the factory in.
+            Defaults to your own. On update it must match the factory's organization.
+          format: uuid
+          type: string
+        name:
+          type: string
+        secondary_name:
+          type: string
+        timezone:
+          description: "IANA time zone, e.g. America/New_York"
+          type: string
+        visible:
+          default: true
+          type: boolean
+      type: object
+    set_line_request:
+      description: |
+        Create (omit `id`; `name` and `factory` required) or update (with `id`;
+        omitted fields are preserved) a line.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        secondary_name:
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
+        visible:
+          default: true
+          type: boolean
+        workflow_runs:
+          $ref: "#/components/schemas/WorkflowMode"
+        workflow_batches:
+          $ref: "#/components/schemas/WorkflowMode"
+        workflow_states:
+          $ref: "#/components/schemas/WorkflowMode"
+      type: object
+    search_machines_request:
+      description: Filters for a machine search. `line` is required.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+      required:
+      - line
+      type: object
+    set_machine_request:
+      description: |
+        Create (omit `id`; `name` and `device` required) or update (with `id`;
+        omitted fields are preserved) a machine on `line`.
+      properties:
+        id:
+          format: uuid
+          type: string
+        line:
+          $ref: "#/components/schemas/Line"
+        name:
+          type: string
+        device:
+          $ref: "#/components/schemas/Device"
+      required:
+      - line
+      type: object
+    search_devices_request:
+      description: Filters for a device search. Omit all to list every device you
+        can read.
+      properties:
+        id:
+          format: uuid
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
+        display_name:
+          type: string
+      type: object
+    set_device_request:
+      description: |
+        Create (omit `id`; `factory` and `display_name` required) or update
+        (with `id`; omitted, empty or zero fields are preserved) a device.
+      properties:
+        id:
+          format: uuid
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
+        display_name:
+          type: string
+        edge_address:
+          type: string
+        port:
+          format: int64
+          minimum: 0
+          type: integer
+        batch_size:
+          format: int64
+          minimum: 0
+          type: integer
+        customer_slug:
+          description: Create only. Defaults to the organization name.
+          type: string
+        site_slug:
+          description: Create only. Defaults to the factory name.
+          type: string
       type: object
     set_metric_group_request:
       description: |
@@ -6138,7 +7049,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00
@@ -6161,7 +7078,13 @@ components:
               name: name
               secondary_name: secondary_name
               timezone: timezone
+              organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+              visible: true
               match: unique
+            visible: true
+            workflow_runs: "false"
+            workflow_batches: null
+            workflow_states: null
             match: null
           start_time: 2000-01-23T04:56:07.000+00:00
           end_time: 2000-01-23T04:56:07.000+00:00

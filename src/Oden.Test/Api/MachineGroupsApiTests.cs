@@ -55,6 +55,18 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test SearchDevices
+        /// </summary>
+        [Fact]
+        public void SearchDevicesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchDevicesRequest searchDevicesRequest = null;
+            //var response = instance.SearchDevices(searchDevicesRequest);
+            //Assert.IsType<List<Device>>(response);
+        }
+
+        /// <summary>
         /// Test SearchFactories
         /// </summary>
         [Fact]
@@ -76,6 +88,66 @@ namespace Oden.Test.Api
             //Line line = null;
             //var response = instance.SearchLines(line);
             //Assert.IsType<List<Line>>(response);
+        }
+
+        /// <summary>
+        /// Test SearchMachines
+        /// </summary>
+        [Fact]
+        public void SearchMachinesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchMachinesRequest searchMachinesRequest = null;
+            //var response = instance.SearchMachines(searchMachinesRequest);
+            //Assert.IsType<List<Machine>>(response);
+        }
+
+        /// <summary>
+        /// Test SetDevice
+        /// </summary>
+        [Fact]
+        public void SetDeviceTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetDeviceRequest setDeviceRequest = null;
+            //var response = instance.SetDevice(setDeviceRequest);
+            //Assert.IsType<Device>(response);
+        }
+
+        /// <summary>
+        /// Test SetFactory
+        /// </summary>
+        [Fact]
+        public void SetFactoryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetFactoryRequest setFactoryRequest = null;
+            //var response = instance.SetFactory(setFactoryRequest);
+            //Assert.IsType<Factory>(response);
+        }
+
+        /// <summary>
+        /// Test SetLine
+        /// </summary>
+        [Fact]
+        public void SetLineTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetLineRequest setLineRequest = null;
+            //var response = instance.SetLine(setLineRequest);
+            //Assert.IsType<Line>(response);
+        }
+
+        /// <summary>
+        /// Test SetMachine
+        /// </summary>
+        [Fact]
+        public void SetMachineTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetMachineRequest setMachineRequest = null;
+            //var response = instance.SetMachine(setMachineRequest);
+            //Assert.IsType<Machine>(response);
         }
     }
 }

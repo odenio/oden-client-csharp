@@ -35,6 +35,24 @@ namespace Oden.Model
     {
 
         /// <summary>
+        /// Gets or Sets WorkflowRuns
+        /// </summary>
+        [DataMember(Name = "workflow_runs", EmitDefaultValue = false)]
+        public WorkflowMode? WorkflowRuns { get; set; }
+
+        /// <summary>
+        /// Gets or Sets WorkflowBatches
+        /// </summary>
+        [DataMember(Name = "workflow_batches", EmitDefaultValue = false)]
+        public WorkflowMode? WorkflowBatches { get; set; }
+
+        /// <summary>
+        /// Gets or Sets WorkflowStates
+        /// </summary>
+        [DataMember(Name = "workflow_states", EmitDefaultValue = false)]
+        public WorkflowMode? WorkflowStates { get; set; }
+
+        /// <summary>
         /// Gets or Sets Match
         /// </summary>
         [DataMember(Name = "match", EmitDefaultValue = false)]
@@ -46,13 +64,21 @@ namespace Oden.Model
         /// <param name="name">name.</param>
         /// <param name="secondaryName">secondaryName.</param>
         /// <param name="factory">factory.</param>
+        /// <param name="visible">Hidden lines are kept but not shown to users..</param>
+        /// <param name="workflowRuns">workflowRuns.</param>
+        /// <param name="workflowBatches">workflowBatches.</param>
+        /// <param name="workflowStates">workflowStates.</param>
         /// <param name="match">match.</param>
-        public Line(Guid id = default, string name = default, string secondaryName = default, Factory factory = default, Match? match = default)
+        public Line(Guid id = default, string name = default, string secondaryName = default, Factory factory = default, bool visible = default, WorkflowMode? workflowRuns = default, WorkflowMode? workflowBatches = default, WorkflowMode? workflowStates = default, Match? match = default)
         {
             this.Id = id;
             this.Name = name;
             this.SecondaryName = secondaryName;
             this.Factory = factory;
+            this.Visible = visible;
+            this.WorkflowRuns = workflowRuns;
+            this.WorkflowBatches = workflowBatches;
+            this.WorkflowStates = workflowStates;
             this.Match = match;
         }
 
@@ -81,6 +107,13 @@ namespace Oden.Model
         public Factory Factory { get; set; }
 
         /// <summary>
+        /// Hidden lines are kept but not shown to users.
+        /// </summary>
+        /// <value>Hidden lines are kept but not shown to users.</value>
+        [DataMember(Name = "visible", EmitDefaultValue = true)]
+        public bool Visible { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,6 +125,10 @@ namespace Oden.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  SecondaryName: ").Append(SecondaryName).Append("\n");
             sb.Append("  Factory: ").Append(Factory).Append("\n");
+            sb.Append("  Visible: ").Append(Visible).Append("\n");
+            sb.Append("  WorkflowRuns: ").Append(WorkflowRuns).Append("\n");
+            sb.Append("  WorkflowBatches: ").Append(WorkflowBatches).Append("\n");
+            sb.Append("  WorkflowStates: ").Append(WorkflowStates).Append("\n");
             sb.Append("  Match: ").Append(Match).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

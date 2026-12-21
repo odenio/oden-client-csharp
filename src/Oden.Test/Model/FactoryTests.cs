@@ -92,6 +92,24 @@ namespace Oden.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'OrganizationId'
+        /// </summary>
+        [Fact]
+        public void OrganizationIdTest()
+        {
+            // TODO unit test for the property 'OrganizationId'
+        }
+
+        /// <summary>
+        /// Test the property 'Visible'
+        /// </summary>
+        [Fact]
+        public void VisibleTest()
+        {
+            // TODO unit test for the property 'Visible'
+        }
+
+        /// <summary>
         /// Test the property 'Match'
         /// </summary>
         [Fact]

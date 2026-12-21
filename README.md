@@ -238,8 +238,14 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**SetInterval**](docs/IntervalsApi.md#setinterval) | **POST** /v2/interval/set | Create or update an interval
 *IntervalsApi* | [**SetIntervalType**](docs/IntervalsApi.md#setintervaltype) | **POST** /v2/interval_type/set | Create or update a custom interval type
 *IntervalsApi* | [**UpdateInterval**](docs/IntervalsApi.md#updateinterval) | **POST** /v2/interval/update | Update an interval
+*MachineGroupsApi* | [**SearchDevices**](docs/MachineGroupsApi.md#searchdevices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**SearchFactories**](docs/MachineGroupsApi.md#searchfactories) | **POST** /v2/factory/search | Search factories
 *MachineGroupsApi* | [**SearchLines**](docs/MachineGroupsApi.md#searchlines) | **POST** /v2/line/search | Search production lines
+*MachineGroupsApi* | [**SearchMachines**](docs/MachineGroupsApi.md#searchmachines) | **POST** /v2/machine/search | List the machines on a line
+*MachineGroupsApi* | [**SetDevice**](docs/MachineGroupsApi.md#setdevice) | **POST** /v2/device/set | Create or update a device
+*MachineGroupsApi* | [**SetFactory**](docs/MachineGroupsApi.md#setfactory) | **POST** /v2/factory/set | Create or update a factory
+*MachineGroupsApi* | [**SetLine**](docs/MachineGroupsApi.md#setline) | **POST** /v2/line/set | Create or update a production line
+*MachineGroupsApi* | [**SetMachine**](docs/MachineGroupsApi.md#setmachine) | **POST** /v2/machine/set | Create or update a machine on a line
 *MaintenanceWorkOrdersApi* | [**DeleteMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#deletemaintenanceworkorder) | **POST** /v2/maintenance_work_order/delete | Delete a maintenance work order
 *MaintenanceWorkOrdersApi* | [**SearchMaintenanceWorkOrders**](docs/MaintenanceWorkOrdersApi.md#searchmaintenanceworkorders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**SetMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#setmaintenanceworkorder) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
@@ -298,6 +304,7 @@ Class | Method | HTTP request | Description
  - [Model.DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
  - [Model.DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [Model.DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [Model.Device](docs/Device.md)
  - [Model.Factory](docs/Factory.md)
  - [Model.GenericError](docs/GenericError.md)
  - [Model.Interval](docs/Interval.md)
@@ -308,6 +315,7 @@ Class | Method | HTTP request | Description
  - [Model.IntervalType](docs/IntervalType.md)
  - [Model.IntervalTypeSet](docs/IntervalTypeSet.md)
  - [Model.Line](docs/Line.md)
+ - [Model.Machine](docs/Machine.md)
  - [Model.MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Model.Match](docs/Match.md)
  - [Model.Metric](docs/Metric.md)
@@ -325,13 +333,19 @@ Class | Method | HTTP request | Description
  - [Model.RunMetadata](docs/RunMetadata.md)
  - [Model.ScrapYieldData](docs/ScrapYieldData.md)
  - [Model.ScrapYieldSchema](docs/ScrapYieldSchema.md)
+ - [Model.SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [Model.SearchLines400Response](docs/SearchLines400Response.md)
  - [Model.SearchLines409Response](docs/SearchLines409Response.md)
  - [Model.SearchLines500Response](docs/SearchLines500Response.md)
+ - [Model.SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [Model.SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [Model.SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [Model.SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [Model.SetDeviceRequest](docs/SetDeviceRequest.md)
+ - [Model.SetFactoryRequest](docs/SetFactoryRequest.md)
+ - [Model.SetLineRequest](docs/SetLineRequest.md)
+ - [Model.SetMachineRequest](docs/SetMachineRequest.md)
  - [Model.SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
  - [Model.SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
  - [Model.SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
@@ -350,6 +364,7 @@ Class | Method | HTTP request | Description
  - [Model.StateReasonSet](docs/StateReasonSet.md)
  - [Model.Target](docs/Target.md)
  - [Model.Unit](docs/Unit.md)
+ - [Model.WorkflowMode](docs/WorkflowMode.md)
 
 
 <a id="documentation-for-authorization"></a>
