@@ -4334,6 +4334,411 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/interval_type_line_workflows/search:
+    post:
+      description: |
+        List the per-line workflow (`AUTO`, `MANUAL`, or `OFF`) configured for custom interval types.
+
+        Scope the search with either `lines` (one or more lines, by id or by name plus factory) or `factory`
+        (every line in that factory). One of the two is required. Add `interval_type` (id or name, as returned
+        by `search_interval_types`) to only return workflows of that type.
+
+        Only lines that have a workflow configured are returned; a line with no entry has no workflow for that
+        type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.
+
+        Requires read permission on every requested line (or on the factory).
+      operationId: search_interval_type_line_workflows
+      requestBody:
+        content:
+          application/json:
+            examples:
+              One type on a line:
+                summary: Workflow of one interval type on one line
+                value:
+                  interval_type:
+                    name: scrap
+                  lines:
+                  - id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+              Every type in a factory:
+                summary: All custom interval type workflows in a factory
+                value:
+                  factory:
+                    name: Plant 1
+            schema:
+              $ref: "#/components/schemas/search_interval_type_line_workflows_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/IntervalTypeLineWorkflow"
+                type: array
+          description: The configured workflows.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search per-line workflows of custom interval types
+      tags:
+      - Intervals
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/interval_type_line_workflows/set:
+    post:
+      description: |
+        Set the workflow of one custom interval type on one or more lines. `interval_type` (id or name) and
+        `workflows` (at least one `{line, workflow_type}` entry) are required.
+
+        `workflow_type` is the desired state on that line:
+        - `AUTO`: intervals of this type are generated automatically (from a mapped metric; see
+          `set_metric_interval_type_mapping`).
+        - `MANUAL`: intervals are entered by operators.
+        - `OFF`: the type is disabled on the line but its workflow row is kept.
+        - `NONE`: remove the workflow from the line entirely.
+
+        Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed.
+        A line may appear only once. If the interval type has never been used on a line's factory, it is
+        registered on that factory first (that requires the type to already be registered on another factory of
+        the organization; types that exist only through `set_interval_type` cannot be configured per line yet
+        and return 400). All changes are applied in one transaction.
+
+        Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write
+        permission on every listed line. Returns one entry per requested line, in request order, with the
+        resulting workflow (`NONE` for removed).
+      operationId: set_interval_type_line_workflows
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Enable on two lines:
+                summary: Turn a type on automatically for two lines
+                value:
+                  interval_type:
+                    name: scrap
+                  workflows:
+                  - line:
+                      id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                    workflow_type: AUTO
+                  - line:
+                      name: Line 2
+                      factory:
+                        name: Plant 1
+                    workflow_type: MANUAL
+              Turn off and remove:
+                summary: Disable on one line and remove from another
+                value:
+                  interval_type:
+                    id: 7d3f0c4e-8a3b-4d4f-9a59-1f3d1c2b9e10
+                  workflows:
+                  - line:
+                      id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                    workflow_type: "OFF"
+                  - line:
+                      id: 0b6f7a52-9d2c-4f4e-8a8e-6f9d5f0d2a11
+                    workflow_type: NONE
+            schema:
+              $ref: "#/components/schemas/set_interval_type_line_workflows_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/IntervalTypeLineWorkflow"
+                type: array
+          description: The resulting workflow on every requested line.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Set per-line workflows of a custom interval type
+      tags:
+      - Intervals
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/metric_interval_type_mapping/search:
+    post:
+      description: |
+        List the metrics that feed custom interval types. A mapped metric's values become intervals of the
+        mapped type on the metric's line (when the type's workflow on that line is `AUTO`).
+
+        Scope the search with `metric_id`, `lines`, or `factory`; at least one is required. Add `interval_type`
+        (id or name) to only return mappings to that type. Each result includes the type's current workflow on
+        the metric's line (`NONE` if there is none, in which case the mapping produces no intervals).
+
+        Requires read permission on the lines (or factory) searched.
+      operationId: search_metric_interval_type_mappings
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By metric:
+                summary: What type does a metric feed
+                value:
+                  metric_id: 9a1c7e0e-3f55-4b8e-9d6f-2c4b8f1e7a20
+              By type in a factory:
+                summary: Which metrics feed a type in a factory
+                value:
+                  factory:
+                    name: Plant 1
+                  interval_type:
+                    name: scrap
+            schema:
+              $ref: "#/components/schemas/search_metric_interval_type_mappings_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/MetricIntervalTypeMapping"
+                type: array
+          description: The matching mappings.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search metric to custom interval type mappings
+      tags:
+      - Intervals
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/metric_interval_type_mapping/set:
+    post:
+      description: |
+        Make a metric feed a custom interval type on the metric's line. `metric_id` and `interval_type`
+        (id or name) are required. A metric feeds at most one type: mapping it again to a different type
+        replaces the previous mapping, and mapping it to the type it already feeds changes nothing.
+
+        Because a mapping only produces intervals when the type's workflow on the line is `AUTO`, this also sets
+        that workflow to `AUTO` on the metric's line (creating it, or switching it from `MANUAL`/`OFF`). The
+        workflow of a previously mapped type is left as it was. If the type has never been used on the line's
+        factory it is registered there first (same rule as `set_interval_type_line_workflows`). All changes are
+        applied in one transaction.
+
+        Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to
+        the caller's organization. Requires an organization admin and write permission on the metric's line.
+      operationId: set_metric_interval_type_mapping
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Map by type name:
+                summary: Map a metric to the scrap type
+                value:
+                  metric_id: 9a1c7e0e-3f55-4b8e-9d6f-2c4b8f1e7a20
+                  interval_type:
+                    name: scrap
+            schema:
+              $ref: "#/components/schemas/set_metric_interval_type_mapping_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricIntervalTypeMapping"
+          description: The mapping after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Map a metric to a custom interval type
+      tags:
+      - Intervals
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/metric_interval_type_mapping/delete:
+    post:
+      description: |
+        Stop a metric from feeding its custom interval type. `metric_id` is required; returns 404 if the metric
+        has no mapping.
+
+        If no other metric on the same line still feeds that type, the type's workflow on the line is removed
+        too (it would no longer produce intervals); otherwise it is kept. The response's `workflow_type` is the
+        workflow left on the line (`NONE` when removed). Requires an organization admin and write permission on
+        the metric's line.
+      operationId: delete_metric_interval_type_mapping
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Unmap a metric:
+                summary: Unmap a metric
+                value:
+                  metric_id: 9a1c7e0e-3f55-4b8e-9d6f-2c4b8f1e7a20
+            schema:
+              $ref: "#/components/schemas/delete_metric_interval_type_mapping_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricIntervalTypeMapping"
+          description: The removed mapping.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Unmap a metric from its custom interval type
+      tags:
+      - Intervals
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/state_category/search:
     post:
       description: |
@@ -6298,6 +6703,96 @@ components:
             type: string
           nullable: true
           type: array
+      type: object
+    IntervalTypeWorkflowType:
+      description: |
+        How a custom interval type behaves on a line: `AUTO` (generated, e.g. from a mapped metric), `MANUAL`
+        (entered by operators), `OFF` (disabled, row kept), or `NONE` (no workflow configured; in a set request,
+        removes it).
+      enum:
+      - AUTO
+      - MANUAL
+      - "OFF"
+      - NONE
+      type: string
+      x-enum-varnames:
+      - IntervalTypeWorkflowAuto
+      - IntervalTypeWorkflowManual
+      - IntervalTypeWorkflowOff
+      - IntervalTypeWorkflowNone
+    IntervalTypeLineWorkflow:
+      description: The workflow of one custom interval type on one line.
+      example:
+        interval_type:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          match: unique
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        workflow_type: AUTO
+      properties:
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+        line:
+          $ref: "#/components/schemas/Line"
+        workflow_type:
+          $ref: "#/components/schemas/IntervalTypeWorkflowType"
+      type: object
+    MetricIntervalTypeMapping:
+      description: A metric that feeds a custom interval type on its line.
+      example:
+        metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        metric_name: metric_name
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        interval_type:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          match: unique
+        workflow_type: AUTO
+      properties:
+        metric_id:
+          format: uuid
+          type: string
+        metric_name:
+          readOnly: true
+          type: string
+        line:
+          $ref: "#/components/schemas/Line"
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+        workflow_type:
+          $ref: "#/components/schemas/IntervalTypeWorkflowType"
       type: object
     StateCategoryType:
       description: |
@@ -8325,6 +8820,80 @@ components:
           items:
             type: string
           type: array
+      type: object
+    search_interval_type_line_workflows_request:
+      description: Search scope for per-line workflows. `lines` or `factory` is required.
+      properties:
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+        lines:
+          items:
+            $ref: "#/components/schemas/Line"
+          type: array
+        factory:
+          $ref: "#/components/schemas/Factory"
+      type: object
+    set_interval_type_line_workflows_request_workflows_inner:
+      description: The desired workflow on one line.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        workflow_type:
+          $ref: "#/components/schemas/IntervalTypeWorkflowType"
+      required:
+      - line
+      - workflow_type
+      type: object
+    set_interval_type_line_workflows_request:
+      description: Set the workflow of one custom interval type on one or more lines.
+      properties:
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+        workflows:
+          items:
+            $ref: "#/components/schemas/set_interval_type_line_workflows_request_workflows_inner"
+          minItems: 1
+          type: array
+      required:
+      - interval_type
+      - workflows
+      type: object
+    search_metric_interval_type_mappings_request:
+      description: "Search scope for metric mappings. `metric_id`, `lines`, or `factory`\
+        \ is required."
+      properties:
+        metric_id:
+          format: uuid
+          type: string
+        lines:
+          items:
+            $ref: "#/components/schemas/Line"
+          type: array
+        factory:
+          $ref: "#/components/schemas/Factory"
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+      type: object
+    set_metric_interval_type_mapping_request:
+      description: Map a metric to a custom interval type.
+      properties:
+        metric_id:
+          format: uuid
+          type: string
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+      required:
+      - interval_type
+      - metric_id
+      type: object
+    delete_metric_interval_type_mapping_request:
+      description: Unmap a metric from its custom interval type.
+      properties:
+        metric_id:
+          format: uuid
+          type: string
+      required:
+      - metric_id
       type: object
     search_scrap_yield_request:
       properties:

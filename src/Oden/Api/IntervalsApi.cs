@@ -134,6 +134,48 @@ namespace Oden.Api
         /// <returns>ApiResponse of IntervalType</returns>
         ApiResponse<IntervalType> DeleteIntervalTypeWithHttpInfo(IntervalType intervalType);
         /// <summary>
+        /// Unmap a metric from its custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <returns>MetricIntervalTypeMapping</returns>
+        MetricIntervalTypeMapping DeleteMetricIntervalTypeMapping(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest);
+
+        /// <summary>
+        /// Unmap a metric from its custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <returns>ApiResponse of MetricIntervalTypeMapping</returns>
+        ApiResponse<MetricIntervalTypeMapping> DeleteMetricIntervalTypeMappingWithHttpInfo(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest);
+        /// <summary>
+        /// Search per-line workflows of custom interval types
+        /// </summary>
+        /// <remarks>
+        /// List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        List<IntervalTypeLineWorkflow> SearchIntervalTypeLineWorkflows(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest);
+
+        /// <summary>
+        /// Search per-line workflows of custom interval types
+        /// </summary>
+        /// <remarks>
+        /// List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>ApiResponse of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        ApiResponse<List<IntervalTypeLineWorkflow>> SearchIntervalTypeLineWorkflowsWithHttpInfo(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest);
+        /// <summary>
         /// Search interval types
         /// </summary>
         /// <remarks>
@@ -176,6 +218,27 @@ namespace Oden.Api
         /// <returns>ApiResponse of List&lt;Interval&gt;</returns>
         ApiResponse<List<Interval>> SearchIntervalsWithHttpInfo(Interval interval);
         /// <summary>
+        /// Search metric to custom interval type mappings
+        /// </summary>
+        /// <remarks>
+        /// List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <returns>List&lt;MetricIntervalTypeMapping&gt;</returns>
+        List<MetricIntervalTypeMapping> SearchMetricIntervalTypeMappings(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest);
+
+        /// <summary>
+        /// Search metric to custom interval type mappings
+        /// </summary>
+        /// <remarks>
+        /// List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <returns>ApiResponse of List&lt;MetricIntervalTypeMapping&gt;</returns>
+        ApiResponse<List<MetricIntervalTypeMapping>> SearchMetricIntervalTypeMappingsWithHttpInfo(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest);
+        /// <summary>
         /// Create or update an interval
         /// </summary>
         /// <remarks>
@@ -217,6 +280,48 @@ namespace Oden.Api
         /// <param name="intervalTypeSet"></param>
         /// <returns>ApiResponse of IntervalType</returns>
         ApiResponse<IntervalType> SetIntervalTypeWithHttpInfo(IntervalTypeSet intervalTypeSet);
+        /// <summary>
+        /// Set per-line workflows of a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        List<IntervalTypeLineWorkflow> SetIntervalTypeLineWorkflows(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest);
+
+        /// <summary>
+        /// Set per-line workflows of a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>ApiResponse of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        ApiResponse<List<IntervalTypeLineWorkflow>> SetIntervalTypeLineWorkflowsWithHttpInfo(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest);
+        /// <summary>
+        /// Map a metric to a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <returns>MetricIntervalTypeMapping</returns>
+        MetricIntervalTypeMapping SetMetricIntervalTypeMapping(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest);
+
+        /// <summary>
+        /// Map a metric to a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <returns>ApiResponse of MetricIntervalTypeMapping</returns>
+        ApiResponse<MetricIntervalTypeMapping> SetMetricIntervalTypeMappingWithHttpInfo(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest);
         /// <summary>
         /// Update an interval
         /// </summary>
@@ -363,6 +468,52 @@ namespace Oden.Api
         /// <returns>Task of ApiResponse (IntervalType)</returns>
         System.Threading.Tasks.Task<ApiResponse<IntervalType>> DeleteIntervalTypeWithHttpInfoAsync(IntervalType intervalType, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Unmap a metric from its custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricIntervalTypeMapping</returns>
+        System.Threading.Tasks.Task<MetricIntervalTypeMapping> DeleteMetricIntervalTypeMappingAsync(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Unmap a metric from its custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricIntervalTypeMapping)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MetricIntervalTypeMapping>> DeleteMetricIntervalTypeMappingWithHttpInfoAsync(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Search per-line workflows of custom interval types
+        /// </summary>
+        /// <remarks>
+        /// List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        System.Threading.Tasks.Task<List<IntervalTypeLineWorkflow>> SearchIntervalTypeLineWorkflowsAsync(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Search per-line workflows of custom interval types
+        /// </summary>
+        /// <remarks>
+        /// List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;IntervalTypeLineWorkflow&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<IntervalTypeLineWorkflow>>> SearchIntervalTypeLineWorkflowsWithHttpInfoAsync(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Search interval types
         /// </summary>
         /// <remarks>
@@ -409,6 +560,29 @@ namespace Oden.Api
         /// <returns>Task of ApiResponse (List&lt;Interval&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<Interval>>> SearchIntervalsWithHttpInfoAsync(Interval interval, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Search metric to custom interval type mappings
+        /// </summary>
+        /// <remarks>
+        /// List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;MetricIntervalTypeMapping&gt;</returns>
+        System.Threading.Tasks.Task<List<MetricIntervalTypeMapping>> SearchMetricIntervalTypeMappingsAsync(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Search metric to custom interval type mappings
+        /// </summary>
+        /// <remarks>
+        /// List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;MetricIntervalTypeMapping&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<MetricIntervalTypeMapping>>> SearchMetricIntervalTypeMappingsWithHttpInfoAsync(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Create or update an interval
         /// </summary>
         /// <remarks>
@@ -454,6 +628,52 @@ namespace Oden.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IntervalType)</returns>
         System.Threading.Tasks.Task<ApiResponse<IntervalType>> SetIntervalTypeWithHttpInfoAsync(IntervalTypeSet intervalTypeSet, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set per-line workflows of a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        System.Threading.Tasks.Task<List<IntervalTypeLineWorkflow>> SetIntervalTypeLineWorkflowsAsync(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set per-line workflows of a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;IntervalTypeLineWorkflow&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<IntervalTypeLineWorkflow>>> SetIntervalTypeLineWorkflowsWithHttpInfoAsync(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Map a metric to a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricIntervalTypeMapping</returns>
+        System.Threading.Tasks.Task<MetricIntervalTypeMapping> SetMetricIntervalTypeMappingAsync(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Map a metric to a custom interval type
+        /// </summary>
+        /// <remarks>
+        /// Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricIntervalTypeMapping)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MetricIntervalTypeMapping>> SetMetricIntervalTypeMappingWithHttpInfoAsync(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an interval
         /// </summary>
@@ -1326,6 +1546,260 @@ namespace Oden.Api
         }
 
         /// <summary>
+        /// Unmap a metric from its custom interval type Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <returns>MetricIntervalTypeMapping</returns>
+        public MetricIntervalTypeMapping DeleteMetricIntervalTypeMapping(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest)
+        {
+            Oden.Client.ApiResponse<MetricIntervalTypeMapping> localVarResponse = DeleteMetricIntervalTypeMappingWithHttpInfo(deleteMetricIntervalTypeMappingRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unmap a metric from its custom interval type Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <returns>ApiResponse of MetricIntervalTypeMapping</returns>
+        public Oden.Client.ApiResponse<MetricIntervalTypeMapping> DeleteMetricIntervalTypeMappingWithHttpInfo(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest)
+        {
+            // verify the required parameter 'deleteMetricIntervalTypeMappingRequest' is set
+            if (deleteMetricIntervalTypeMappingRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'deleteMetricIntervalTypeMappingRequest' when calling IntervalsApi->DeleteMetricIntervalTypeMapping");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = deleteMetricIntervalTypeMappingRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MetricIntervalTypeMapping>("/v2/metric_interval_type_mapping/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteMetricIntervalTypeMapping", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Unmap a metric from its custom interval type Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricIntervalTypeMapping</returns>
+        public async System.Threading.Tasks.Task<MetricIntervalTypeMapping> DeleteMetricIntervalTypeMappingAsync(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<MetricIntervalTypeMapping> localVarResponse = await DeleteMetricIntervalTypeMappingWithHttpInfoAsync(deleteMetricIntervalTypeMappingRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unmap a metric from its custom interval type Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricIntervalTypeMapping)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<MetricIntervalTypeMapping>> DeleteMetricIntervalTypeMappingWithHttpInfoAsync(DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'deleteMetricIntervalTypeMappingRequest' is set
+            if (deleteMetricIntervalTypeMappingRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'deleteMetricIntervalTypeMappingRequest' when calling IntervalsApi->DeleteMetricIntervalTypeMapping");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = deleteMetricIntervalTypeMappingRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MetricIntervalTypeMapping>("/v2/metric_interval_type_mapping/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteMetricIntervalTypeMapping", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search per-line workflows of custom interval types List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        public List<IntervalTypeLineWorkflow> SearchIntervalTypeLineWorkflows(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest)
+        {
+            Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>> localVarResponse = SearchIntervalTypeLineWorkflowsWithHttpInfo(searchIntervalTypeLineWorkflowsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search per-line workflows of custom interval types List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>ApiResponse of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        public Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>> SearchIntervalTypeLineWorkflowsWithHttpInfo(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest)
+        {
+            // verify the required parameter 'searchIntervalTypeLineWorkflowsRequest' is set
+            if (searchIntervalTypeLineWorkflowsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchIntervalTypeLineWorkflowsRequest' when calling IntervalsApi->SearchIntervalTypeLineWorkflows");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchIntervalTypeLineWorkflowsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<IntervalTypeLineWorkflow>>("/v2/interval_type_line_workflows/search", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchIntervalTypeLineWorkflows", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search per-line workflows of custom interval types List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        public async System.Threading.Tasks.Task<List<IntervalTypeLineWorkflow>> SearchIntervalTypeLineWorkflowsAsync(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>> localVarResponse = await SearchIntervalTypeLineWorkflowsWithHttpInfoAsync(searchIntervalTypeLineWorkflowsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search per-line workflows of custom interval types List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;IntervalTypeLineWorkflow&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>>> SearchIntervalTypeLineWorkflowsWithHttpInfoAsync(SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'searchIntervalTypeLineWorkflowsRequest' is set
+            if (searchIntervalTypeLineWorkflowsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchIntervalTypeLineWorkflowsRequest' when calling IntervalsApi->SearchIntervalTypeLineWorkflows");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchIntervalTypeLineWorkflowsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<IntervalTypeLineWorkflow>>("/v2/interval_type_line_workflows/search", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchIntervalTypeLineWorkflows", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Search interval types Search for Interval Types by &#x60;name&#x60;, &#x60;id&#x60;, or just &#x60;match: all&#x60; to return all Interval Types associated with the your organization. Basic Interval Types - - &#x60;RUN&#x60;, &#x60;BATCH&#x60;, and &#x60;STATE&#x60; - - are dedicated interval types that come out-of-the-box with Oden. Custom Interval Types may be created by users. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1580,6 +2054,133 @@ namespace Oden.Api
         }
 
         /// <summary>
+        /// Search metric to custom interval type mappings List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <returns>List&lt;MetricIntervalTypeMapping&gt;</returns>
+        public List<MetricIntervalTypeMapping> SearchMetricIntervalTypeMappings(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest)
+        {
+            Oden.Client.ApiResponse<List<MetricIntervalTypeMapping>> localVarResponse = SearchMetricIntervalTypeMappingsWithHttpInfo(searchMetricIntervalTypeMappingsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search metric to custom interval type mappings List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <returns>ApiResponse of List&lt;MetricIntervalTypeMapping&gt;</returns>
+        public Oden.Client.ApiResponse<List<MetricIntervalTypeMapping>> SearchMetricIntervalTypeMappingsWithHttpInfo(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest)
+        {
+            // verify the required parameter 'searchMetricIntervalTypeMappingsRequest' is set
+            if (searchMetricIntervalTypeMappingsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchMetricIntervalTypeMappingsRequest' when calling IntervalsApi->SearchMetricIntervalTypeMappings");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchMetricIntervalTypeMappingsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<MetricIntervalTypeMapping>>("/v2/metric_interval_type_mapping/search", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchMetricIntervalTypeMappings", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search metric to custom interval type mappings List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;MetricIntervalTypeMapping&gt;</returns>
+        public async System.Threading.Tasks.Task<List<MetricIntervalTypeMapping>> SearchMetricIntervalTypeMappingsAsync(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<MetricIntervalTypeMapping>> localVarResponse = await SearchMetricIntervalTypeMappingsWithHttpInfoAsync(searchMetricIntervalTypeMappingsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search metric to custom interval type mappings List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchMetricIntervalTypeMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;MetricIntervalTypeMapping&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<MetricIntervalTypeMapping>>> SearchMetricIntervalTypeMappingsWithHttpInfoAsync(SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'searchMetricIntervalTypeMappingsRequest' is set
+            if (searchMetricIntervalTypeMappingsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchMetricIntervalTypeMappingsRequest' when calling IntervalsApi->SearchMetricIntervalTypeMappings");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchMetricIntervalTypeMappingsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<MetricIntervalTypeMapping>>("/v2/metric_interval_type_mapping/search", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchMetricIntervalTypeMappings", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Create or update an interval Create or update an Interval.  Must include &#x60;line&#x60; and &#x60;type&#x60;. &#x60;match&#x60; must be omitted, &#x60;unique&#x60; or &#x60;last&#x60;   - If &#x60;id&#x60; is not supplied, a new Interval will be created.   - If &#x60;id&#x60; is supplied, existing Interval will be updated. This interval&#39;s start time can be modified using &#x60;start_time&#x60; field.  To update a specific interval supply the &#x60;id&#x60; of that interval.  If the interval exists with all the same parameters nothing is done.  To update the most recent Interval of a given &#x60;type&#x60; on a &#x60;line&#x60; one may use &#x60;match: last&#x60; and omit &#x60;id&#x60;  For &#x60;RUN&#x60; type: if &#x60;product&#x60; and/or &#x60;product_mapping&#x60; does not exist a new one will be created. Further a &#x60;target&#x60; may be set by adding a &#x60;target&#x60; to the metadata field. The &#x60;line&#x60; and &#x60;product&#x60; for this target will be the same as the interval.  Please see examples for more specific information. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1827,6 +2428,260 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SetIntervalType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set per-line workflows of a custom interval type Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        public List<IntervalTypeLineWorkflow> SetIntervalTypeLineWorkflows(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest)
+        {
+            Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>> localVarResponse = SetIntervalTypeLineWorkflowsWithHttpInfo(setIntervalTypeLineWorkflowsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set per-line workflows of a custom interval type Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <returns>ApiResponse of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        public Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>> SetIntervalTypeLineWorkflowsWithHttpInfo(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest)
+        {
+            // verify the required parameter 'setIntervalTypeLineWorkflowsRequest' is set
+            if (setIntervalTypeLineWorkflowsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setIntervalTypeLineWorkflowsRequest' when calling IntervalsApi->SetIntervalTypeLineWorkflows");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setIntervalTypeLineWorkflowsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<IntervalTypeLineWorkflow>>("/v2/interval_type_line_workflows/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetIntervalTypeLineWorkflows", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set per-line workflows of a custom interval type Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;IntervalTypeLineWorkflow&gt;</returns>
+        public async System.Threading.Tasks.Task<List<IntervalTypeLineWorkflow>> SetIntervalTypeLineWorkflowsAsync(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>> localVarResponse = await SetIntervalTypeLineWorkflowsWithHttpInfoAsync(setIntervalTypeLineWorkflowsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set per-line workflows of a custom interval type Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setIntervalTypeLineWorkflowsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;IntervalTypeLineWorkflow&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<IntervalTypeLineWorkflow>>> SetIntervalTypeLineWorkflowsWithHttpInfoAsync(SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setIntervalTypeLineWorkflowsRequest' is set
+            if (setIntervalTypeLineWorkflowsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setIntervalTypeLineWorkflowsRequest' when calling IntervalsApi->SetIntervalTypeLineWorkflows");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setIntervalTypeLineWorkflowsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<IntervalTypeLineWorkflow>>("/v2/interval_type_line_workflows/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetIntervalTypeLineWorkflows", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Map a metric to a custom interval type Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <returns>MetricIntervalTypeMapping</returns>
+        public MetricIntervalTypeMapping SetMetricIntervalTypeMapping(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest)
+        {
+            Oden.Client.ApiResponse<MetricIntervalTypeMapping> localVarResponse = SetMetricIntervalTypeMappingWithHttpInfo(setMetricIntervalTypeMappingRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Map a metric to a custom interval type Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <returns>ApiResponse of MetricIntervalTypeMapping</returns>
+        public Oden.Client.ApiResponse<MetricIntervalTypeMapping> SetMetricIntervalTypeMappingWithHttpInfo(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest)
+        {
+            // verify the required parameter 'setMetricIntervalTypeMappingRequest' is set
+            if (setMetricIntervalTypeMappingRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricIntervalTypeMappingRequest' when calling IntervalsApi->SetMetricIntervalTypeMapping");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricIntervalTypeMappingRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MetricIntervalTypeMapping>("/v2/metric_interval_type_mapping/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricIntervalTypeMapping", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Map a metric to a custom interval type Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricIntervalTypeMapping</returns>
+        public async System.Threading.Tasks.Task<MetricIntervalTypeMapping> SetMetricIntervalTypeMappingAsync(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<MetricIntervalTypeMapping> localVarResponse = await SetMetricIntervalTypeMappingWithHttpInfoAsync(setMetricIntervalTypeMappingRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Map a metric to a custom interval type Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricIntervalTypeMappingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricIntervalTypeMapping)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<MetricIntervalTypeMapping>> SetMetricIntervalTypeMappingWithHttpInfoAsync(SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setMetricIntervalTypeMappingRequest' is set
+            if (setMetricIntervalTypeMappingRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricIntervalTypeMappingRequest' when calling IntervalsApi->SetMetricIntervalTypeMapping");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricIntervalTypeMappingRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MetricIntervalTypeMapping>("/v2/metric_interval_type_mapping/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricIntervalTypeMapping", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

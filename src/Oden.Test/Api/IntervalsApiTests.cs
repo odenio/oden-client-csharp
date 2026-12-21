@@ -115,6 +115,30 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteMetricIntervalTypeMapping
+        /// </summary>
+        [Fact]
+        public void DeleteMetricIntervalTypeMappingTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest = null;
+            //var response = instance.DeleteMetricIntervalTypeMapping(deleteMetricIntervalTypeMappingRequest);
+            //Assert.IsType<MetricIntervalTypeMapping>(response);
+        }
+
+        /// <summary>
+        /// Test SearchIntervalTypeLineWorkflows
+        /// </summary>
+        [Fact]
+        public void SearchIntervalTypeLineWorkflowsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest = null;
+            //var response = instance.SearchIntervalTypeLineWorkflows(searchIntervalTypeLineWorkflowsRequest);
+            //Assert.IsType<List<IntervalTypeLineWorkflow>>(response);
+        }
+
+        /// <summary>
         /// Test SearchIntervalTypes
         /// </summary>
         [Fact]
@@ -139,6 +163,18 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test SearchMetricIntervalTypeMappings
+        /// </summary>
+        [Fact]
+        public void SearchMetricIntervalTypeMappingsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest = null;
+            //var response = instance.SearchMetricIntervalTypeMappings(searchMetricIntervalTypeMappingsRequest);
+            //Assert.IsType<List<MetricIntervalTypeMapping>>(response);
+        }
+
+        /// <summary>
         /// Test SetInterval
         /// </summary>
         [Fact]
@@ -160,6 +196,30 @@ namespace Oden.Test.Api
             //IntervalTypeSet intervalTypeSet = null;
             //var response = instance.SetIntervalType(intervalTypeSet);
             //Assert.IsType<IntervalType>(response);
+        }
+
+        /// <summary>
+        /// Test SetIntervalTypeLineWorkflows
+        /// </summary>
+        [Fact]
+        public void SetIntervalTypeLineWorkflowsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest = null;
+            //var response = instance.SetIntervalTypeLineWorkflows(setIntervalTypeLineWorkflowsRequest);
+            //Assert.IsType<List<IntervalTypeLineWorkflow>>(response);
+        }
+
+        /// <summary>
+        /// Test SetMetricIntervalTypeMapping
+        /// </summary>
+        [Fact]
+        public void SetMetricIntervalTypeMappingTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest = null;
+            //var response = instance.SetMetricIntervalTypeMapping(setMetricIntervalTypeMappingRequest);
+            //Assert.IsType<MetricIntervalTypeMapping>(response);
         }
 
         /// <summary>

@@ -9,10 +9,15 @@ All URIs are relative to *https://api.oden.app*
 | [**BulkUpdateIntervals**](IntervalsApi.md#bulkupdateintervals) | **POST** /v2/intervals/update | Update a set of intervals |
 | [**DeleteInterval**](IntervalsApi.md#deleteinterval) | **POST** /v2/interval/delete | Delete an interval |
 | [**DeleteIntervalType**](IntervalsApi.md#deleteintervaltype) | **POST** /v2/interval_type/delete | Delete a custom interval type |
+| [**DeleteMetricIntervalTypeMapping**](IntervalsApi.md#deletemetricintervaltypemapping) | **POST** /v2/metric_interval_type_mapping/delete | Unmap a metric from its custom interval type |
+| [**SearchIntervalTypeLineWorkflows**](IntervalsApi.md#searchintervaltypelineworkflows) | **POST** /v2/interval_type_line_workflows/search | Search per-line workflows of custom interval types |
 | [**SearchIntervalTypes**](IntervalsApi.md#searchintervaltypes) | **POST** /v2/interval_type/search | Search interval types |
 | [**SearchIntervals**](IntervalsApi.md#searchintervals) | **POST** /v2/interval/search | Search intervals on a line |
+| [**SearchMetricIntervalTypeMappings**](IntervalsApi.md#searchmetricintervaltypemappings) | **POST** /v2/metric_interval_type_mapping/search | Search metric to custom interval type mappings |
 | [**SetInterval**](IntervalsApi.md#setinterval) | **POST** /v2/interval/set | Create or update an interval |
 | [**SetIntervalType**](IntervalsApi.md#setintervaltype) | **POST** /v2/interval_type/set | Create or update a custom interval type |
+| [**SetIntervalTypeLineWorkflows**](IntervalsApi.md#setintervaltypelineworkflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type |
+| [**SetMetricIntervalTypeMapping**](IntervalsApi.md#setmetricintervaltypemapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type |
 | [**UpdateInterval**](IntervalsApi.md#updateinterval) | **POST** /v2/interval/update | Update an interval |
 
 <a id="bulkdeleteintervals"></a>
@@ -543,6 +548,215 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="deletemetricintervaltypemapping"></a>
+# **DeleteMetricIntervalTypeMapping**
+> MetricIntervalTypeMapping DeleteMetricIntervalTypeMapping (DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest)
+
+Unmap a metric from its custom interval type
+
+Stop a metric from feeding its custom interval type. `metric_id` is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type's workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response's `workflow_type` is the workflow left on the line (`NONE` when removed). Requires an organization admin and write permission on the metric's line. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class DeleteMetricIntervalTypeMappingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new IntervalsApi(httpClient, config, httpClientHandler);
+            var deleteMetricIntervalTypeMappingRequest = new DeleteMetricIntervalTypeMappingRequest(); // DeleteMetricIntervalTypeMappingRequest | 
+
+            try
+            {
+                // Unmap a metric from its custom interval type
+                MetricIntervalTypeMapping result = apiInstance.DeleteMetricIntervalTypeMapping(deleteMetricIntervalTypeMappingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntervalsApi.DeleteMetricIntervalTypeMapping: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the DeleteMetricIntervalTypeMappingWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Unmap a metric from its custom interval type
+    ApiResponse<MetricIntervalTypeMapping> response = apiInstance.DeleteMetricIntervalTypeMappingWithHttpInfo(deleteMetricIntervalTypeMappingRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling IntervalsApi.DeleteMetricIntervalTypeMappingWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **deleteMetricIntervalTypeMappingRequest** | [**DeleteMetricIntervalTypeMappingRequest**](DeleteMetricIntervalTypeMappingRequest.md) |  |  |
+
+### Return type
+
+[**MetricIntervalTypeMapping**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The removed mapping. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="searchintervaltypelineworkflows"></a>
+# **SearchIntervalTypeLineWorkflows**
+> List&lt;IntervalTypeLineWorkflow&gt; SearchIntervalTypeLineWorkflows (SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest)
+
+Search per-line workflows of custom interval types
+
+List the per-line workflow (`AUTO`, `MANUAL`, or `OFF`) configured for custom interval types.  Scope the search with either `lines` (one or more lines, by id or by name plus factory) or `factory` (every line in that factory). One of the two is required. Add `interval_type` (id or name, as returned by `search_interval_types`) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class SearchIntervalTypeLineWorkflowsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new IntervalsApi(httpClient, config, httpClientHandler);
+            var searchIntervalTypeLineWorkflowsRequest = new SearchIntervalTypeLineWorkflowsRequest(); // SearchIntervalTypeLineWorkflowsRequest | 
+
+            try
+            {
+                // Search per-line workflows of custom interval types
+                List<IntervalTypeLineWorkflow> result = apiInstance.SearchIntervalTypeLineWorkflows(searchIntervalTypeLineWorkflowsRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntervalsApi.SearchIntervalTypeLineWorkflows: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SearchIntervalTypeLineWorkflowsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Search per-line workflows of custom interval types
+    ApiResponse<List<IntervalTypeLineWorkflow>> response = apiInstance.SearchIntervalTypeLineWorkflowsWithHttpInfo(searchIntervalTypeLineWorkflowsRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling IntervalsApi.SearchIntervalTypeLineWorkflowsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **searchIntervalTypeLineWorkflowsRequest** | [**SearchIntervalTypeLineWorkflowsRequest**](SearchIntervalTypeLineWorkflowsRequest.md) |  |  |
+
+### Return type
+
+[**List&lt;IntervalTypeLineWorkflow&gt;**](IntervalTypeLineWorkflow.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The configured workflows. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="searchintervaltypes"></a>
 # **SearchIntervalTypes**
 > List&lt;IntervalType&gt; SearchIntervalTypes (IntervalType intervalType)
@@ -754,6 +968,111 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="searchmetricintervaltypemappings"></a>
+# **SearchMetricIntervalTypeMappings**
+> List&lt;MetricIntervalTypeMapping&gt; SearchMetricIntervalTypeMappings (SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest)
+
+Search metric to custom interval type mappings
+
+List the metrics that feed custom interval types. A mapped metric's values become intervals of the mapped type on the metric's line (when the type's workflow on that line is `AUTO`).  Scope the search with `metric_id`, `lines`, or `factory`; at least one is required. Add `interval_type` (id or name) to only return mappings to that type. Each result includes the type's current workflow on the metric's line (`NONE` if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class SearchMetricIntervalTypeMappingsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new IntervalsApi(httpClient, config, httpClientHandler);
+            var searchMetricIntervalTypeMappingsRequest = new SearchMetricIntervalTypeMappingsRequest(); // SearchMetricIntervalTypeMappingsRequest | 
+
+            try
+            {
+                // Search metric to custom interval type mappings
+                List<MetricIntervalTypeMapping> result = apiInstance.SearchMetricIntervalTypeMappings(searchMetricIntervalTypeMappingsRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntervalsApi.SearchMetricIntervalTypeMappings: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SearchMetricIntervalTypeMappingsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Search metric to custom interval type mappings
+    ApiResponse<List<MetricIntervalTypeMapping>> response = apiInstance.SearchMetricIntervalTypeMappingsWithHttpInfo(searchMetricIntervalTypeMappingsRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling IntervalsApi.SearchMetricIntervalTypeMappingsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **searchMetricIntervalTypeMappingsRequest** | [**SearchMetricIntervalTypeMappingsRequest**](SearchMetricIntervalTypeMappingsRequest.md) |  |  |
+
+### Return type
+
+[**List&lt;MetricIntervalTypeMapping&gt;**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The matching mappings. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="setinterval"></a>
 # **SetInterval**
 > List&lt;Interval&gt; SetInterval (Interval interval)
@@ -959,6 +1278,216 @@ catch (ApiException e)
 | **401** | User has provided either no credentials or invalid credentials |  -  |
 | **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 | **404** | Entity not found |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="setintervaltypelineworkflows"></a>
+# **SetIntervalTypeLineWorkflows**
+> List&lt;IntervalTypeLineWorkflow&gt; SetIntervalTypeLineWorkflows (SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest)
+
+Set per-line workflows of a custom interval type
+
+Set the workflow of one custom interval type on one or more lines. `interval_type` (id or name) and `workflows` (at least one `{line, workflow_type}` entry) are required.  `workflow_type` is the desired state on that line: - `AUTO`: intervals of this type are generated automatically (from a mapped metric; see   `set_metric_interval_type_mapping`). - `MANUAL`: intervals are entered by operators. - `OFF`: the type is disabled on the line but its workflow row is kept. - `NONE`: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line's factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through `set_interval_type` cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (`NONE` for removed). 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class SetIntervalTypeLineWorkflowsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new IntervalsApi(httpClient, config, httpClientHandler);
+            var setIntervalTypeLineWorkflowsRequest = new SetIntervalTypeLineWorkflowsRequest(); // SetIntervalTypeLineWorkflowsRequest | 
+
+            try
+            {
+                // Set per-line workflows of a custom interval type
+                List<IntervalTypeLineWorkflow> result = apiInstance.SetIntervalTypeLineWorkflows(setIntervalTypeLineWorkflowsRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntervalsApi.SetIntervalTypeLineWorkflows: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SetIntervalTypeLineWorkflowsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Set per-line workflows of a custom interval type
+    ApiResponse<List<IntervalTypeLineWorkflow>> response = apiInstance.SetIntervalTypeLineWorkflowsWithHttpInfo(setIntervalTypeLineWorkflowsRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling IntervalsApi.SetIntervalTypeLineWorkflowsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **setIntervalTypeLineWorkflowsRequest** | [**SetIntervalTypeLineWorkflowsRequest**](SetIntervalTypeLineWorkflowsRequest.md) |  |  |
+
+### Return type
+
+[**List&lt;IntervalTypeLineWorkflow&gt;**](IntervalTypeLineWorkflow.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The resulting workflow on every requested line. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="setmetricintervaltypemapping"></a>
+# **SetMetricIntervalTypeMapping**
+> MetricIntervalTypeMapping SetMetricIntervalTypeMapping (SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest)
+
+Map a metric to a custom interval type
+
+Make a metric feed a custom interval type on the metric's line. `metric_id` and `interval_type` (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type's workflow on the line is `AUTO`, this also sets that workflow to `AUTO` on the metric's line (creating it, or switching it from `MANUAL`/`OFF`). The workflow of a previously mapped type is left as it was. If the type has never been used on the line's factory it is registered there first (same rule as `set_interval_type_line_workflows`). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller's organization. Requires an organization admin and write permission on the metric's line. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class SetMetricIntervalTypeMappingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new IntervalsApi(httpClient, config, httpClientHandler);
+            var setMetricIntervalTypeMappingRequest = new SetMetricIntervalTypeMappingRequest(); // SetMetricIntervalTypeMappingRequest | 
+
+            try
+            {
+                // Map a metric to a custom interval type
+                MetricIntervalTypeMapping result = apiInstance.SetMetricIntervalTypeMapping(setMetricIntervalTypeMappingRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling IntervalsApi.SetMetricIntervalTypeMapping: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SetMetricIntervalTypeMappingWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Map a metric to a custom interval type
+    ApiResponse<MetricIntervalTypeMapping> response = apiInstance.SetMetricIntervalTypeMappingWithHttpInfo(setMetricIntervalTypeMappingRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling IntervalsApi.SetMetricIntervalTypeMappingWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **setMetricIntervalTypeMappingRequest** | [**SetMetricIntervalTypeMappingRequest**](SetMetricIntervalTypeMappingRequest.md) |  |  |
+
+### Return type
+
+[**MetricIntervalTypeMapping**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The mapping after set. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
 | **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
