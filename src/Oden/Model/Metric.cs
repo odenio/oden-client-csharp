@@ -113,7 +113,7 @@ namespace Oden.Model
         /// <param name="disabled">disabled.</param>
         /// <param name="type">type.</param>
         /// <param name="protocolConfig">The device-specific tag configuration. Not set for non-raw metrics..</param>
-        public Metric(string name = default, string displayName = default, Line line = default, SearchMetricsRequestMachine machine = default, Unit unit = default, bool visible = default, bool useDeltasum = default, int displayDecimals = default, bool disabled = default, MetricType? type = default, Dictionary<string, Object> protocolConfig = default)
+        public Metric(string name = default, string displayName = default, Line line = default, SetCalculatedMetricRequestMachine machine = default, Unit unit = default, bool visible = default, bool useDeltasum = default, int displayDecimals = default, bool disabled = default, MetricType? type = default, Dictionary<string, Object> protocolConfig = default)
         {
             this.Name = name;
             this.DisplayName = displayName;
@@ -165,7 +165,7 @@ namespace Oden.Model
         /// Gets or Sets Machine
         /// </summary>
         [DataMember(Name = "machine", EmitDefaultValue = false)]
-        public SearchMetricsRequestMachine Machine { get; set; }
+        public SetCalculatedMetricRequestMachine Machine { get; set; }
 
         /// <summary>
         /// Gets or Sets DeviceId

@@ -199,18 +199,18 @@ namespace Example
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
-            var apiInstance = new DashboardsApi(httpClient, config, httpClientHandler);
-            var dashboardExecuteRequest = new DashboardExecuteRequest(); // DashboardExecuteRequest | 
+            var apiInstance = new CalculatedMetricsApi(httpClient, config, httpClientHandler);
+            var deleteCalculatedMetricRequest = new DeleteCalculatedMetricRequest(); // DeleteCalculatedMetricRequest | 
 
             try
             {
-                // Execute a dashboard
-                List<DashboardExecuteResult> result = apiInstance.ExecuteDashboard(dashboardExecuteRequest);
+                // Delete a calculated metric
+                CalculatedMetric result = apiInstance.DeleteCalculatedMetric(deleteCalculatedMetricRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException e)
             {
-                Debug.Print("Exception when calling DashboardsApi.ExecuteDashboard: " + e.Message );
+                Debug.Print("Exception when calling CalculatedMetricsApi.DeleteCalculatedMetric: " + e.Message );
                 Debug.Print("Status Code: "+ e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -227,6 +227,9 @@ All URIs are relative to *https://api.oden.app*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*CalculatedMetricsApi* | [**DeleteCalculatedMetric**](docs/CalculatedMetricsApi.md#deletecalculatedmetric) | **POST** /v2/calculated_metric/delete | Delete a calculated metric
+*CalculatedMetricsApi* | [**SearchCalculatedMetrics**](docs/CalculatedMetricsApi.md#searchcalculatedmetrics) | **POST** /v2/calculated_metric/search | Search calculated metrics on a line
+*CalculatedMetricsApi* | [**SetCalculatedMetric**](docs/CalculatedMetricsApi.md#setcalculatedmetric) | **POST** /v2/calculated_metric/set | Create or update a calculated metric
 *DashboardsApi* | [**ExecuteDashboard**](docs/DashboardsApi.md#executedashboard) | **POST** /v2/dashboard/execute | Execute a dashboard
 *IntervalsApi* | [**BulkDeleteIntervals**](docs/IntervalsApi.md#bulkdeleteintervals) | **POST** /v2/intervals/delete | Delete intervals in a time range
 *IntervalsApi* | [**BulkSetIntervals**](docs/IntervalsApi.md#bulksetintervals) | **POST** /v2/intervals/set | Create a set of intervals
@@ -284,6 +287,9 @@ Class | Method | HTTP request | Description
 *TargetsApi* | [**SearchTargets**](docs/TargetsApi.md#searchtargets) | **POST** /v2/target/search | Search metric targets
 *TargetsApi* | [**SetPerformanceTarget**](docs/TargetsApi.md#setperformancetarget) | **POST** /v2/performance_target/set | Create or update a line's performance (rate) target for a product
 *TargetsApi* | [**SetTarget**](docs/TargetsApi.md#settarget) | **POST** /v2/target/set | Create or update a metric target
+*WindowedMetricsApi* | [**DeleteWindowedMetric**](docs/WindowedMetricsApi.md#deletewindowedmetric) | **POST** /v2/windowed_metric/delete | Delete a windowed metric
+*WindowedMetricsApi* | [**SearchWindowedMetricTemplateFunctions**](docs/WindowedMetricsApi.md#searchwindowedmetrictemplatefunctions) | **POST** /v2/windowed_metric_template_function/search | List windowed metric template functions
+*WindowedMetricsApi* | [**SearchWindowedMetrics**](docs/WindowedMetricsApi.md#searchwindowedmetrics) | **POST** /v2/windowed_metric/search | Search windowed metrics on a line
 
 
 <a id="documentation-for-models"></a>
@@ -295,6 +301,7 @@ Class | Method | HTTP request | Description
  - [Model.BulkSetTargetsRequest](docs/BulkSetTargetsRequest.md)
  - [Model.BulkUpdateIntervals200Response](docs/BulkUpdateIntervals200Response.md)
  - [Model.BulkUpdateIntervals200ResponseFailedIntervalsInner](docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md)
+ - [Model.CalculatedMetric](docs/CalculatedMetric.md)
  - [Model.CustomMetadata](docs/CustomMetadata.md)
  - [Model.DashboardColumnSpec](docs/DashboardColumnSpec.md)
  - [Model.DashboardExecuteFilters](docs/DashboardExecuteFilters.md)
@@ -307,6 +314,7 @@ Class | Method | HTTP request | Description
  - [Model.DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [Model.DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [Model.DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [Model.DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
  - [Model.DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [Model.DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Model.Device](docs/Device.md)
@@ -338,6 +346,7 @@ Class | Method | HTTP request | Description
  - [Model.RunMetadata](docs/RunMetadata.md)
  - [Model.ScrapYieldData](docs/ScrapYieldData.md)
  - [Model.ScrapYieldSchema](docs/ScrapYieldSchema.md)
+ - [Model.SearchCalculatedMetricsRequest](docs/SearchCalculatedMetricsRequest.md)
  - [Model.SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [Model.SearchLines400Response](docs/SearchLines400Response.md)
  - [Model.SearchLines409Response](docs/SearchLines409Response.md)
@@ -345,8 +354,11 @@ Class | Method | HTTP request | Description
  - [Model.SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [Model.SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [Model.SearchMetricsRequest](docs/SearchMetricsRequest.md)
- - [Model.SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [Model.SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
+ - [Model.SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)
+ - [Model.SetCalculatedMetricRequestComponentsInner](docs/SetCalculatedMetricRequestComponentsInner.md)
+ - [Model.SetCalculatedMetricRequestMachine](docs/SetCalculatedMetricRequestMachine.md)
  - [Model.SetDeviceRequest](docs/SetDeviceRequest.md)
  - [Model.SetFactoryRequest](docs/SetFactoryRequest.md)
  - [Model.SetLineRequest](docs/SetLineRequest.md)
@@ -370,6 +382,9 @@ Class | Method | HTTP request | Description
  - [Model.StateReasonSet](docs/StateReasonSet.md)
  - [Model.Target](docs/Target.md)
  - [Model.Unit](docs/Unit.md)
+ - [Model.WindowedMetric](docs/WindowedMetric.md)
+ - [Model.WindowedMetricSourceMetricsInner](docs/WindowedMetricSourceMetricsInner.md)
+ - [Model.WindowedMetricTemplateFunction](docs/WindowedMetricTemplateFunction.md)
  - [Model.WorkflowMode](docs/WorkflowMode.md)
 
 

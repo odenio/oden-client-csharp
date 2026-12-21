@@ -47,7 +47,7 @@ namespace Oden.Model
         /// <param name="displayName">Exact display name..</param>
         /// <param name="machine">machine.</param>
         /// <param name="metricGroup">metricGroup.</param>
-        public SearchMetricsRequest(Line line = default, Guid id = default, string name = default, string displayName = default, SearchMetricsRequestMachine machine = default, MetricGroup metricGroup = default)
+        public SearchMetricsRequest(Line line = default, Guid id = default, string name = default, string displayName = default, SetCalculatedMetricRequestMachine machine = default, MetricGroup metricGroup = default)
         {
             // to ensure "line" is required (not null)
             if (line == null)
@@ -92,7 +92,7 @@ namespace Oden.Model
         /// Gets or Sets Machine
         /// </summary>
         [DataMember(Name = "machine", EmitDefaultValue = false)]
-        public SearchMetricsRequestMachine Machine { get; set; }
+        public SetCalculatedMetricRequestMachine Machine { get; set; }
 
         /// <summary>
         /// Gets or Sets MetricGroup

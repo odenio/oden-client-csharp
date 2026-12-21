@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Id** | **Guid** |  | [optional] 
 **Name** | **string** | The tag name (the key the device sends). Required on create; cannot be changed. | [optional] 
 **DisplayName** | **string** | Defaults to &#x60;name&#x60; on create. | [optional] 
-**Machine** | [**SearchMetricsRequestMachine**](SearchMetricsRequestMachine.md) |  | [optional] 
+**Machine** | [**SetCalculatedMetricRequestMachine**](SetCalculatedMetricRequestMachine.md) |  | [optional] 
 **Unit** | **string** | A unit name such as &#x60;kilogram&#x60; or &#x60;Celsius&#x60;; &#x60;\&quot;\&quot;&#x60; clears the unit. | [optional] 
 **Visible** | **bool** | Defaults to true on create. | [optional] 
 **UseDeltasum** | **bool** | Defaults to false on create. | [optional] 

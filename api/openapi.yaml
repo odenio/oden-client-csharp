@@ -921,6 +921,492 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/calculated_metric/search:
+    post:
+      description: |
+        Returns the calculated metrics defined on the machines of one `line`
+        (required; by `id`, or by `name` plus `factory`). Pass `name` to return
+        only the calculated metric with that exact name.
+
+        A calculated metric evaluates `formula` over its `components`; each
+        component binds a formula variable (`variable_name`) to a metric
+        (`metric_name`) on a machine of the same line.
+
+        Requires read access to the line.
+      operationId: search_calculated_metrics
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All on a line:
+                summary: Every calculated metric on a line
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+              By name:
+                summary: One calculated metric by name
+                value:
+                  line:
+                    name: Line 1
+                    factory:
+                      name: Plant A
+                  name: oee_pct
+            schema:
+              $ref: "#/components/schemas/search_calculated_metrics_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/CalculatedMetric"
+                type: array
+          description: The matching calculated metrics.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search calculated metrics on a line
+      tags:
+      - Calculated Metrics
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/calculated_metric/set:
+    post:
+      description: |
+        `line` is always required, and every machine and metric the request
+        names must be on that line.
+
+        **Create** (no `id`): `machine`, `name`, `formula` and `components` are
+        required. `name` must not already be used by a metric on that machine
+        (409 otherwise; pass the existing metric's `id` to update it instead).
+
+        **Update** (with `id`): the calculated metric must be on `line`. Fields
+        you omit keep their current value; `components`, when given, replaces
+        the whole list. `machine` may be omitted, and if given must be the
+        metric's current machine (calculated metrics cannot be moved).
+
+        Each component binds `variable_name` (as used in `formula`) to the
+        metric `metric_name` on `machine`, which defaults to the calculated
+        metric's own machine. Variable names must be unique, there may be at
+        most 30 components, and `formula` may be at most 512 bytes.
+        Historical values are not backfilled.
+
+        Requires an Oden admin token and write access to the line.
+      operationId: set_calculated_metric
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a ratio of two metrics on the same machine
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  machine:
+                    name: Extruder
+                  name: scrap_pct
+                  display_name: Scrap %
+                  unit_id: 12
+                  formula: scrap / (scrap + good) * 100
+                  components:
+                  - variable_name: scrap
+                    metric_name: scrap_count
+                  - variable_name: good
+                    metric_name: good_count
+              Update formula:
+                summary: Change only the formula of an existing metric
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  id: 9a0e6f63-1f4b-4c38-8f0e-5d6b1c2a7e44
+                  formula: scrap / good * 100
+            schema:
+              $ref: "#/components/schemas/set_calculated_metric_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalculatedMetric"
+          description: The calculated metric after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a calculated metric
+      tags:
+      - Calculated Metrics
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/calculated_metric/delete:
+    post:
+      description: |
+        Deletes the calculated metric `id` from `line` (both required) and
+        returns it as it was. A metric that is not on that line is reported as
+        not found.
+
+        Requires an Oden admin token and write access to the line.
+      operationId: delete_calculated_metric
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete:
+                summary: Delete a calculated metric by id
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  id: 9a0e6f63-1f4b-4c38-8f0e-5d6b1c2a7e44
+            schema:
+              $ref: "#/components/schemas/delete_calculated_metric_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalculatedMetric"
+          description: The deleted calculated metric.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a calculated metric
+      tags:
+      - Calculated Metrics
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/windowed_metric/search:
+    post:
+      description: |
+        Returns the windowed metrics defined on the machines of one `line`
+        (required; by `id`, or by `name` plus `factory`). Pass `name` to return
+        only the windowed metric with that exact name.
+
+        A windowed metric evaluates either a template function
+        (`template_name`, see `search_windowed_metric_template_functions`) or a
+        JavaScript `formula` over a sliding window of its `source_metrics`.
+        Windowed metrics are deprecated: existing ones can be read and deleted,
+        but new ones cannot be created or changed. Use OQL instead.
+
+        Requires read access to the line.
+      operationId: search_windowed_metrics
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All on a line:
+                summary: Every windowed metric on a line
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+            schema:
+              $ref: "#/components/schemas/search_calculated_metrics_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/WindowedMetric"
+                type: array
+          description: The matching windowed metrics.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search windowed metrics on a line
+      tags:
+      - Windowed Metrics
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/windowed_metric/delete:
+    post:
+      description: |
+        Deletes the windowed metric `id` from `line` (both required) and returns
+        it as it was. A metric that is not on that line is reported as not
+        found. If it changed between being read and being deleted the request
+        fails with 409; retry it.
+
+        Requires an Oden admin token and write access to the line.
+      operationId: delete_windowed_metric
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete:
+                summary: Delete a windowed metric by id
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  id: 4b8f2d1e-7c6a-4e3b-9d5f-0a1b2c3d4e5f
+            schema:
+              $ref: "#/components/schemas/delete_calculated_metric_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WindowedMetric"
+          description: The deleted windowed metric.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a windowed metric
+      tags:
+      - Windowed Metrics
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/windowed_metric_template_function/search:
+    post:
+      description: |
+        Returns the template functions a windowed metric's `template_name` can
+        refer to, with the variables each one takes. These are global, not per
+        organization. Pass `name` to return only that function; omit it to list
+        all.
+      operationId: search_windowed_metric_template_functions
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All:
+                summary: List every template function
+                value: {}
+            schema:
+              $ref: "#/components/schemas/search_windowed_metric_template_functions_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/WindowedMetricTemplateFunction"
+                type: array
+          description: The matching template functions.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List windowed metric template functions
+      tags:
+      - Windowed Metrics
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
   /v2/metric_group/set:
     post:
       description: |
@@ -6500,6 +6986,198 @@ components:
         match:
           $ref: "#/components/schemas/Match"
       type: object
+    CalculatedMetric:
+      description: |
+        A calculated metric: `formula` evaluated over `components`, each bound to
+        a metric on a machine of the same line.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        numeric_id: 0
+        name: name
+        display_name: display_name
+        description: description
+        visible: true
+        use_deltasum: true
+        unit_id: 6
+        display_decimals: 1
+        formula: formula
+        machine:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        components:
+        - variable_name: variable_name
+          metric_name: metric_name
+          machine:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+          metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - variable_name: variable_name
+          metric_name: metric_name
+          machine:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+          metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          type: string
+        numeric_id:
+          readOnly: true
+          type: integer
+        name:
+          type: string
+        display_name:
+          nullable: true
+          type: string
+        description:
+          type: string
+        visible:
+          type: boolean
+        use_deltasum:
+          type: boolean
+        unit_id:
+          nullable: true
+          type: integer
+        display_decimals:
+          nullable: true
+          type: integer
+        formula:
+          type: string
+        machine:
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        line:
+          $ref: "#/components/schemas/Line"
+        components:
+          items:
+            $ref: "#/components/schemas/set_calculated_metric_request_components_inner"
+          type: array
+      type: object
+    WindowedMetric:
+      description: |
+        A windowed metric (deprecated: read and delete only). Exactly one of
+        `template_name` and `formula` is set.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        display_name: display_name
+        description: description
+        visible: true
+        use_deltasum: true
+        unit_id: 0
+        display_decimals: 6
+        window_size: 1
+        window_slide: 5
+        template_name: template_name
+        formula: formula
+        revision: 5
+        machine:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        source_metrics:
+        - metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          var_name: var_name
+        - metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          var_name: var_name
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        display_name:
+          type: string
+        description:
+          type: string
+        visible:
+          type: boolean
+        use_deltasum:
+          type: boolean
+        unit_id:
+          type: integer
+        display_decimals:
+          type: integer
+        window_size:
+          type: integer
+        window_slide:
+          type: integer
+        template_name:
+          type: string
+        formula:
+          description: A JavaScript expression over the source metrics' `var_name`s.
+          type: string
+        revision:
+          readOnly: true
+          type: integer
+        machine:
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        line:
+          $ref: "#/components/schemas/Line"
+        source_metrics:
+          items:
+            $ref: "#/components/schemas/WindowedMetric_source_metrics_inner"
+          type: array
+      type: object
+    WindowedMetricTemplateFunction:
+      description: A global function a windowed metric's `template_name` can refer
+        to.
+      example:
+        name: name
+        variables:
+        - variables
+        - variables
+        descriptions:
+        - descriptions
+        - descriptions
+      properties:
+        name:
+          type: string
+        variables:
+          description: "The variables the function takes, in order."
+          items:
+            type: string
+          type: array
+        descriptions:
+          description: "A description of each variable, in the same order as `variables`."
+          items:
+            type: string
+          type: array
+      type: object
     MetricGroupLabel:
       description: One label on a metric group.
       example:
@@ -6686,7 +7364,7 @@ components:
         line:
           $ref: "#/components/schemas/Line"
         machine:
-          $ref: "#/components/schemas/search_metrics_request_machine"
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
         device_id:
           format: uuid
           readOnly: true
@@ -7194,6 +7872,114 @@ components:
           description: Create only. Defaults to the factory name.
           type: string
       type: object
+    search_calculated_metrics_request:
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        name:
+          description: Return only the calculated metric with exactly this name.
+          type: string
+      required:
+      - line
+      type: object
+    set_calculated_metric_request_machine:
+      description: "A machine on the line, by `id` or by `name`."
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+      type: object
+    set_calculated_metric_request_components_inner:
+      description: Binds one formula variable to a metric on a machine of the same
+        line.
+      example:
+        variable_name: variable_name
+        metric_name: metric_name
+        machine:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        variable_name:
+          description: The variable as it appears in `formula`.
+          type: string
+        metric_name:
+          description: The name of the source metric on `machine`.
+          type: string
+        machine:
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        metric_id:
+          description: The resolved source metric. Ignored on input.
+          format: uuid
+          readOnly: true
+          type: string
+      required:
+      - metric_name
+      - variable_name
+      type: object
+    set_calculated_metric_request:
+      description: |
+        Create (omit `id`; `machine`, `name`, `formula` and `components`
+        required) or update (with `id`; omitted fields are preserved) a
+        calculated metric on `line`.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        id:
+          format: uuid
+          type: string
+        machine:
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        name:
+          type: string
+        display_name:
+          type: string
+        description:
+          type: string
+        visible:
+          description: Defaults to false on create.
+          type: boolean
+        use_deltasum:
+          description: Defaults to false on create.
+          type: boolean
+        unit_id:
+          description: "A unit id, as listed by Oden's units."
+          type: integer
+        display_decimals:
+          type: integer
+        formula:
+          maxLength: 512
+          type: string
+        components:
+          items:
+            $ref: "#/components/schemas/set_calculated_metric_request_components_inner"
+          maxItems: 30
+          type: array
+      required:
+      - line
+      type: object
+    delete_calculated_metric_request:
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        id:
+          format: uuid
+          type: string
+      required:
+      - id
+      - line
+      type: object
+    search_windowed_metric_template_functions_request:
+      properties:
+        name:
+          description: Return only the template function with exactly this name.
+          type: string
+      type: object
     set_metric_group_request:
       description: |
         A metric group to create (no `id`) or update (with `id`).
@@ -7302,19 +8088,6 @@ components:
       required:
       - mappings
       type: object
-    search_metrics_request_machine:
-      description: "A machine on the line, by `id` or by `name`. ID takes precedence\
-        \ over name."
-      example:
-        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
-        name: name
-      properties:
-        id:
-          format: uuid
-          type: string
-        name:
-          type: string
-      type: object
     search_metrics_request:
       description: Filters for a metric search on one line. `line` is required; the
         other filters are combined with AND.
@@ -7331,7 +8104,7 @@ components:
           description: Exact display name.
           type: string
         machine:
-          $ref: "#/components/schemas/search_metrics_request_machine"
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
         metric_group:
           $ref: "#/components/schemas/MetricGroup"
       required:
@@ -7354,7 +8127,7 @@ components:
           description: Defaults to `name` on create.
           type: string
         machine:
-          $ref: "#/components/schemas/search_metrics_request_machine"
+          $ref: "#/components/schemas/set_calculated_metric_request_machine"
         unit:
           description: A unit name such as `kilogram` or `Celsius`; `""` clears the
             unit.
@@ -7621,6 +8394,22 @@ components:
       - $ref: "#/components/schemas/RunMetadata"
       - $ref: "#/components/schemas/StateMetadata"
       - $ref: "#/components/schemas/CustomMetadata"
+    WindowedMetric_source_metrics_inner:
+      description: "A metric the windowed metric reads, and the variable it is bound\
+        \ to."
+      example:
+        metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        var_name: var_name
+      properties:
+        metric_id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        var_name:
+          type: string
+      type: object
     DashboardExecuteRequest_dashboard:
       example:
         id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91

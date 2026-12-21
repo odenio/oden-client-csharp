@@ -53,7 +53,7 @@ namespace Oden.Model
         /// <param name="disabled">Defaults to false on create..</param>
         /// <param name="type">type.</param>
         /// <param name="protocolConfig">The device-specific tag configuration. Replaces the whole current config when given..</param>
-        public SetMetricsRequestMetricsInner(Guid id = default, string name = default, string displayName = default, SearchMetricsRequestMachine machine = default, string unit = default, bool visible = default, bool useDeltasum = default, int displayDecimals = default, bool disabled = default, MetricType? type = default, Dictionary<string, Object> protocolConfig = default)
+        public SetMetricsRequestMetricsInner(Guid id = default, string name = default, string displayName = default, SetCalculatedMetricRequestMachine machine = default, string unit = default, bool visible = default, bool useDeltasum = default, int displayDecimals = default, bool disabled = default, MetricType? type = default, Dictionary<string, Object> protocolConfig = default)
         {
             this.Id = id;
             this.Name = name;
@@ -92,7 +92,7 @@ namespace Oden.Model
         /// Gets or Sets Machine
         /// </summary>
         [DataMember(Name = "machine", EmitDefaultValue = false)]
-        public SearchMetricsRequestMachine Machine { get; set; }
+        public SetCalculatedMetricRequestMachine Machine { get; set; }
 
         /// <summary>
         /// A unit name such as &#x60;kilogram&#x60; or &#x60;Celsius&#x60;; &#x60;\&quot;\&quot;&#x60; clears the unit.
