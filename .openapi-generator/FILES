@@ -29,6 +29,7 @@ docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
+docs/DeleteStateReasonsRequest.md
 docs/Device.md
 docs/Factory.md
 docs/GenericError.md
@@ -120,6 +121,7 @@ docs/StatesApi.md
 docs/Target.md
 docs/TargetsApi.md
 docs/Unit.md
+docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
 docs/WindowedMetricTemplateFunction.md
@@ -166,6 +168,7 @@ src/Oden.Test/Model/DeleteCalculatedMetricRequestTests.cs
 src/Oden.Test/Model/DeleteMetricGroupRequestTests.cs
 src/Oden.Test/Model/DeleteMetricIntervalTypeMappingRequestTests.cs
 src/Oden.Test/Model/DeleteMetricsRequestTests.cs
+src/Oden.Test/Model/DeleteStateReasonsRequestTests.cs
 src/Oden.Test/Model/DeviceTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
@@ -243,6 +246,7 @@ src/Oden.Test/Model/StateReasonSetTests.cs
 src/Oden.Test/Model/StateReasonTests.cs
 src/Oden.Test/Model/TargetTests.cs
 src/Oden.Test/Model/UnitTests.cs
+src/Oden.Test/Model/UpdateStateReasonsRequestTests.cs
 src/Oden.Test/Model/WindowedMetricSourceMetricsInnerTests.cs
 src/Oden.Test/Model/WindowedMetricTemplateFunctionTests.cs
 src/Oden.Test/Model/WindowedMetricTests.cs
@@ -306,6 +310,7 @@ src/Oden/Model/DeleteCalculatedMetricRequest.cs
 src/Oden/Model/DeleteMetricGroupRequest.cs
 src/Oden/Model/DeleteMetricIntervalTypeMappingRequest.cs
 src/Oden/Model/DeleteMetricsRequest.cs
+src/Oden/Model/DeleteStateReasonsRequest.cs
 src/Oden/Model/Device.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
@@ -383,6 +388,7 @@ src/Oden/Model/StateReasonSearch.cs
 src/Oden/Model/StateReasonSet.cs
 src/Oden/Model/Target.cs
 src/Oden/Model/Unit.cs
+src/Oden/Model/UpdateStateReasonsRequest.cs
 src/Oden/Model/WindowedMetric.cs
 src/Oden/Model/WindowedMetricSourceMetricsInner.cs
 src/Oden/Model/WindowedMetricTemplateFunction.cs

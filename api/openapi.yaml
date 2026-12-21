@@ -4891,6 +4891,95 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/state_category/delete:
+    post:
+      description: |
+        Permanently deletes one of your organization's own state categories,
+        named by `id` or by `name`. Oden's built-in categories cannot be deleted
+        (400), and a category of another organization is reported as not found.
+
+        Only a category that nothing refers to can be deleted. A category that
+        has ever had state reasons (including ones since removed with
+        `delete_state_reasons`), labeled states, or state duration thresholds is
+        kept, and the call returns 409; deactivate it instead with
+        `set_state_category` and `active: false`, which hides it from operators
+        without losing history. Reasons are never deleted as a side effect.
+
+        Deleting is not repeatable: once the category is gone, a second call
+        returns 404. Returns the deleted category.
+
+        Requires an organization admin token.
+      operationId: delete_state_category
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete a category by id
+                value:
+                  id: 42
+              By name:
+                summary: Delete a category by name
+                value:
+                  name: Changeover
+            schema:
+              $ref: "#/components/schemas/StateCategory"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StateCategoryDetail"
+          description: The deleted state category.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a state category
+      tags:
+      - States
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/state_reason/search:
     post:
       description: |
@@ -4981,7 +5070,7 @@ paths:
         `active` defaults to true and also re-activates an existing inactive
         reason (or deactivates with `false`).
 
-        Requires an organization admin token.
+        Requires an organization admin token and write access to every line.
       operationId: set_state_reasons
       requestBody:
         content:
@@ -5049,6 +5138,197 @@ paths:
           description: |
             An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
       summary: Create a state reason on one or more lines
+      tags:
+      - States
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/state_reason/update:
+    post:
+      description: |
+        Changes the existing reason `name` under `category` on every line in
+        `lines`: `new_name` renames it, and `active` activates (`true`) or
+        deactivates (`false`) it. Give at least one of the two; fields you omit
+        keep each line's current value. Deactivated reasons stay on the line and
+        in history but are no longer offered to operators.
+
+        Every line must already have the reason (create it with
+        `set_state_reasons`); a line without it is a 404 and nothing is
+        changed. A line that already has a reason called `new_name` under the
+        category, besides the one being renamed, is a 409.
+
+        Calling this again is a no-op: a line whose reason already carries
+        `new_name` (and no longer `name`) counts as renamed, and lines already
+        in the requested state are returned unchanged. The response has one
+        entry per line, in request order. Lines are updated one at a time, so if
+        the call fails part way, call it again to finish.
+
+        `category` may be given by `id` or `name`, and may be one of Oden's
+        built-in categories; only reasons on your own lines are changed.
+
+        Requires an organization admin token and write access to every line.
+      operationId: update_state_reasons
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Deactivate on two lines:
+                summary: Stop offering a reason on two lines
+                value:
+                  lines:
+                  - id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  - id: 5f1e9c0a-2b7d-4c3e-9a1f-7d2b8e4c6a10
+                  category:
+                    name: Unplanned Downtime
+                  name: "U108: Equipment - Work Order"
+                  active: false
+              Rename:
+                summary: Rename a reason on a line
+                value:
+                  lines:
+                  - id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  category:
+                    id: 42
+                  name: "U108: Equipment - Work Order"
+                  new_name: "U108: Equipment - Maintenance Work Order"
+            schema:
+              $ref: "#/components/schemas/update_state_reasons_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/StateReasonDetail"
+                type: array
+          description: The state reason on each requested line after the update.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: "Rename, activate or deactivate a state reason on one or more lines"
+      tags:
+      - States
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/state_reason/delete:
+    post:
+      description: |
+        Removes the reason `name` under `category` from every line in `lines`.
+        States already labeled with it keep their label; the reason is just no
+        longer defined on the line. To hide a reason while keeping it, use
+        `update_state_reasons` with `active: false` instead.
+
+        Lines that do not have the reason are skipped, so calling this again
+        is a no-op. Returns the reasons that were removed, in request order
+        (empty when there was nothing to remove).
+
+        `category` may be given by `id` or `name`, and may be one of Oden's
+        built-in categories; only reasons on your own lines are removed.
+
+        Requires an organization admin token and write access to every line.
+      operationId: delete_state_reasons
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Remove from two lines:
+                summary: Remove a reason from two lines
+                value:
+                  lines:
+                  - id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  - id: 5f1e9c0a-2b7d-4c3e-9a1f-7d2b8e4c6a10
+                  category:
+                    name: Unplanned Downtime
+                  name: "U108: Equipment - Work Order"
+            schema:
+              $ref: "#/components/schemas/delete_state_reasons_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/StateReasonDetail"
+                type: array
+          description: The state reasons that were removed.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Remove a state reason from one or more lines
       tags:
       - States
       x-mcp-annotations:
@@ -6830,7 +7110,7 @@ components:
       description: "An entity representing a state category. During search, ID will\
         \ take precedence over name."
       example:
-        id: 6
+        id: 0
         name: name
       properties:
         id:
@@ -7194,7 +7474,7 @@ components:
           workflow_states: null
           match: null
         category:
-          id: 6
+          id: 0
           name: name
       properties:
         lines:
@@ -7214,7 +7494,7 @@ components:
         name: name
         active: true
         category:
-          id: 6
+          id: 0
           name: name
         line:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -7283,7 +7563,7 @@ components:
           workflow_states: null
           match: null
         category:
-          id: 6
+          id: 0
           name: name
         name: name
         active: true
@@ -9260,6 +9540,50 @@ components:
           type: string
       required:
       - metric_id
+      type: object
+    update_state_reasons_request:
+      description: |
+        Change the existing reason `name` under `category` on every line in
+        `lines`. At least one of `new_name` and `active` is required.
+      properties:
+        lines:
+          items:
+            $ref: "#/components/schemas/Line"
+          minItems: 1
+          type: array
+        category:
+          $ref: "#/components/schemas/StateCategory"
+        name:
+          description: The reason's current name.
+          type: string
+        new_name:
+          description: Rename the reason to this.
+          type: string
+        active:
+          description: Activate (true) or deactivate (false) the reason. Omit to keep
+            each line's current value.
+          type: boolean
+      required:
+      - category
+      - lines
+      - name
+      type: object
+    delete_state_reasons_request:
+      description: Remove the reason `name` under `category` from every line in `lines`.
+      properties:
+        lines:
+          items:
+            $ref: "#/components/schemas/Line"
+          minItems: 1
+          type: array
+        category:
+          $ref: "#/components/schemas/StateCategory"
+        name:
+          type: string
+      required:
+      - category
+      - lines
+      - name
       type: object
     search_scrap_yield_request:
       properties:

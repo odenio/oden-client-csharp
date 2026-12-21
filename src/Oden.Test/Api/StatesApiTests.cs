@@ -55,6 +55,30 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteStateCategory
+        /// </summary>
+        [Fact]
+        public void DeleteStateCategoryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //StateCategory stateCategory = null;
+            //var response = instance.DeleteStateCategory(stateCategory);
+            //Assert.IsType<StateCategoryDetail>(response);
+        }
+
+        /// <summary>
+        /// Test DeleteStateReasons
+        /// </summary>
+        [Fact]
+        public void DeleteStateReasonsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DeleteStateReasonsRequest deleteStateReasonsRequest = null;
+            //var response = instance.DeleteStateReasons(deleteStateReasonsRequest);
+            //Assert.IsType<List<StateReasonDetail>>(response);
+        }
+
+        /// <summary>
         /// Test SearchStateCategories
         /// </summary>
         [Fact]
@@ -99,6 +123,18 @@ namespace Oden.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //StateReasonSet stateReasonSet = null;
             //var response = instance.SetStateReasons(stateReasonSet);
+            //Assert.IsType<List<StateReasonDetail>>(response);
+        }
+
+        /// <summary>
+        /// Test UpdateStateReasons
+        /// </summary>
+        [Fact]
+        public void UpdateStateReasonsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //UpdateStateReasonsRequest updateStateReasonsRequest = null;
+            //var response = instance.UpdateStateReasons(updateStateReasonsRequest);
             //Assert.IsType<List<StateReasonDetail>>(response);
         }
     }

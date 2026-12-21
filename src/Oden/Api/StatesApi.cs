@@ -29,6 +29,48 @@ namespace Oden.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Delete a state category
+        /// </summary>
+        /// <remarks>
+        /// Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <returns>StateCategoryDetail</returns>
+        StateCategoryDetail DeleteStateCategory(StateCategory stateCategory);
+
+        /// <summary>
+        /// Delete a state category
+        /// </summary>
+        /// <remarks>
+        /// Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <returns>ApiResponse of StateCategoryDetail</returns>
+        ApiResponse<StateCategoryDetail> DeleteStateCategoryWithHttpInfo(StateCategory stateCategory);
+        /// <summary>
+        /// Remove a state reason from one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <returns>List&lt;StateReasonDetail&gt;</returns>
+        List<StateReasonDetail> DeleteStateReasons(DeleteStateReasonsRequest deleteStateReasonsRequest);
+
+        /// <summary>
+        /// Remove a state reason from one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <returns>ApiResponse of List&lt;StateReasonDetail&gt;</returns>
+        ApiResponse<List<StateReasonDetail>> DeleteStateReasonsWithHttpInfo(DeleteStateReasonsRequest deleteStateReasonsRequest);
+        /// <summary>
         /// Search state categories
         /// </summary>
         /// <remarks>
@@ -95,7 +137,7 @@ namespace Oden.Api
         /// Create a state reason on one or more lines
         /// </summary>
         /// <remarks>
-        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
@@ -106,12 +148,33 @@ namespace Oden.Api
         /// Create a state reason on one or more lines
         /// </summary>
         /// <remarks>
-        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
         /// <returns>ApiResponse of List&lt;StateReasonDetail&gt;</returns>
         ApiResponse<List<StateReasonDetail>> SetStateReasonsWithHttpInfo(StateReasonSet stateReasonSet);
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <returns>List&lt;StateReasonDetail&gt;</returns>
+        List<StateReasonDetail> UpdateStateReasons(UpdateStateReasonsRequest updateStateReasonsRequest);
+
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <returns>ApiResponse of List&lt;StateReasonDetail&gt;</returns>
+        ApiResponse<List<StateReasonDetail>> UpdateStateReasonsWithHttpInfo(UpdateStateReasonsRequest updateStateReasonsRequest);
         #endregion Synchronous Operations
     }
 
@@ -121,6 +184,52 @@ namespace Oden.Api
     public interface IStatesApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Delete a state category
+        /// </summary>
+        /// <remarks>
+        /// Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StateCategoryDetail</returns>
+        System.Threading.Tasks.Task<StateCategoryDetail> DeleteStateCategoryAsync(StateCategory stateCategory, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a state category
+        /// </summary>
+        /// <remarks>
+        /// Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StateCategoryDetail)</returns>
+        System.Threading.Tasks.Task<ApiResponse<StateCategoryDetail>> DeleteStateCategoryWithHttpInfoAsync(StateCategory stateCategory, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Remove a state reason from one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;StateReasonDetail&gt;</returns>
+        System.Threading.Tasks.Task<List<StateReasonDetail>> DeleteStateReasonsAsync(DeleteStateReasonsRequest deleteStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove a state reason from one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;StateReasonDetail&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<StateReasonDetail>>> DeleteStateReasonsWithHttpInfoAsync(DeleteStateReasonsRequest deleteStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search state categories
         /// </summary>
@@ -194,7 +303,7 @@ namespace Oden.Api
         /// Create a state reason on one or more lines
         /// </summary>
         /// <remarks>
-        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
@@ -206,13 +315,36 @@ namespace Oden.Api
         /// Create a state reason on one or more lines
         /// </summary>
         /// <remarks>
-        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;StateReasonDetail&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<StateReasonDetail>>> SetStateReasonsWithHttpInfoAsync(StateReasonSet stateReasonSet, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;StateReasonDetail&gt;</returns>
+        System.Threading.Tasks.Task<List<StateReasonDetail>> UpdateStateReasonsAsync(UpdateStateReasonsRequest updateStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines
+        /// </summary>
+        /// <remarks>
+        /// Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;StateReasonDetail&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<StateReasonDetail>>> UpdateStateReasonsWithHttpInfoAsync(UpdateStateReasonsRequest updateStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -424,6 +556,260 @@ namespace Oden.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Delete a state category Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <returns>StateCategoryDetail</returns>
+        public StateCategoryDetail DeleteStateCategory(StateCategory stateCategory)
+        {
+            Oden.Client.ApiResponse<StateCategoryDetail> localVarResponse = DeleteStateCategoryWithHttpInfo(stateCategory);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a state category Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <returns>ApiResponse of StateCategoryDetail</returns>
+        public Oden.Client.ApiResponse<StateCategoryDetail> DeleteStateCategoryWithHttpInfo(StateCategory stateCategory)
+        {
+            // verify the required parameter 'stateCategory' is set
+            if (stateCategory == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'stateCategory' when calling StatesApi->DeleteStateCategory");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = stateCategory;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StateCategoryDetail>("/v2/state_category/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteStateCategory", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a state category Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StateCategoryDetail</returns>
+        public async System.Threading.Tasks.Task<StateCategoryDetail> DeleteStateCategoryAsync(StateCategory stateCategory, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<StateCategoryDetail> localVarResponse = await DeleteStateCategoryWithHttpInfoAsync(stateCategory, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a state category Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="stateCategory"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StateCategoryDetail)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<StateCategoryDetail>> DeleteStateCategoryWithHttpInfoAsync(StateCategory stateCategory, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'stateCategory' is set
+            if (stateCategory == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'stateCategory' when calling StatesApi->DeleteStateCategory");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = stateCategory;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StateCategoryDetail>("/v2/state_category/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteStateCategory", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove a state reason from one or more lines Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <returns>List&lt;StateReasonDetail&gt;</returns>
+        public List<StateReasonDetail> DeleteStateReasons(DeleteStateReasonsRequest deleteStateReasonsRequest)
+        {
+            Oden.Client.ApiResponse<List<StateReasonDetail>> localVarResponse = DeleteStateReasonsWithHttpInfo(deleteStateReasonsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove a state reason from one or more lines Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <returns>ApiResponse of List&lt;StateReasonDetail&gt;</returns>
+        public Oden.Client.ApiResponse<List<StateReasonDetail>> DeleteStateReasonsWithHttpInfo(DeleteStateReasonsRequest deleteStateReasonsRequest)
+        {
+            // verify the required parameter 'deleteStateReasonsRequest' is set
+            if (deleteStateReasonsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'deleteStateReasonsRequest' when calling StatesApi->DeleteStateReasons");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = deleteStateReasonsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<StateReasonDetail>>("/v2/state_reason/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteStateReasons", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove a state reason from one or more lines Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;StateReasonDetail&gt;</returns>
+        public async System.Threading.Tasks.Task<List<StateReasonDetail>> DeleteStateReasonsAsync(DeleteStateReasonsRequest deleteStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<StateReasonDetail>> localVarResponse = await DeleteStateReasonsWithHttpInfoAsync(deleteStateReasonsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove a state reason from one or more lines Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;StateReasonDetail&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<StateReasonDetail>>> DeleteStateReasonsWithHttpInfoAsync(DeleteStateReasonsRequest deleteStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'deleteStateReasonsRequest' is set
+            if (deleteStateReasonsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'deleteStateReasonsRequest' when calling StatesApi->DeleteStateReasons");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = deleteStateReasonsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<StateReasonDetail>>("/v2/state_reason/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteStateReasons", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>
@@ -808,7 +1194,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
@@ -820,7 +1206,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
@@ -869,7 +1255,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
@@ -882,7 +1268,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+        /// Create a state reason on one or more lines Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="stateReasonSet"></param>
@@ -928,6 +1314,133 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SetStateReasons", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <returns>List&lt;StateReasonDetail&gt;</returns>
+        public List<StateReasonDetail> UpdateStateReasons(UpdateStateReasonsRequest updateStateReasonsRequest)
+        {
+            Oden.Client.ApiResponse<List<StateReasonDetail>> localVarResponse = UpdateStateReasonsWithHttpInfo(updateStateReasonsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <returns>ApiResponse of List&lt;StateReasonDetail&gt;</returns>
+        public Oden.Client.ApiResponse<List<StateReasonDetail>> UpdateStateReasonsWithHttpInfo(UpdateStateReasonsRequest updateStateReasonsRequest)
+        {
+            // verify the required parameter 'updateStateReasonsRequest' is set
+            if (updateStateReasonsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'updateStateReasonsRequest' when calling StatesApi->UpdateStateReasons");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = updateStateReasonsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<StateReasonDetail>>("/v2/state_reason/update", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateStateReasons", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;StateReasonDetail&gt;</returns>
+        public async System.Threading.Tasks.Task<List<StateReasonDetail>> UpdateStateReasonsAsync(UpdateStateReasonsRequest updateStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<StateReasonDetail>> localVarResponse = await UpdateStateReasonsWithHttpInfoAsync(updateStateReasonsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Rename, activate or deactivate a state reason on one or more lines Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="updateStateReasonsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;StateReasonDetail&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<StateReasonDetail>>> UpdateStateReasonsWithHttpInfoAsync(UpdateStateReasonsRequest updateStateReasonsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'updateStateReasonsRequest' is set
+            if (updateStateReasonsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'updateStateReasonsRequest' when calling StatesApi->UpdateStateReasons");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = updateStateReasonsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<StateReasonDetail>>("/v2/state_reason/update", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateStateReasons", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
