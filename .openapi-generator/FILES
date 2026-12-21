@@ -32,6 +32,7 @@ docs/DeleteMetricsRequest.md
 docs/Device.md
 docs/Factory.md
 docs/GenericError.md
+docs/GetProcessAiConfigRequest.md
 docs/Interval.md
 docs/IntervalBulkCreate.md
 docs/IntervalBulkDelete.md
@@ -59,6 +60,8 @@ docs/MetricsApi.md
 docs/OQLApi.md
 docs/OQLQuery.md
 docs/ParameterError.md
+docs/ProcessAIApi.md
+docs/ProcessAIConfig.md
 docs/Product.md
 docs/ProductAttribute.md
 docs/ProductAttributesApi.md
@@ -82,6 +85,7 @@ docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
 docs/SearchMetricsRequest.md
+docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetCalculatedMetricRequest.md
@@ -100,6 +104,7 @@ docs/SetMetricIntervalTypeMappingRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
 docs/SetPerformanceTargetRequest.md
+docs/SetProcessAiConfigRequest.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -129,6 +134,7 @@ src/Oden.Test/Api/MaintenanceWorkOrdersApiTests.cs
 src/Oden.Test/Api/MetricGroupsApiTests.cs
 src/Oden.Test/Api/MetricsApiTests.cs
 src/Oden.Test/Api/OQLApiTests.cs
+src/Oden.Test/Api/ProcessAIApiTests.cs
 src/Oden.Test/Api/ProductAttributesApiTests.cs
 src/Oden.Test/Api/ProductMappingsApiTests.cs
 src/Oden.Test/Api/ProductsApiTests.cs
@@ -163,6 +169,7 @@ src/Oden.Test/Model/DeleteMetricsRequestTests.cs
 src/Oden.Test/Model/DeviceTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
+src/Oden.Test/Model/GetProcessAiConfigRequestTests.cs
 src/Oden.Test/Model/IntervalBulkCreateTests.cs
 src/Oden.Test/Model/IntervalBulkDeleteTests.cs
 src/Oden.Test/Model/IntervalBulkUpdateTests.cs
@@ -184,6 +191,7 @@ src/Oden.Test/Model/MetricTests.cs
 src/Oden.Test/Model/MetricTypeTests.cs
 src/Oden.Test/Model/OQLQueryTests.cs
 src/Oden.Test/Model/ParameterErrorTests.cs
+src/Oden.Test/Model/ProcessAIConfigTests.cs
 src/Oden.Test/Model/ProductAttributeTests.cs
 src/Oden.Test/Model/ProductMappingTests.cs
 src/Oden.Test/Model/ProductTests.cs
@@ -202,6 +210,7 @@ src/Oden.Test/Model/SearchMachinesRequestTests.cs
 src/Oden.Test/Model/SearchMaintenanceWorkOrdersRequestTests.cs
 src/Oden.Test/Model/SearchMetricIntervalTypeMappingsRequestTests.cs
 src/Oden.Test/Model/SearchMetricsRequestTests.cs
+src/Oden.Test/Model/SearchProcessAiConfigRevisionsRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
 src/Oden.Test/Model/SetCalculatedMetricRequestComponentsInnerTests.cs
@@ -220,6 +229,7 @@ src/Oden.Test/Model/SetMetricIntervalTypeMappingRequestTests.cs
 src/Oden.Test/Model/SetMetricsRequestMetricsInnerTests.cs
 src/Oden.Test/Model/SetMetricsRequestTests.cs
 src/Oden.Test/Model/SetPerformanceTargetRequestTests.cs
+src/Oden.Test/Model/SetProcessAiConfigRequestTests.cs
 src/Oden.Test/Model/SetScrapYieldRequestTests.cs
 src/Oden.Test/Model/StateCategoryDetailTests.cs
 src/Oden.Test/Model/StateCategorySearchTests.cs
@@ -246,6 +256,7 @@ src/Oden/Api/MaintenanceWorkOrdersApi.cs
 src/Oden/Api/MetricGroupsApi.cs
 src/Oden/Api/MetricsApi.cs
 src/Oden/Api/OQLApi.cs
+src/Oden/Api/ProcessAIApi.cs
 src/Oden/Api/ProductAttributesApi.cs
 src/Oden/Api/ProductMappingsApi.cs
 src/Oden/Api/ProductsApi.cs
@@ -298,6 +309,7 @@ src/Oden/Model/DeleteMetricsRequest.cs
 src/Oden/Model/Device.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
+src/Oden/Model/GetProcessAiConfigRequest.cs
 src/Oden/Model/Interval.cs
 src/Oden/Model/IntervalBulkCreate.cs
 src/Oden/Model/IntervalBulkDelete.cs
@@ -319,6 +331,7 @@ src/Oden/Model/MetricIntervalTypeMapping.cs
 src/Oden/Model/MetricType.cs
 src/Oden/Model/OQLQuery.cs
 src/Oden/Model/ParameterError.cs
+src/Oden/Model/ProcessAIConfig.cs
 src/Oden/Model/Product.cs
 src/Oden/Model/ProductAttribute.cs
 src/Oden/Model/ProductMapping.cs
@@ -337,6 +350,7 @@ src/Oden/Model/SearchMachinesRequest.cs
 src/Oden/Model/SearchMaintenanceWorkOrdersRequest.cs
 src/Oden/Model/SearchMetricIntervalTypeMappingsRequest.cs
 src/Oden/Model/SearchMetricsRequest.cs
+src/Oden/Model/SearchProcessAiConfigRevisionsRequest.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
 src/Oden/Model/SetCalculatedMetricRequest.cs
@@ -355,6 +369,7 @@ src/Oden/Model/SetMetricIntervalTypeMappingRequest.cs
 src/Oden/Model/SetMetricsRequest.cs
 src/Oden/Model/SetMetricsRequestMetricsInner.cs
 src/Oden/Model/SetPerformanceTargetRequest.cs
+src/Oden/Model/SetProcessAiConfigRequest.cs
 src/Oden/Model/SetScrapYieldRequest.cs
 src/Oden/Model/StateCategory.cs
 src/Oden/Model/StateCategoryDetail.cs

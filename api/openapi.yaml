@@ -5711,6 +5711,305 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/process_ai_config/search:
+    post:
+      description: |
+        Returns the current (latest revision) Process AI configuration for one
+        line. Identify the line by `id`, or by `name` plus `factory`.
+
+        `config` is the full configuration document the Platform UI edits:
+        `stages[]` (each with `stageId`, `stageName`, `stageStatusOQL`,
+        `processMetrics[]`, `recommendation`, `stablePeriods`,
+        `currentConditions`), `monitorValues[]`, `footerValues[]`,
+        `variables[]`, `valueCapture`, `version` and `description`.
+
+        `revision` is the number to pass back to `set_process_ai_config` for
+        optimistic concurrency. A line that only has a legacy (v1) config is
+        returned converted to the stage-based format, with no `revision` or
+        `frontend_config_id`; saving it creates the first stage-based revision.
+
+        Returns 404 when the line does not exist, belongs to another
+        organization, or has no Process AI config. Requires read permission
+        on the line.
+      operationId: get_process_ai_config
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By line id:
+                summary: Config for a line by id
+                value:
+                  line:
+                    id: 9b2f6a5e-3c1d-4f7a-8e2b-1a2b3c4d5e6f
+              By line name:
+                summary: Config for a line by name within a factory
+                value:
+                  line:
+                    name: Line 1
+                    factory:
+                      name: Factory A
+            schema:
+              $ref: "#/components/schemas/get_process_ai_config_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcessAIConfig"
+          description: The current Process AI config for the line.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Get the Process AI config for a line
+      tags:
+      - Process AI
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/process_ai_config_revisions/search:
+    post:
+      description: |
+        Returns the revision history of a line's stage-based Process AI config,
+        newest first, including the full `config` of each revision, when it
+        became active (`valid_from`), when it was superseded (`valid_to`,
+        absent for the current revision) and who saved it.
+
+        `limit` caps how many revisions are returned (default 10, maximum 50).
+        To roll back, pass an older revision's `config` to
+        `set_process_ai_config` with the current `revision`.
+
+        Returns 404 when the line does not exist or belongs to another
+        organization, and an empty list when the line has no stage-based
+        config. Requires read permission on the line.
+      operationId: search_process_ai_config_revisions
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Last five revisions:
+                summary: The five most recent revisions for a line
+                value:
+                  line:
+                    id: 9b2f6a5e-3c1d-4f7a-8e2b-1a2b3c4d5e6f
+                  limit: 5
+            schema:
+              $ref: "#/components/schemas/search_process_ai_config_revisions_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ProcessAIConfig"
+                type: array
+          description: "Revisions of the line's Process AI config, newest first."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List revisions of a line's Process AI config
+      tags:
+      - Process AI
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/process_ai_config/set:
+    post:
+      description: |
+        Replaces the whole Process AI config of a line with `config` and
+        publishes it, exactly as Save + Publish in the Platform UI does. Read
+        the current config with `get_process_ai_config`, edit it, and send the
+        full document back; fields you leave out of `config` are not kept.
+        `config` must be a JSON object; only the parts the save acts on
+        (`stages`, `processMetrics[].metricGroupId`, `stageStatusOQL`,
+        `variables`) are validated.
+
+        Creates the line's config if it has none, otherwise writes a new
+        revision. Pass the `revision` you read to fail with 409 instead of
+        overwriting a newer save; omit it to write unconditionally (and when
+        the line has no config yet).
+
+        Saving also, in one transaction:
+        - ensures the `process_ai_active_recommendation` and `Operator Session`
+          custom interval types exist with an AUTO workflow on the line;
+        - for every distinct `processMetrics[].metricGroupId`, upserts a
+          recommendation metric (`<metric name>-rec`) on the line, a
+          recommendation metric group and the mapping between them;
+        - when stage status intervals are enabled for the organization,
+          creates or updates the scheduled query behind each stage's
+          `stageStatusOQL` (writing `intervalTypeId`, `customIntervalTypeId`,
+          `intervalTypeName` and `scheduledQueryId` back into the stage) and
+          disables managed stage status queries for the line that no stage
+          references any more.
+
+        Every `metricGroupId` and `scheduledQueryId` must belong to the line's
+        organization (404 otherwise). Requires write permission on the line;
+        creating, updating or disabling stage status scheduled queries also
+        requires an organization admin token.
+      operationId: set_process_ai_config
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Update with concurrency check:
+                summary: Save an edited config on top of revision 7
+                value:
+                  line:
+                    id: 9b2f6a5e-3c1d-4f7a-8e2b-1a2b3c4d5e6f
+                  revision: 7
+                  config:
+                    version: 2
+                    description: Raised the melt temperature thresholds
+                    stages:
+                    - stageId: default
+                      stageName: Default
+                      stageStatusOQL: ""
+                      processMetrics:
+                      - id: melt-temp
+                        metricGroupId: 1f0e2d3c-4b5a-6978-8a9b-0c1d2e3f4a5b
+                        shouldUseAverage: true
+                        changeThresholds:
+                          significant: 5
+                          moderate: 2
+                          differenceFunction: raw
+                      recommendation: ""
+                      stablePeriods: ""
+                      currentConditions: ""
+                    monitorValues: []
+                    footerValues: []
+            schema:
+              $ref: "#/components/schemas/set_process_ai_config_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProcessAIConfig"
+          description: The saved Process AI config.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Save and publish a line's Process AI config
+      tags:
+      - Process AI
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
   /v2/oql/query:
     post:
       description: |
@@ -7481,6 +7780,73 @@ components:
         match:
           $ref: "#/components/schemas/Match"
       type: object
+    ProcessAIConfig:
+      description: One revision of a line's Process AI config.
+      example:
+        frontend_config_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        revision: 0
+        valid_from: 2000-01-23T04:56:07.000+00:00
+        valid_to: 2000-01-23T04:56:07.000+00:00
+        updated_by_user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        updated_by_username: updated_by_username
+        config:
+          key: ""
+      properties:
+        frontend_config_id:
+          description: Id of the stored config. Absent for a legacy config that has
+            not been saved in the stage-based format yet.
+          format: uuid
+          readOnly: true
+          type: string
+        line:
+          $ref: "#/components/schemas/Line"
+        revision:
+          description: "Revision number, starting at 0. Pass it to `set_process_ai_config`\
+            \ for optimistic concurrency."
+          format: int64
+          readOnly: true
+          type: integer
+        valid_from:
+          description: When this revision became active.
+          format: date-time
+          readOnly: true
+          type: string
+        valid_to:
+          description: When this revision was superseded. Absent for the current revision.
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by_user_id:
+          description: Id of the user who saved this revision.
+          format: uuid
+          readOnly: true
+          type: string
+        updated_by_username:
+          description: Username of the user who saved this revision.
+          readOnly: true
+          type: string
+        config:
+          additionalProperties: true
+          description: The full Process AI configuration document.
+          type: object
+      type: object
     CalculatedMetric:
       description: |
         A calculated metric: `formula` evaluated over `components`, each bound to
@@ -8929,6 +9295,50 @@ components:
         end_time:
           format: date-time
           type: string
+      type: object
+    get_process_ai_config_request:
+      description: Identifies the line whose Process AI config to return.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+      required:
+      - line
+      type: object
+    search_process_ai_config_revisions_request:
+      description: Identifies the line whose Process AI config revisions to list.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        limit:
+          default: 10
+          description: "Maximum number of revisions to return, newest first."
+          maximum: 50
+          minimum: 1
+          type: integer
+      required:
+      - line
+      type: object
+    set_process_ai_config_request:
+      description: The full Process AI config to save for a line.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        config:
+          additionalProperties: true
+          description: The full Process AI configuration document. Replaces the current
+            config.
+          type: object
+        revision:
+          description: |
+            The revision you read. When set, the save fails with 409 if the
+            line's current revision is different. Omit when the line has no
+            config yet.
+          format: int64
+          minimum: 0
+          type: integer
+      required:
+      - config
+      - line
       type: object
     search_maintenance_work_orders_request:
       properties:
