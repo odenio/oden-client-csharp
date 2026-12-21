@@ -29,6 +29,27 @@ namespace Oden.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Unmap a product from a line
+        /// </summary>
+        /// <remarks>
+        /// Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <returns>ProductMapping</returns>
+        ProductMapping DeleteProductMapping(ProductMapping productMapping);
+
+        /// <summary>
+        /// Unmap a product from a line
+        /// </summary>
+        /// <remarks>
+        /// Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <returns>ApiResponse of ProductMapping</returns>
+        ApiResponse<ProductMapping> DeleteProductMappingWithHttpInfo(ProductMapping productMapping);
+        /// <summary>
         /// Search product-to-line mappings
         /// </summary>
         /// <remarks>
@@ -79,6 +100,29 @@ namespace Oden.Api
     public interface IProductMappingsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Unmap a product from a line
+        /// </summary>
+        /// <remarks>
+        /// Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ProductMapping</returns>
+        System.Threading.Tasks.Task<ProductMapping> DeleteProductMappingAsync(ProductMapping productMapping, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Unmap a product from a line
+        /// </summary>
+        /// <remarks>
+        /// Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ProductMapping)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ProductMapping>> DeleteProductMappingWithHttpInfoAsync(ProductMapping productMapping, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search product-to-line mappings
         /// </summary>
@@ -336,6 +380,133 @@ namespace Oden.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Unmap a product from a line Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <returns>ProductMapping</returns>
+        public ProductMapping DeleteProductMapping(ProductMapping productMapping)
+        {
+            Oden.Client.ApiResponse<ProductMapping> localVarResponse = DeleteProductMappingWithHttpInfo(productMapping);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unmap a product from a line Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <returns>ApiResponse of ProductMapping</returns>
+        public Oden.Client.ApiResponse<ProductMapping> DeleteProductMappingWithHttpInfo(ProductMapping productMapping)
+        {
+            // verify the required parameter 'productMapping' is set
+            if (productMapping == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'productMapping' when calling ProductMappingsApi->DeleteProductMapping");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = productMapping;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ProductMapping>("/v2/product_mapping/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteProductMapping", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Unmap a product from a line Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ProductMapping</returns>
+        public async System.Threading.Tasks.Task<ProductMapping> DeleteProductMappingAsync(ProductMapping productMapping, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<ProductMapping> localVarResponse = await DeleteProductMappingWithHttpInfoAsync(productMapping, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unmap a product from a line Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="productMapping"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ProductMapping)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ProductMapping>> DeleteProductMappingWithHttpInfoAsync(ProductMapping productMapping, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'productMapping' is set
+            if (productMapping == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'productMapping' when calling ProductMappingsApi->DeleteProductMapping");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = productMapping;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ProductMapping>("/v2/product_mapping/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteProductMapping", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

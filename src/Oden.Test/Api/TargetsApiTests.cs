@@ -55,6 +55,30 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test BulkSetTargets
+        /// </summary>
+        [Fact]
+        public void BulkSetTargetsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //BulkSetTargetsRequest bulkSetTargetsRequest = null;
+            //var response = instance.BulkSetTargets(bulkSetTargetsRequest);
+            //Assert.IsType<List<Target>>(response);
+        }
+
+        /// <summary>
+        /// Test DeleteTarget
+        /// </summary>
+        [Fact]
+        public void DeleteTargetTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //Target target = null;
+            //var response = instance.DeleteTarget(target);
+            //Assert.IsType<Target>(response);
+        }
+
+        /// <summary>
         /// Test SearchTargets
         /// </summary>
         [Fact]
@@ -64,6 +88,18 @@ namespace Oden.Test.Api
             //Target target = null;
             //var response = instance.SearchTargets(target);
             //Assert.IsType<List<Target>>(response);
+        }
+
+        /// <summary>
+        /// Test SetPerformanceTarget
+        /// </summary>
+        [Fact]
+        public void SetPerformanceTargetTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetPerformanceTargetRequest setPerformanceTargetRequest = null;
+            //var response = instance.SetPerformanceTarget(setPerformanceTargetRequest);
+            //Assert.IsType<Target>(response);
         }
 
         /// <summary>

@@ -55,6 +55,18 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteProductMapping
+        /// </summary>
+        [Fact]
+        public void DeleteProductMappingTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ProductMapping productMapping = null;
+            //var response = instance.DeleteProductMapping(productMapping);
+            //Assert.IsType<ProductMapping>(response);
+        }
+
+        /// <summary>
         /// Test SearchProductMappings
         /// </summary>
         [Fact]

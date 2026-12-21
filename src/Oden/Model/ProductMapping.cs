@@ -28,7 +28,7 @@ using OpenAPIDateConverter = Oden.Client.OpenAPIDateConverter;
 namespace Oden.Model
 {
     /// <summary>
-    /// An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created. 
+    /// An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created (&#x60;product_mapping/set&#x60;) or removed (&#x60;product_mapping/delete&#x60;). 
     /// </summary>
     [DataContract(Name = "ProductMapping")]
     public partial class ProductMapping : IValidatableObject

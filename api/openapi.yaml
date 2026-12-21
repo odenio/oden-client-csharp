@@ -1778,9 +1778,18 @@ paths:
   /v2/product/set:
     post:
       description: |
-        To **create** a new Product, include `name`, and omit `id` field.
+        To **create** a new Product, include `name`, and omit `id` field. `output_multiplier` is optional on
+        create and defaults to 1. Creating a product whose name already exists in the organization fails with 409.
 
-        To **update** an existing Product, include the `id` of the existing product the updated `name`.
+        To **update** an existing Product, include the `id` of the existing product plus the fields to change:
+        `name` (rename) and/or `output_multiplier`. A field that is omitted keeps its current value, so an update
+        that sends only `id` and `name` leaves the output multiplier as currently stored, whatever its value.
+
+        `output_multiplier`, when given, must be an integer of at least 1; an explicit 0 or negative value is
+        rejected with 400 on both create and update.
+
+        Requires an organization admin. The product is always created in, and updated within, the caller's
+        organization.
       operationId: set_product
       requestBody:
         content:
@@ -1790,11 +1799,21 @@ paths:
                 summary: Create a product.
                 value:
                   name: product name
+              create with output multiplier:
+                summary: Create a product that yields four units per cycle.
+                value:
+                  name: product name
+                  output_multiplier: 4
               update:
                 summary: Update existing product by providing the product ID.
                 value:
                   name: updated product name
                   id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+              update output multiplier:
+                summary: Change only the output multiplier of an existing product.
+                value:
+                  id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+                  output_multiplier: 2
             schema:
               $ref: "#/components/schemas/Product"
         required: true
@@ -2066,6 +2085,91 @@ paths:
         destructiveHint: false
         idempotentHint: true
         openWorldHint: false
+  /v2/product_mapping/delete:
+    post:
+      description: |
+        Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it
+        produces. Both `line` and `product` are required, and each may be identified the same way as in their
+        `search` endpoints (`id`, or `name` - a line by name also needs its `factory`).
+
+        - The Product itself is not deleted (use `product/delete` for that), and neither are runs or targets
+          recorded for this product on this line.
+        - Fails with 404 if the line or product does not exist in the caller's organization, or if the product
+          is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.
+
+        Requires an organization admin with write access to the line.
+      operationId: delete_product_mapping
+      requestBody:
+        content:
+          application/json:
+            examples:
+              delete by product ID and line ID:
+                summary: Unmap a product from a line by ids.
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  product:
+                    id: b5da7b1f-3c16-5084-a5da-95b2eba5a4db
+              delete by product name and line name+factory:
+                summary: Unmap a product from a line by names.
+                value:
+                  line:
+                    name: Line 01
+                    factory:
+                      id: e32d004e-ce8b-40bf-bbc1-14fd907d2f47
+                  product:
+                    name: 2AFBCA5E
+            schema:
+              $ref: "#/components/schemas/ProductMapping"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductMapping"
+          description: The removed mapping.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Unmap a product from a line
+      tags:
+      - Product Mappings
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/product_attribute/search:
     post:
       description: |
@@ -2306,6 +2410,12 @@ paths:
         - If the product or its mapping to the given line does not exist, they will be created.
         - If a target exists but with different parameters, it will be updated.
         - If the target exists with all the same parameters nothing is done.
+
+        `line`, `metric_group`, `product`, `target_value`, `lsl`, and `usl` are all required.
+
+        Requires an organization admin with write access to the line. The line, metric group, and product must
+        all belong to the line's organization (the caller's organization unless the caller is an Oden admin). The
+        product and mapping that may be created are created in that organization, on that line only.
       operationId: set_target
       requestBody:
         content:
@@ -2390,6 +2500,276 @@ paths:
                 $ref: "#/components/schemas/GenericError"
           description: Entity not found
       summary: Create or update a metric target
+      tags:
+      - Targets
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/target/delete:
+    post:
+      description: |
+        Delete the Target for one `line`, `metric_group`, and `product`. All three are required, and each may be
+        identified the same way as in `target/set` (any unique identifier from its `search` endpoint).
+        `target_value`, `lsl`, `usl`, and `match` are ignored.
+
+        - The product, its mapping to the line, and the metric group are not changed.
+        - Fails with 404 if any of the three does not exist in the line's organization, or if no target is set
+          for that combination. Deleting an already-deleted target therefore returns 404.
+
+        Requires an organization admin with write access to the line.
+      operationId: delete_target
+      requestBody:
+        content:
+          application/json:
+            examples:
+              delete by product, line, and metric group:
+                summary: "Delete the target for a metric group, line, and product."
+                value:
+                  line:
+                    id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+                  metric_group:
+                    name: metric group name
+                  product:
+                    id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+            schema:
+              $ref: "#/components/schemas/Target"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Target"
+          description: The deleted target.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a metric target
+      tags:
+      - Targets
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/targets/set:
+    post:
+      description: |
+        Create or update up to 500 Targets in one request. Each item in `targets` takes the same fields as
+        `target/set` (`line`, `metric_group`, `product`, `target_value`, `lsl`, `usl`, all required), and an
+        existing target for the same line, metric group, and product is updated in place.
+
+        The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the
+        writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on
+        a line the caller cannot write, the request fails with that item's error, the error message names the
+        item's index, and no target is changed.
+
+        Unlike `target/set`, this endpoint never creates products: every `product` must already exist. A product
+        that is not yet mapped to the item's line is mapped to it as a side effect of setting the target.
+
+        Requires an organization admin with write access to every line in the request. Each item's metric group
+        and product must belong to the same organization as its line.
+
+        The response lists the resulting targets in request order.
+      operationId: bulk_set_targets
+      requestBody:
+        content:
+          application/json:
+            examples:
+              set two targets:
+                summary: Set targets for two products on one line.
+                value:
+                  targets:
+                  - line:
+                      id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+                    metric_group:
+                      name: Line Speed
+                    product:
+                      name: PRODUCT-A
+                    lsl: 90
+                    target_value: 100
+                    usl: 110
+                  - line:
+                      id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+                    metric_group:
+                      name: Line Speed
+                    product:
+                      name: PRODUCT-B
+                    lsl: 45
+                    target_value: 50
+                    usl: 55
+            schema:
+              $ref: "#/components/schemas/bulk_set_targets_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Target"
+                type: array
+          description: "The resulting targets, in request order."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update many metric targets at once
+      tags:
+      - Targets
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/performance_target/set:
+    post:
+      description: |
+        Create or update the Target for a product on the metric group a line uses for performance (its rate
+        metric, the metric group labelled `performance` with the highest priority on that line). Use this when
+        you know the target rate but not which metric group the line uses for it; otherwise use `target/set`.
+
+        - `line`, `product`, and `target_value` are required.
+        - `lsl` defaults to 90% of `target_value` and `usl` to 110% of it. After defaults are applied,
+          `lsl <= target_value <= usl` must hold (so a negative `target_value` needs explicit limits).
+        - The product must already exist. A product that is not yet mapped to the line is mapped to it as a
+          side effect.
+        - Fails with 404 if the line has no performance metric group.
+        - Setting the same values again changes nothing.
+
+        Requires an organization admin with write access to the line. The product must belong to the line's
+        organization.
+      operationId: set_performance_target
+      requestBody:
+        content:
+          application/json:
+            examples:
+              set with default limits:
+                summary: "Set a target rate, with limits defaulting to +/-10%."
+                value:
+                  line:
+                    id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+                  product:
+                    name: PRODUCT-A
+                  target_value: 120
+              set with explicit limits:
+                summary: "Set a target rate with explicit limits, line by name."
+                value:
+                  line:
+                    name: Line 01
+                    factory:
+                      id: 0012ab4d-1234-123a-8c76-6ea9904be6df
+                  product:
+                    id: 0012ab4d-1234-123a-8c76-6ea2344be6df
+                  target_value: 120
+                  lsl: 100
+                  usl: 130
+            schema:
+              $ref: "#/components/schemas/set_performance_target_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Target"
+          description: "The resulting target, including the performance metric group\
+            \ it was set on."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a line's performance (rate) target for a product
       tags:
       - Targets
       x-mcp-annotations:
@@ -5172,6 +5552,7 @@ components:
       example:
         id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         name: name
+        output_multiplier: 1
         match: unique
       properties:
         id:
@@ -5179,16 +5560,23 @@ components:
           type: string
         name:
           type: string
+        output_multiplier:
+          description: |
+            How many units of output one production cycle of this product yields (for example, 4 for a four-cavity mold). Used when counting output. Only read by `product/set`; ignored by search and delete.
+          format: int64
+          minimum: 1
+          type: integer
         match:
           $ref: "#/components/schemas/Match"
       type: object
     ProductMapping:
       description: |
-        An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created.
+        An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created (`product_mapping/set`) or removed (`product_mapping/delete`).
       example:
         product:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
+          output_multiplier: 1
           match: unique
         line:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -5227,6 +5615,7 @@ components:
         product:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
+          output_multiplier: 1
           match: unique
         rule_based: true
         match: unique
@@ -5286,6 +5675,7 @@ components:
         product:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
+          output_multiplier: 1
           match: unique
         line:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -7019,6 +7409,43 @@ components:
       required:
       - ids
       - line
+      type: object
+    bulk_set_targets_request:
+      description: A list of targets to create or update together.
+      properties:
+        targets:
+          items:
+            $ref: "#/components/schemas/Target"
+          maxItems: 500
+          minItems: 1
+          type: array
+      required:
+      - targets
+      type: object
+    set_performance_target_request:
+      description: |
+        A target for a product on a line's performance metric group. The metric group is found from the line, so it is not part of the input.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        product:
+          $ref: "#/components/schemas/Product"
+        target_value:
+          description: The target rate. Required; a request without it is rejected
+            with 400.
+          format: double
+          type: number
+        lsl:
+          description: Lower specification limit. Defaults to 90% of `target_value`.
+          format: double
+          type: number
+        usl:
+          description: Upper specification limit. Defaults to 110% of `target_value`.
+          format: double
+          type: number
+      required:
+      - line
+      - product
       type: object
     bulk_update_intervals_200_response_failed_intervals_inner:
       example:

@@ -74,6 +74,15 @@ namespace Oden.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'OutputMultiplier'
+        /// </summary>
+        [Fact]
+        public void OutputMultiplierTest()
+        {
+            // TODO unit test for the property 'OutputMultiplier'
+        }
+
+        /// <summary>
         /// Test the property 'Match'
         /// </summary>
         [Fact]

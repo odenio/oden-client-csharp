@@ -29,6 +29,48 @@ namespace Oden.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Create or update many metric targets at once
+        /// </summary>
+        /// <remarks>
+        /// Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <returns>List&lt;Target&gt;</returns>
+        List<Target> BulkSetTargets(BulkSetTargetsRequest bulkSetTargetsRequest);
+
+        /// <summary>
+        /// Create or update many metric targets at once
+        /// </summary>
+        /// <remarks>
+        /// Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <returns>ApiResponse of List&lt;Target&gt;</returns>
+        ApiResponse<List<Target>> BulkSetTargetsWithHttpInfo(BulkSetTargetsRequest bulkSetTargetsRequest);
+        /// <summary>
+        /// Delete a metric target
+        /// </summary>
+        /// <remarks>
+        /// Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <returns>Target</returns>
+        Target DeleteTarget(Target target);
+
+        /// <summary>
+        /// Delete a metric target
+        /// </summary>
+        /// <remarks>
+        /// Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <returns>ApiResponse of Target</returns>
+        ApiResponse<Target> DeleteTargetWithHttpInfo(Target target);
+        /// <summary>
         /// Search metric targets
         /// </summary>
         /// <remarks>
@@ -50,10 +92,31 @@ namespace Oden.Api
         /// <returns>ApiResponse of List&lt;Target&gt;</returns>
         ApiResponse<List<Target>> SearchTargetsWithHttpInfo(Target target);
         /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product
+        /// </summary>
+        /// <remarks>
+        /// Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <returns>Target</returns>
+        Target SetPerformanceTarget(SetPerformanceTargetRequest setPerformanceTargetRequest);
+
+        /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product
+        /// </summary>
+        /// <remarks>
+        /// Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <returns>ApiResponse of Target</returns>
+        ApiResponse<Target> SetPerformanceTargetWithHttpInfo(SetPerformanceTargetRequest setPerformanceTargetRequest);
+        /// <summary>
         /// Create or update a metric target
         /// </summary>
         /// <remarks>
-        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -64,7 +127,7 @@ namespace Oden.Api
         /// Create or update a metric target
         /// </summary>
         /// <remarks>
-        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -79,6 +142,52 @@ namespace Oden.Api
     public interface ITargetsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Create or update many metric targets at once
+        /// </summary>
+        /// <remarks>
+        /// Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;Target&gt;</returns>
+        System.Threading.Tasks.Task<List<Target>> BulkSetTargetsAsync(BulkSetTargetsRequest bulkSetTargetsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update many metric targets at once
+        /// </summary>
+        /// <remarks>
+        /// Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;Target&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<Target>>> BulkSetTargetsWithHttpInfoAsync(BulkSetTargetsRequest bulkSetTargetsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delete a metric target
+        /// </summary>
+        /// <remarks>
+        /// Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Target</returns>
+        System.Threading.Tasks.Task<Target> DeleteTargetAsync(Target target, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a metric target
+        /// </summary>
+        /// <remarks>
+        /// Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Target)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Target>> DeleteTargetWithHttpInfoAsync(Target target, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search metric targets
         /// </summary>
@@ -103,10 +212,33 @@ namespace Oden.Api
         /// <returns>Task of ApiResponse (List&lt;Target&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<Target>>> SearchTargetsWithHttpInfoAsync(Target target, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product
+        /// </summary>
+        /// <remarks>
+        /// Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Target</returns>
+        System.Threading.Tasks.Task<Target> SetPerformanceTargetAsync(SetPerformanceTargetRequest setPerformanceTargetRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product
+        /// </summary>
+        /// <remarks>
+        /// Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Target)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Target>> SetPerformanceTargetWithHttpInfoAsync(SetPerformanceTargetRequest setPerformanceTargetRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Create or update a metric target
         /// </summary>
         /// <remarks>
-        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -118,7 +250,7 @@ namespace Oden.Api
         /// Create or update a metric target
         /// </summary>
         /// <remarks>
-        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -339,6 +471,260 @@ namespace Oden.Api
         }
 
         /// <summary>
+        /// Create or update many metric targets at once Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <returns>List&lt;Target&gt;</returns>
+        public List<Target> BulkSetTargets(BulkSetTargetsRequest bulkSetTargetsRequest)
+        {
+            Oden.Client.ApiResponse<List<Target>> localVarResponse = BulkSetTargetsWithHttpInfo(bulkSetTargetsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update many metric targets at once Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <returns>ApiResponse of List&lt;Target&gt;</returns>
+        public Oden.Client.ApiResponse<List<Target>> BulkSetTargetsWithHttpInfo(BulkSetTargetsRequest bulkSetTargetsRequest)
+        {
+            // verify the required parameter 'bulkSetTargetsRequest' is set
+            if (bulkSetTargetsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'bulkSetTargetsRequest' when calling TargetsApi->BulkSetTargets");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = bulkSetTargetsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<Target>>("/v2/targets/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkSetTargets", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update many metric targets at once Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;Target&gt;</returns>
+        public async System.Threading.Tasks.Task<List<Target>> BulkSetTargetsAsync(BulkSetTargetsRequest bulkSetTargetsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<Target>> localVarResponse = await BulkSetTargetsWithHttpInfoAsync(bulkSetTargetsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update many metric targets at once Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bulkSetTargetsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;Target&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<Target>>> BulkSetTargetsWithHttpInfoAsync(BulkSetTargetsRequest bulkSetTargetsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'bulkSetTargetsRequest' is set
+            if (bulkSetTargetsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'bulkSetTargetsRequest' when calling TargetsApi->BulkSetTargets");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = bulkSetTargetsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<Target>>("/v2/targets/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BulkSetTargets", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a metric target Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <returns>Target</returns>
+        public Target DeleteTarget(Target target)
+        {
+            Oden.Client.ApiResponse<Target> localVarResponse = DeleteTargetWithHttpInfo(target);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a metric target Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <returns>ApiResponse of Target</returns>
+        public Oden.Client.ApiResponse<Target> DeleteTargetWithHttpInfo(Target target)
+        {
+            // verify the required parameter 'target' is set
+            if (target == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'target' when calling TargetsApi->DeleteTarget");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = target;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Target>("/v2/target/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteTarget", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a metric target Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Target</returns>
+        public async System.Threading.Tasks.Task<Target> DeleteTargetAsync(Target target, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<Target> localVarResponse = await DeleteTargetWithHttpInfoAsync(target, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a metric target Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="target"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Target)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Target>> DeleteTargetWithHttpInfoAsync(Target target, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'target' is set
+            if (target == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'target' when calling TargetsApi->DeleteTarget");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = target;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Target>("/v2/target/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteTarget", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Search metric targets Search for a Target by &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. For each of these inputs, any of their unique indentifiers (as described in their &#x60;search&#x60; endpoint) may be used. See examples. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
@@ -466,7 +852,134 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a line&#39;s performance (rate) target for a product Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <returns>Target</returns>
+        public Target SetPerformanceTarget(SetPerformanceTargetRequest setPerformanceTargetRequest)
+        {
+            Oden.Client.ApiResponse<Target> localVarResponse = SetPerformanceTargetWithHttpInfo(setPerformanceTargetRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <returns>ApiResponse of Target</returns>
+        public Oden.Client.ApiResponse<Target> SetPerformanceTargetWithHttpInfo(SetPerformanceTargetRequest setPerformanceTargetRequest)
+        {
+            // verify the required parameter 'setPerformanceTargetRequest' is set
+            if (setPerformanceTargetRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setPerformanceTargetRequest' when calling TargetsApi->SetPerformanceTarget");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setPerformanceTargetRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Target>("/v2/performance_target/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetPerformanceTarget", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Target</returns>
+        public async System.Threading.Tasks.Task<Target> SetPerformanceTargetAsync(SetPerformanceTargetRequest setPerformanceTargetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<Target> localVarResponse = await SetPerformanceTargetWithHttpInfoAsync(setPerformanceTargetRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a line&#39;s performance (rate) target for a product Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setPerformanceTargetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Target)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Target>> SetPerformanceTargetWithHttpInfoAsync(SetPerformanceTargetRequest setPerformanceTargetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setPerformanceTargetRequest' is set
+            if (setPerformanceTargetRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setPerformanceTargetRequest' when calling TargetsApi->SetPerformanceTarget");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setPerformanceTargetRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Target>("/v2/performance_target/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetPerformanceTarget", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -478,7 +991,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -527,7 +1040,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>
@@ -540,7 +1053,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+        /// Create or update a metric target Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="target"></param>

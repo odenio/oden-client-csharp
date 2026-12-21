@@ -44,11 +44,13 @@ namespace Oden.Model
         /// </summary>
         /// <param name="id">id.</param>
         /// <param name="name">name.</param>
+        /// <param name="outputMultiplier">How many units of output one production cycle of this product yields (for example, 4 for a four-cavity mold). Used when counting output. Only read by &#x60;product/set&#x60;; ignored by search and delete. .</param>
         /// <param name="match">match.</param>
-        public Product(Guid id = default, string name = default, Match? match = default)
+        public Product(Guid id = default, string name = default, long outputMultiplier = default, Match? match = default)
         {
             this.Id = id;
             this.Name = name;
+            this.OutputMultiplier = outputMultiplier;
             this.Match = match;
         }
 
@@ -65,6 +67,13 @@ namespace Oden.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// How many units of output one production cycle of this product yields (for example, 4 for a four-cavity mold). Used when counting output. Only read by &#x60;product/set&#x60;; ignored by search and delete. 
+        /// </summary>
+        /// <value>How many units of output one production cycle of this product yields (for example, 4 for a four-cavity mold). Used when counting output. Only read by &#x60;product/set&#x60;; ignored by search and delete. </value>
+        [DataMember(Name = "output_multiplier", EmitDefaultValue = false)]
+        public long OutputMultiplier { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -74,6 +83,7 @@ namespace Oden.Model
             sb.Append("class Product {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  OutputMultiplier: ").Append(OutputMultiplier).Append("\n");
             sb.Append("  Match: ").Append(Match).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -95,6 +105,12 @@ namespace Oden.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // OutputMultiplier (long) minimum
+            if (this.OutputMultiplier < (long)1)
+            {
+                yield return new ValidationResult("Invalid value for OutputMultiplier, must be a value greater than or equal to 1.", new [] { "OutputMultiplier" });
+            }
+
             yield break;
         }
     }
