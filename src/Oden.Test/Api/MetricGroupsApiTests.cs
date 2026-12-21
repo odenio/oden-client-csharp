@@ -55,6 +55,30 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteMetricGroup
+        /// </summary>
+        [Fact]
+        public void DeleteMetricGroupTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DeleteMetricGroupRequest deleteMetricGroupRequest = null;
+            //var response = instance.DeleteMetricGroup(deleteMetricGroupRequest);
+            //Assert.IsType<MetricGroup>(response);
+        }
+
+        /// <summary>
+        /// Test DeleteMetricGroupMappings
+        /// </summary>
+        [Fact]
+        public void DeleteMetricGroupMappingsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetMetricGroupMappingsRequest setMetricGroupMappingsRequest = null;
+            //var response = instance.DeleteMetricGroupMappings(setMetricGroupMappingsRequest);
+            //Assert.IsType<List<MetricGroupMapping>>(response);
+        }
+
+        /// <summary>
         /// Test SearchMetricGroups
         /// </summary>
         [Fact]
@@ -64,6 +88,42 @@ namespace Oden.Test.Api
             //MetricGroup metricGroup = null;
             //var response = instance.SearchMetricGroups(metricGroup);
             //Assert.IsType<List<MetricGroup>>(response);
+        }
+
+        /// <summary>
+        /// Test SetMetricGroup
+        /// </summary>
+        [Fact]
+        public void SetMetricGroupTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetMetricGroupRequest setMetricGroupRequest = null;
+            //var response = instance.SetMetricGroup(setMetricGroupRequest);
+            //Assert.IsType<MetricGroup>(response);
+        }
+
+        /// <summary>
+        /// Test SetMetricGroupLabels
+        /// </summary>
+        [Fact]
+        public void SetMetricGroupLabelsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetMetricGroupLabelsRequest setMetricGroupLabelsRequest = null;
+            //var response = instance.SetMetricGroupLabels(setMetricGroupLabelsRequest);
+            //Assert.IsType<MetricGroup>(response);
+        }
+
+        /// <summary>
+        /// Test SetMetricGroupMappings
+        /// </summary>
+        [Fact]
+        public void SetMetricGroupMappingsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetMetricGroupMappingsRequest setMetricGroupMappingsRequest = null;
+            //var response = instance.SetMetricGroupMappings(setMetricGroupMappingsRequest);
+            //Assert.IsType<List<MetricGroupMapping>>(response);
         }
     }
 }

@@ -29,10 +29,52 @@ namespace Oden.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Delete a metric group
+        /// </summary>
+        /// <remarks>
+        /// Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <returns>MetricGroup</returns>
+        MetricGroup DeleteMetricGroup(DeleteMetricGroupRequest deleteMetricGroupRequest);
+
+        /// <summary>
+        /// Delete a metric group
+        /// </summary>
+        /// <remarks>
+        /// Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <returns>ApiResponse of MetricGroup</returns>
+        ApiResponse<MetricGroup> DeleteMetricGroupWithHttpInfo(DeleteMetricGroupRequest deleteMetricGroupRequest);
+        /// <summary>
+        /// Unmap metrics from metric groups
+        /// </summary>
+        /// <remarks>
+        /// Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>List&lt;MetricGroupMapping&gt;</returns>
+        List<MetricGroupMapping> DeleteMetricGroupMappings(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest);
+
+        /// <summary>
+        /// Unmap metrics from metric groups
+        /// </summary>
+        /// <remarks>
+        /// Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>ApiResponse of List&lt;MetricGroupMapping&gt;</returns>
+        ApiResponse<List<MetricGroupMapping>> DeleteMetricGroupMappingsWithHttpInfo(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest);
+        /// <summary>
         /// Search metric groups
         /// </summary>
         /// <remarks>
-        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
@@ -43,12 +85,75 @@ namespace Oden.Api
         /// Search metric groups
         /// </summary>
         /// <remarks>
-        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
         /// <returns>ApiResponse of List&lt;MetricGroup&gt;</returns>
         ApiResponse<List<MetricGroup>> SearchMetricGroupsWithHttpInfo(MetricGroup metricGroup);
+        /// <summary>
+        /// Create or update a metric group
+        /// </summary>
+        /// <remarks>
+        /// A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <returns>MetricGroup</returns>
+        MetricGroup SetMetricGroup(SetMetricGroupRequest setMetricGroupRequest);
+
+        /// <summary>
+        /// Create or update a metric group
+        /// </summary>
+        /// <remarks>
+        /// A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <returns>ApiResponse of MetricGroup</returns>
+        ApiResponse<MetricGroup> SetMetricGroupWithHttpInfo(SetMetricGroupRequest setMetricGroupRequest);
+        /// <summary>
+        /// Replace a metric group&#39;s labels
+        /// </summary>
+        /// <remarks>
+        /// Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <returns>MetricGroup</returns>
+        MetricGroup SetMetricGroupLabels(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest);
+
+        /// <summary>
+        /// Replace a metric group&#39;s labels
+        /// </summary>
+        /// <remarks>
+        /// Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <returns>ApiResponse of MetricGroup</returns>
+        ApiResponse<MetricGroup> SetMetricGroupLabelsWithHttpInfo(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest);
+        /// <summary>
+        /// Map metrics into metric groups
+        /// </summary>
+        /// <remarks>
+        /// Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>List&lt;MetricGroupMapping&gt;</returns>
+        List<MetricGroupMapping> SetMetricGroupMappings(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest);
+
+        /// <summary>
+        /// Map metrics into metric groups
+        /// </summary>
+        /// <remarks>
+        /// Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>ApiResponse of List&lt;MetricGroupMapping&gt;</returns>
+        ApiResponse<List<MetricGroupMapping>> SetMetricGroupMappingsWithHttpInfo(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest);
         #endregion Synchronous Operations
     }
 
@@ -59,10 +164,56 @@ namespace Oden.Api
     {
         #region Asynchronous Operations
         /// <summary>
+        /// Delete a metric group
+        /// </summary>
+        /// <remarks>
+        /// Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricGroup</returns>
+        System.Threading.Tasks.Task<MetricGroup> DeleteMetricGroupAsync(DeleteMetricGroupRequest deleteMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a metric group
+        /// </summary>
+        /// <remarks>
+        /// Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricGroup)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MetricGroup>> DeleteMetricGroupWithHttpInfoAsync(DeleteMetricGroupRequest deleteMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Unmap metrics from metric groups
+        /// </summary>
+        /// <remarks>
+        /// Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;MetricGroupMapping&gt;</returns>
+        System.Threading.Tasks.Task<List<MetricGroupMapping>> DeleteMetricGroupMappingsAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Unmap metrics from metric groups
+        /// </summary>
+        /// <remarks>
+        /// Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;MetricGroupMapping&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<MetricGroupMapping>>> DeleteMetricGroupMappingsWithHttpInfoAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Search metric groups
         /// </summary>
         /// <remarks>
-        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
@@ -74,13 +225,82 @@ namespace Oden.Api
         /// Search metric groups
         /// </summary>
         /// <remarks>
-        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;MetricGroup&gt;)</returns>
         System.Threading.Tasks.Task<ApiResponse<List<MetricGroup>>> SearchMetricGroupsWithHttpInfoAsync(MetricGroup metricGroup, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update a metric group
+        /// </summary>
+        /// <remarks>
+        /// A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricGroup</returns>
+        System.Threading.Tasks.Task<MetricGroup> SetMetricGroupAsync(SetMetricGroupRequest setMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a metric group
+        /// </summary>
+        /// <remarks>
+        /// A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricGroup)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MetricGroup>> SetMetricGroupWithHttpInfoAsync(SetMetricGroupRequest setMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Replace a metric group&#39;s labels
+        /// </summary>
+        /// <remarks>
+        /// Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricGroup</returns>
+        System.Threading.Tasks.Task<MetricGroup> SetMetricGroupLabelsAsync(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Replace a metric group&#39;s labels
+        /// </summary>
+        /// <remarks>
+        /// Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricGroup)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MetricGroup>> SetMetricGroupLabelsWithHttpInfoAsync(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Map metrics into metric groups
+        /// </summary>
+        /// <remarks>
+        /// Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;MetricGroupMapping&gt;</returns>
+        System.Threading.Tasks.Task<List<MetricGroupMapping>> SetMetricGroupMappingsAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Map metrics into metric groups
+        /// </summary>
+        /// <remarks>
+        /// Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;MetricGroupMapping&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<MetricGroupMapping>>> SetMetricGroupMappingsWithHttpInfoAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -295,7 +515,261 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Delete a metric group Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <returns>MetricGroup</returns>
+        public MetricGroup DeleteMetricGroup(DeleteMetricGroupRequest deleteMetricGroupRequest)
+        {
+            Oden.Client.ApiResponse<MetricGroup> localVarResponse = DeleteMetricGroupWithHttpInfo(deleteMetricGroupRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a metric group Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <returns>ApiResponse of MetricGroup</returns>
+        public Oden.Client.ApiResponse<MetricGroup> DeleteMetricGroupWithHttpInfo(DeleteMetricGroupRequest deleteMetricGroupRequest)
+        {
+            // verify the required parameter 'deleteMetricGroupRequest' is set
+            if (deleteMetricGroupRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'deleteMetricGroupRequest' when calling MetricGroupsApi->DeleteMetricGroup");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = deleteMetricGroupRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MetricGroup>("/v2/metric_group/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteMetricGroup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a metric group Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricGroup</returns>
+        public async System.Threading.Tasks.Task<MetricGroup> DeleteMetricGroupAsync(DeleteMetricGroupRequest deleteMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<MetricGroup> localVarResponse = await DeleteMetricGroupWithHttpInfoAsync(deleteMetricGroupRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a metric group Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="deleteMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricGroup)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<MetricGroup>> DeleteMetricGroupWithHttpInfoAsync(DeleteMetricGroupRequest deleteMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'deleteMetricGroupRequest' is set
+            if (deleteMetricGroupRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'deleteMetricGroupRequest' when calling MetricGroupsApi->DeleteMetricGroup");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = deleteMetricGroupRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MetricGroup>("/v2/metric_group/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteMetricGroup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Unmap metrics from metric groups Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>List&lt;MetricGroupMapping&gt;</returns>
+        public List<MetricGroupMapping> DeleteMetricGroupMappings(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest)
+        {
+            Oden.Client.ApiResponse<List<MetricGroupMapping>> localVarResponse = DeleteMetricGroupMappingsWithHttpInfo(setMetricGroupMappingsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unmap metrics from metric groups Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>ApiResponse of List&lt;MetricGroupMapping&gt;</returns>
+        public Oden.Client.ApiResponse<List<MetricGroupMapping>> DeleteMetricGroupMappingsWithHttpInfo(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest)
+        {
+            // verify the required parameter 'setMetricGroupMappingsRequest' is set
+            if (setMetricGroupMappingsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupMappingsRequest' when calling MetricGroupsApi->DeleteMetricGroupMappings");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupMappingsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<MetricGroupMapping>>("/v2/metric_group_mappings/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteMetricGroupMappings", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Unmap metrics from metric groups Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;MetricGroupMapping&gt;</returns>
+        public async System.Threading.Tasks.Task<List<MetricGroupMapping>> DeleteMetricGroupMappingsAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<MetricGroupMapping>> localVarResponse = await DeleteMetricGroupMappingsWithHttpInfoAsync(setMetricGroupMappingsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Unmap metrics from metric groups Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;MetricGroupMapping&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<MetricGroupMapping>>> DeleteMetricGroupMappingsWithHttpInfoAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setMetricGroupMappingsRequest' is set
+            if (setMetricGroupMappingsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupMappingsRequest' when calling MetricGroupsApi->DeleteMetricGroupMappings");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupMappingsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<MetricGroupMapping>>("/v2/metric_group_mappings/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteMetricGroupMappings", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
@@ -307,7 +781,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
@@ -356,7 +830,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
@@ -369,7 +843,7 @@ namespace Oden.Api
         }
 
         /// <summary>
-        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+        /// Search metric groups Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="metricGroup"></param>
@@ -415,6 +889,387 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SearchMetricGroups", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a metric group A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <returns>MetricGroup</returns>
+        public MetricGroup SetMetricGroup(SetMetricGroupRequest setMetricGroupRequest)
+        {
+            Oden.Client.ApiResponse<MetricGroup> localVarResponse = SetMetricGroupWithHttpInfo(setMetricGroupRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a metric group A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <returns>ApiResponse of MetricGroup</returns>
+        public Oden.Client.ApiResponse<MetricGroup> SetMetricGroupWithHttpInfo(SetMetricGroupRequest setMetricGroupRequest)
+        {
+            // verify the required parameter 'setMetricGroupRequest' is set
+            if (setMetricGroupRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupRequest' when calling MetricGroupsApi->SetMetricGroup");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MetricGroup>("/v2/metric_group/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricGroup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a metric group A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricGroup</returns>
+        public async System.Threading.Tasks.Task<MetricGroup> SetMetricGroupAsync(SetMetricGroupRequest setMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<MetricGroup> localVarResponse = await SetMetricGroupWithHttpInfoAsync(setMetricGroupRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a metric group A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricGroup)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<MetricGroup>> SetMetricGroupWithHttpInfoAsync(SetMetricGroupRequest setMetricGroupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setMetricGroupRequest' is set
+            if (setMetricGroupRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupRequest' when calling MetricGroupsApi->SetMetricGroup");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MetricGroup>("/v2/metric_group/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricGroup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace a metric group&#39;s labels Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <returns>MetricGroup</returns>
+        public MetricGroup SetMetricGroupLabels(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest)
+        {
+            Oden.Client.ApiResponse<MetricGroup> localVarResponse = SetMetricGroupLabelsWithHttpInfo(setMetricGroupLabelsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace a metric group&#39;s labels Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <returns>ApiResponse of MetricGroup</returns>
+        public Oden.Client.ApiResponse<MetricGroup> SetMetricGroupLabelsWithHttpInfo(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest)
+        {
+            // verify the required parameter 'setMetricGroupLabelsRequest' is set
+            if (setMetricGroupLabelsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupLabelsRequest' when calling MetricGroupsApi->SetMetricGroupLabels");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupLabelsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MetricGroup>("/v2/metric_group_labels/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricGroupLabels", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace a metric group&#39;s labels Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MetricGroup</returns>
+        public async System.Threading.Tasks.Task<MetricGroup> SetMetricGroupLabelsAsync(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<MetricGroup> localVarResponse = await SetMetricGroupLabelsWithHttpInfoAsync(setMetricGroupLabelsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace a metric group&#39;s labels Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupLabelsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MetricGroup)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<MetricGroup>> SetMetricGroupLabelsWithHttpInfoAsync(SetMetricGroupLabelsRequest setMetricGroupLabelsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setMetricGroupLabelsRequest' is set
+            if (setMetricGroupLabelsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupLabelsRequest' when calling MetricGroupsApi->SetMetricGroupLabels");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupLabelsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MetricGroup>("/v2/metric_group_labels/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricGroupLabels", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Map metrics into metric groups Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>List&lt;MetricGroupMapping&gt;</returns>
+        public List<MetricGroupMapping> SetMetricGroupMappings(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest)
+        {
+            Oden.Client.ApiResponse<List<MetricGroupMapping>> localVarResponse = SetMetricGroupMappingsWithHttpInfo(setMetricGroupMappingsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Map metrics into metric groups Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <returns>ApiResponse of List&lt;MetricGroupMapping&gt;</returns>
+        public Oden.Client.ApiResponse<List<MetricGroupMapping>> SetMetricGroupMappingsWithHttpInfo(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest)
+        {
+            // verify the required parameter 'setMetricGroupMappingsRequest' is set
+            if (setMetricGroupMappingsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupMappingsRequest' when calling MetricGroupsApi->SetMetricGroupMappings");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupMappingsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<MetricGroupMapping>>("/v2/metric_group_mappings/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricGroupMappings", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Map metrics into metric groups Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;MetricGroupMapping&gt;</returns>
+        public async System.Threading.Tasks.Task<List<MetricGroupMapping>> SetMetricGroupMappingsAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<MetricGroupMapping>> localVarResponse = await SetMetricGroupMappingsWithHttpInfoAsync(setMetricGroupMappingsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Map metrics into metric groups Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setMetricGroupMappingsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;MetricGroupMapping&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<MetricGroupMapping>>> SetMetricGroupMappingsWithHttpInfoAsync(SetMetricGroupMappingsRequest setMetricGroupMappingsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setMetricGroupMappingsRequest' is set
+            if (setMetricGroupMappingsRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setMetricGroupMappingsRequest' when calling MetricGroupsApi->SetMetricGroupMappings");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setMetricGroupMappingsRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<MetricGroupMapping>>("/v2/metric_group_mappings/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetMetricGroupMappings", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -303,6 +303,8 @@ paths:
 
         Search for all Metric Groups:
         - `match: all`
+
+        Each result includes the group's current `labels`.
       operationId: search_metric_groups
       requestBody:
         content:
@@ -369,6 +371,461 @@ paths:
       - Metric Groups
       x-mcp-annotations:
         readOnlyHint: true
+        openWorldHint: false
+  /v2/metric_group/set:
+    post:
+      description: |
+        A metric group is your organization's name for one kind of measurement
+        (for example "Line Speed" or "Melt Temperature") that metrics on many
+        lines are mapped into. Its `unit_kind_of_quantity` says what the
+        measurement is (`VELOCITY`, `TEMPERATURE`, ...); a metric can only be
+        mapped into a group whose kind matches the metric's unit.
+
+        **Create** (no `id`): `name` and `unit_kind_of_quantity` are required.
+        The group is created in your organization. If your organization
+        already has a group with exactly this `name`, it is not duplicated:
+        with the same `unit_kind_of_quantity` it is returned (with
+        `description` applied when you sent one), and with a different
+        `unit_kind_of_quantity` the request is a 409. Calling create again is
+        therefore safe.
+
+        **Update** (with `id`): fields you omit keep their current value. A
+        group cannot be moved to another organization. Renaming onto the name
+        of another of the organization's groups is a 409. Changing
+        `unit_kind_of_quantity` clears the unit of every metric mapped into
+        the group, because those units no longer match.
+
+        Labels are not changed here; use `set_metric_group_labels`. The
+        response includes the group's current labels.
+
+        Requires an organization admin token.
+      operationId: set_metric_group
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a line speed group
+                value:
+                  name: Line Speed
+                  description: Speed of the line at the haul-off
+                  unit_kind_of_quantity: VELOCITY
+              Rename:
+                summary: Rename a group by id
+                value:
+                  id: 6f3b3a52-1d4e-4c1a-9a35-2c8f0b7d9e11
+                  name: Haul-off Speed
+            schema:
+              $ref: "#/components/schemas/set_metric_group_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricGroup"
+          description: The metric group after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a metric group
+      tags:
+      - Metric Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/metric_group/delete:
+    post:
+      description: |
+        Deletes one of your organization's metric groups, identified by `id` or
+        by `name`. Deleting also removes every metric's mapping into the group,
+        the group's labels, and the targets defined on it. History is kept, but
+        there is no undelete endpoint.
+
+        Returns the group as it was before deletion. A group that does not
+        exist (or was already deleted) is a 404.
+
+        Requires an organization admin token.
+      operationId: delete_metric_group
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete a group by id
+                value:
+                  metric_group:
+                    id: 6f3b3a52-1d4e-4c1a-9a35-2c8f0b7d9e11
+            schema:
+              $ref: "#/components/schemas/delete_metric_group_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricGroup"
+          description: The deleted metric group.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a metric group
+      tags:
+      - Metric Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/metric_group_labels/set:
+    post:
+      description: |
+        Labels tell the platform what a metric group means for a line, for
+        example which group is a line's `PERFORMANCE` (speed), `PRODUCTION`
+        (output count) or `QUALITY` measure.
+
+        **This replaces the group's whole label set.** Labels you leave out are
+        removed, and `labels: []` clears them all. To add one label, read the
+        current labels with `search_metric_groups` and send them back together
+        with the new one.
+
+        `priority` is required (an integer of 1 or more) for `COST`,
+        `COST_TARGET`, `CYCLE_TIME`, `MATERIAL`, `PERFORMANCE`, `PRODUCTION` and
+        `QUALITY`, and optional for the others. When a line has metrics in
+        several groups with the same label, the group with the lowest priority
+        number wins. Within an organization each (label, priority) pair can be
+        held by only one group; taking a pair another group holds is a 409 that
+        names that group.
+
+        Requires an organization admin token.
+      operationId: set_metric_group_labels
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Make a group the line speed:
+                summary: Label a group as the primary performance (speed) measure
+                value:
+                  metric_group:
+                    name: Line Speed
+                  labels:
+                  - name: PERFORMANCE
+                    priority: 1
+                  - name: PROCESS
+              Clear labels:
+                summary: Remove every label from a group
+                value:
+                  metric_group:
+                    id: 6f3b3a52-1d4e-4c1a-9a35-2c8f0b7d9e11
+                  labels: []
+            schema:
+              $ref: "#/components/schemas/set_metric_group_labels_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetricGroup"
+          description: The metric group with its new labels.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Replace a metric group's labels
+      tags:
+      - Metric Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/metric_group_mappings/set:
+    post:
+      description: |
+        Maps each `metric_id` into its `metric_group` (by `id` or `name`). A
+        metric may belong to several groups; existing mappings are kept and
+        reported with `changed: false`, so calling this again is a no-op.
+
+        Every metric must be an active metric on a line of the group's
+        organization that you can write to, and a metric that has a unit must
+        have one whose kind matches the group's `unit_kind_of_quantity`. The
+        whole request is checked before anything is written, then applied in
+        one transaction: either every mapping is made or none is. At most 500
+        mappings per request.
+
+        Requires an organization admin token.
+      operationId: set_metric_group_mappings
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Map two metrics:
+                summary: Map two lines' speed metrics into one group
+                value:
+                  mappings:
+                  - metric_id: 0b7a6c1e-4f2d-4e8b-9c3a-5d1e2f3a4b5c
+                    metric_group:
+                      name: Line Speed
+                  - metric_id: 9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b
+                    metric_group:
+                      name: Line Speed
+            schema:
+              $ref: "#/components/schemas/set_metric_group_mappings_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/MetricGroupMapping"
+                type: array
+          description: "One result per requested mapping, in request order."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Map metrics into metric groups
+      tags:
+      - Metric Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: true
+        openWorldHint: false
+  /v2/metric_group_mappings/delete:
+    post:
+      description: |
+        Removes each `metric_id` from its `metric_group` (by `id` or `name`).
+        The metric and the group themselves are not deleted. A metric that is
+        not in the group is reported with `changed: false`, so calling this
+        again is a no-op.
+
+        The same checks as `set_metric_group_mappings` apply (metric on a
+        writable line of the group's organization), and the request is applied
+        in one transaction. At most 500 mappings per request.
+
+        Requires an organization admin token.
+      operationId: delete_metric_group_mappings
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Unmap one metric:
+                summary: Remove a metric from a group
+                value:
+                  mappings:
+                  - metric_id: 0b7a6c1e-4f2d-4e8b-9c3a-5d1e2f3a4b5c
+                    metric_group:
+                      id: 6f3b3a52-1d4e-4c1a-9a35-2c8f0b7d9e11
+            schema:
+              $ref: "#/components/schemas/set_metric_group_mappings_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/MetricGroupMapping"
+                type: array
+          description: "One result per requested mapping, in request order."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Unmap metrics from metric groups
+      tags:
+      - Metric Groups
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
         openWorldHint: false
   /v2/metrics/search:
     post:
@@ -4135,6 +4592,11 @@ components:
           description: description
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           unit_kind_of_quantity: unit_kind_of_quantity
+          labels:
+          - name: CONTROLLABLE
+            priority: 1
+          - name: CONTROLLABLE
+            priority: 1
           match: unique
         product:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -4843,6 +5305,11 @@ components:
         description: description
         id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         unit_kind_of_quantity: unit_kind_of_quantity
+        labels:
+        - name: CONTROLLABLE
+          priority: 1
+        - name: CONTROLLABLE
+          priority: 1
         match: unique
       properties:
         name:
@@ -4854,8 +5321,111 @@ components:
           type: string
         unit_kind_of_quantity:
           type: string
+        labels:
+          description: |
+            The group's labels. Returned by search and by the metric group write endpoints; ignored on input.
+          items:
+            $ref: "#/components/schemas/MetricGroupLabel"
+          readOnly: true
+          type: array
         match:
           $ref: "#/components/schemas/Match"
+      type: object
+    MetricGroupLabel:
+      description: One label on a metric group.
+      example:
+        name: CONTROLLABLE
+        priority: 1
+      properties:
+        name:
+          description: |
+            What a metric group means for a line. The common ones: `PERFORMANCE`
+            (line speed), `PRODUCTION` (output count), `QUALITY`, `CYCLE_TIME`,
+            `UPTIME`, `PROCESS` (a process variable), `SET_POINT`, `CONTROLLABLE`,
+            `MATERIAL`, `COST`.
+          enum:
+          - CONTROLLABLE
+          - COST
+          - COST_TARGET
+          - CYCLE_TIME
+          - FAULT_CODE
+          - MATERIAL
+          - PERFORMANCE
+          - PPO_PROCESS_METRIC
+          - PREDICTION
+          - PREDICTIVE_QUALITY_INPUT
+          - PROCESS
+          - PRODUCTION
+          - QUALITY
+          - RCA_EXCLUDE
+          - REC_SYS_INPUT
+          - SET_POINT
+          - STABILITY
+          - UPTIME
+          type: string
+          x-enum-varnames:
+          - LabelControllable
+          - LabelCost
+          - LabelCostTarget
+          - LabelCycleTime
+          - LabelFaultCode
+          - LabelMaterial
+          - LabelPerformance
+          - LabelPPOProcessMetric
+          - LabelPrediction
+          - LabelPredictiveQualityInput
+          - LabelProcess
+          - LabelProduction
+          - LabelQuality
+          - LabelRCAExclude
+          - LabelRecSysInput
+          - LabelSetPoint
+          - LabelStability
+          - LabelUptime
+        priority:
+          description: |
+            Lower wins when several of a line's groups carry the label. Required for COST, COST_TARGET, CYCLE_TIME, MATERIAL, PERFORMANCE, PRODUCTION and QUALITY.
+          minimum: 1
+          type: integer
+      required:
+      - name
+      type: object
+    MetricGroupMapping:
+      description: |
+        A metric's membership in a metric group. In requests, give `metric_id` and `metric_group`; `line_id` and `changed` are returned by the mapping write endpoints.
+      example:
+        metric_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        metric_group:
+          name: name
+          description: description
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          unit_kind_of_quantity: unit_kind_of_quantity
+          labels:
+          - name: CONTROLLABLE
+            priority: 1
+          - name: CONTROLLABLE
+            priority: 1
+          match: unique
+        line_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        changed: true
+      properties:
+        metric_id:
+          format: uuid
+          type: string
+        metric_group:
+          $ref: "#/components/schemas/MetricGroup"
+        line_id:
+          description: The line the metric is on.
+          format: uuid
+          readOnly: true
+          type: string
+        changed:
+          description: False when the mapping was already in the requested state.
+          readOnly: true
+          type: boolean
+      required:
+      - metric_group
+      - metric_id
       type: object
     MetricType:
       description: |
@@ -5322,6 +5892,114 @@ components:
       - error
       - id
       - retryable
+      type: object
+    set_metric_group_request:
+      description: |
+        A metric group to create (no `id`) or update (with `id`).
+      properties:
+        id:
+          description: The group to update. Omit to create.
+          format: uuid
+          type: string
+        name:
+          description: Display name. Required on create.
+          maxLength: 1000
+          type: string
+        description:
+          maxLength: 1000
+          type: string
+        unit_kind_of_quantity:
+          description: |
+            What the group measures. A metric can only be mapped into a
+            group whose kind matches the kind of the metric's unit.
+          enum:
+          - MASS
+          - LENGTH
+          - TIME
+          - AMOUNT_OF_SUBSTANCE
+          - ELECTRIC_CURRENT
+          - TEMPERATURE
+          - LUMINOUS_INTENSITY
+          - VOLUME
+          - AREA
+          - VELOCITY
+          - ACCELERATION
+          - FREQUENCY
+          - PRESSURE
+          - MAX_DENSITY
+          - AREA_MASS_DENSITY
+          - LINEAR_MASS_DENSITY
+          - BINARY
+          - COUNT
+          - RATIO
+          - FORCE
+          - MASS_FLOW_RATE
+          - VOLUME_FLOW_RATE
+          - VOLTAGE
+          - POWER
+          - ENERGY
+          - PLANE_ANGLE
+          - SOLID_ANGLE
+          type: string
+          x-enum-varnames:
+          - KindOfQuantityMass
+          - KindOfQuantityLength
+          - KindOfQuantityTime
+          - KindOfQuantityAmountOfSubstance
+          - KindOfQuantityElectricCurrent
+          - KindOfQuantityTemperature
+          - KindOfQuantityLuminousIntensity
+          - KindOfQuantityVolume
+          - KindOfQuantityArea
+          - KindOfQuantityVelocity
+          - KindOfQuantityAcceleration
+          - KindOfQuantityFrequency
+          - KindOfQuantityPressure
+          - KindOfQuantityMaxDensity
+          - KindOfQuantityAreaMassDensity
+          - KindOfQuantityLinearMassDensity
+          - KindOfQuantityBinary
+          - KindOfQuantityCount
+          - KindOfQuantityRatio
+          - KindOfQuantityForce
+          - KindOfQuantityMassFlowRate
+          - KindOfQuantityVolumeFlowRate
+          - KindOfQuantityVoltage
+          - KindOfQuantityPower
+          - KindOfQuantityEnergy
+          - KindOfQuantityPlaneAngle
+          - KindOfQuantitySolidAngle
+      type: object
+    delete_metric_group_request:
+      properties:
+        metric_group:
+          $ref: "#/components/schemas/MetricGroup"
+      required:
+      - metric_group
+      type: object
+    set_metric_group_labels_request:
+      properties:
+        metric_group:
+          $ref: "#/components/schemas/MetricGroup"
+        labels:
+          description: The complete new label set. Each label name may appear once.
+          items:
+            $ref: "#/components/schemas/MetricGroupLabel"
+          type: array
+      required:
+      - labels
+      - metric_group
+      type: object
+    set_metric_group_mappings_request:
+      properties:
+        mappings:
+          items:
+            $ref: "#/components/schemas/MetricGroupMapping"
+          maxItems: 500
+          minItems: 1
+          type: array
+      required:
+      - mappings
       type: object
     search_metrics_request_machine:
       description: "A machine on the line, by `id` or by `name`. ID takes precedence\

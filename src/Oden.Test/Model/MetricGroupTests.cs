@@ -92,6 +92,15 @@ namespace Oden.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Labels'
+        /// </summary>
+        [Fact]
+        public void LabelsTest()
+        {
+            // TODO unit test for the property 'Labels'
+        }
+
+        /// <summary>
         /// Test the property 'Match'
         /// </summary>
         [Fact]

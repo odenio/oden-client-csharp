@@ -22,6 +22,7 @@ docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
+docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricsRequest.md
 docs/Factory.md
 docs/GenericError.md
@@ -40,6 +41,8 @@ docs/MaintenanceWorkOrdersApi.md
 docs/Match.md
 docs/Metric.md
 docs/MetricGroup.md
+docs/MetricGroupLabel.md
+docs/MetricGroupMapping.md
 docs/MetricGroupsApi.md
 docs/MetricType.md
 docs/MetricsApi.md
@@ -66,6 +69,9 @@ docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricsRequest.md
 docs/SearchMetricsRequestMachine.md
 docs/SearchScrapYieldRequest.md
+docs/SetMetricGroupLabelsRequest.md
+docs/SetMetricGroupMappingsRequest.md
+docs/SetMetricGroupRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
 docs/SetScrapYieldRequest.md
@@ -115,6 +121,7 @@ src/Oden.Test/Model/DashboardExecuteRequestDashboardTests.cs
 src/Oden.Test/Model/DashboardExecuteRequestTests.cs
 src/Oden.Test/Model/DashboardExecuteResultRangeTests.cs
 src/Oden.Test/Model/DashboardExecuteResultTests.cs
+src/Oden.Test/Model/DeleteMetricGroupRequestTests.cs
 src/Oden.Test/Model/DeleteMetricsRequestTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
@@ -128,6 +135,8 @@ src/Oden.Test/Model/IntervalTypeTests.cs
 src/Oden.Test/Model/LineTests.cs
 src/Oden.Test/Model/MaintenanceWorkOrderTests.cs
 src/Oden.Test/Model/MatchTests.cs
+src/Oden.Test/Model/MetricGroupLabelTests.cs
+src/Oden.Test/Model/MetricGroupMappingTests.cs
 src/Oden.Test/Model/MetricGroupTests.cs
 src/Oden.Test/Model/MetricTests.cs
 src/Oden.Test/Model/MetricTypeTests.cs
@@ -148,6 +157,9 @@ src/Oden.Test/Model/SearchMaintenanceWorkOrdersRequestTests.cs
 src/Oden.Test/Model/SearchMetricsRequestMachineTests.cs
 src/Oden.Test/Model/SearchMetricsRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
+src/Oden.Test/Model/SetMetricGroupLabelsRequestTests.cs
+src/Oden.Test/Model/SetMetricGroupMappingsRequestTests.cs
+src/Oden.Test/Model/SetMetricGroupRequestTests.cs
 src/Oden.Test/Model/SetMetricsRequestMetricsInnerTests.cs
 src/Oden.Test/Model/SetMetricsRequestTests.cs
 src/Oden.Test/Model/SetScrapYieldRequestTests.cs
@@ -213,6 +225,7 @@ src/Oden/Model/DashboardExecuteRequest.cs
 src/Oden/Model/DashboardExecuteRequestDashboard.cs
 src/Oden/Model/DashboardExecuteResult.cs
 src/Oden/Model/DashboardExecuteResultRange.cs
+src/Oden/Model/DeleteMetricGroupRequest.cs
 src/Oden/Model/DeleteMetricsRequest.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
@@ -228,6 +241,8 @@ src/Oden/Model/MaintenanceWorkOrder.cs
 src/Oden/Model/Match.cs
 src/Oden/Model/Metric.cs
 src/Oden/Model/MetricGroup.cs
+src/Oden/Model/MetricGroupLabel.cs
+src/Oden/Model/MetricGroupMapping.cs
 src/Oden/Model/MetricType.cs
 src/Oden/Model/OQLQuery.cs
 src/Oden/Model/ParameterError.cs
@@ -246,6 +261,9 @@ src/Oden/Model/SearchMaintenanceWorkOrdersRequest.cs
 src/Oden/Model/SearchMetricsRequest.cs
 src/Oden/Model/SearchMetricsRequestMachine.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
+src/Oden/Model/SetMetricGroupLabelsRequest.cs
+src/Oden/Model/SetMetricGroupMappingsRequest.cs
+src/Oden/Model/SetMetricGroupRequest.cs
 src/Oden/Model/SetMetricsRequest.cs
 src/Oden/Model/SetMetricsRequestMetricsInner.cs
 src/Oden/Model/SetScrapYieldRequest.cs

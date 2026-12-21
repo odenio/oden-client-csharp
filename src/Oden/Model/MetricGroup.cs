@@ -81,6 +81,21 @@ namespace Oden.Model
         public string UnitKindOfQuantity { get; set; }
 
         /// <summary>
+        /// The group&#39;s labels. Returned by search and by the metric group write endpoints; ignored on input. 
+        /// </summary>
+        /// <value>The group&#39;s labels. Returned by search and by the metric group write endpoints; ignored on input. </value>
+        [DataMember(Name = "labels", EmitDefaultValue = false)]
+        public List<MetricGroupLabel> Labels { get; private set; }
+
+        /// <summary>
+        /// Returns false as Labels should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeLabels()
+        {
+            return false;
+        }
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,6 +107,7 @@ namespace Oden.Model
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  UnitKindOfQuantity: ").Append(UnitKindOfQuantity).Append("\n");
+            sb.Append("  Labels: ").Append(Labels).Append("\n");
             sb.Append("  Match: ").Append(Match).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
