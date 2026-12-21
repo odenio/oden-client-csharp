@@ -370,6 +370,336 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/metrics/search:
+    post:
+      description: |
+        Returns the metrics (tags) on one `line` (required; by `id`, or by `name`
+        plus `factory`). Every kind of metric on the line is listed (raw tags,
+        calculated, windowed, predictive, recommendation and OQL-generated), each
+        with its `kind`; only `raw` metrics can be written with `set_metrics`.
+        Disabled metrics are included with `disabled: true`; deleted metrics are
+        not. Metrics on a machine with no device are not listed.
+
+        Optional filters, combined with AND:
+        - `id`: one metric
+        - `name`: exact tag name (the key the device sends)
+        - `display_name`: exact display name
+        - `machine`: a machine on the line, by `id` or `name`
+        - `metric_group`: metrics mapped to this metric group (by `id` or `name`)
+
+        Requires read access to the line.
+      operationId: search_metrics
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All metrics on a line:
+                summary: Every metric on a line
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+              One tag on a machine:
+                summary: A tag by name on one machine of a line given by name
+                value:
+                  line:
+                    name: Line 1
+                    factory:
+                      name: Main Plant
+                  machine:
+                    name: Extruder
+                  name: temp-zone-4
+              Metrics in a metric group:
+                summary: The metric mapped to a metric group on a line
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  metric_group:
+                    name: Line Speed
+            schema:
+              $ref: "#/components/schemas/search_metrics_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Metric"
+                type: array
+          description: The matching metrics. An empty list when nothing matches.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search metrics on a line
+      tags:
+      - Metrics
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/metrics/set:
+    post:
+      description: |
+        Creates or updates up to 200 raw metrics (tags) that end up on `line`
+        (required; by `id`, or by `name` plus `factory`). Each entry in `metrics`
+        is resolved like this:
+
+        - With `id`: updates that metric. Fields left out keep their current
+          value. `name` (the tag key) cannot be changed; if given it must match.
+          Without `machine` the metric stays on its machine, which must already be
+          on `line`. With `machine` the metric moves to that machine, which must be
+          on `line`; a metric can only move between lines of the same organization.
+        - Without `id`: `machine` and `name` are required. If a raw metric with
+          that `name` already exists on that machine it is updated as above;
+          otherwise a new metric is created. Defaults on create: `display_name` =
+          `name`, `visible` true, `use_deltasum` false, `disabled` false, no unit.
+
+        Field notes:
+        - `machine` (by `id` or `name`) must be a machine on `line` that has a device.
+        - `unit` is a unit name such as `kilogram`, `meter`, `Celsius` or
+          `parts per minute` (as shown in `unit.name` by `search_metrics`); `""`
+          clears it. The unit of a metric that is mapped to a metric group cannot be
+          changed here, because it must match the group's kind of quantity.
+        - `protocol_config` is the device-specific tag configuration (for example
+          `{"tag": "ns=2;s=Zone4"}`); when given it replaces the whole config.
+        - `type` says what the tag stream carries: `metric` (a numeric
+          timeseries), `product` (the running product's name), `batch` (the
+          running batch id) or `interval` (interval boundaries). It is stored as
+          `protocol_config.type` and overrides a `type` given inside
+          `protocol_config`. A line can have only one enabled `product` metric and
+          one enabled `batch` metric.
+        - `disabled: true` stops the metric from being read without deleting it.
+
+        Entries are written one at a time after all of them have been validated,
+        so a failure part way leaves earlier entries written. Sending the same
+        request again is safe: entries without `id` find the metric created the
+        first time by machine and name. This endpoint does not push the new
+        configuration to the edge device; that happens on the device's next
+        configuration refresh.
+
+        Requires an organization admin token and write access to `line` and to
+        the current line of every updated metric. The response has one entry per
+        request entry, in request order.
+      operationId: set_metrics
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create two tags:
+                summary: Create a numeric tag and a product tag on one machine
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  metrics:
+                  - machine:
+                      name: Extruder
+                    name: temp-zone-4
+                    display_name: Temp Zone 4
+                    unit: Celsius
+                    type: metric
+                    protocol_config:
+                      tag: ns=2;s=Zone4
+                  - machine:
+                      name: Extruder
+                    name: product-code
+                    display_name: Product
+                    type: product
+                    protocol_config:
+                      tag: ns=2;s=Product
+              Update by id:
+                summary: Rename and hide an existing metric
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  metrics:
+                  - id: 6a1b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d
+                    display_name: Zone 4 Temperature
+                    visible: false
+              Disable a metric:
+                summary: Stop reading a tag without deleting it
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  metrics:
+                  - id: 6a1b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d
+                    disabled: true
+            schema:
+              $ref: "#/components/schemas/set_metrics_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Metric"
+                type: array
+          description: "The written metrics, one per request entry, in request order."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update raw metrics on a line
+      tags:
+      - Metrics
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/metrics/delete:
+    post:
+      description: |
+        Deletes up to 200 raw metrics, given by `ids`, that are on `line`
+        (required; by `id`, or by `name` plus `factory`), in one transaction.
+        Deleting also removes the metrics' metric group and interval type
+        mappings and their replay-line copies. Deleted metrics stop appearing in
+        `search_metrics`; their history is kept. To stop reading a tag but keep
+        it, use `set_metrics` with `disabled: true` instead.
+
+        Every id must be a raw metric currently on `line` (disabled metrics
+        included), otherwise nothing is deleted and the response is 404 (unknown
+        id, or a metric on another line) or 400 (a calculated, windowed or other
+        non-raw metric). Requires an organization admin token and write access to
+        `line`. Returns the metrics as they were before deletion.
+      operationId: delete_metrics
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete two metrics:
+                summary: Delete two metrics from a line
+                value:
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  ids:
+                  - 6a1b3c4d-5e6f-4a1b-8c2d-3e4f5a6b7c8d
+                  - 7b2c4d5e-6f7a-4b2c-9d3e-4f5a6b7c8d9e
+            schema:
+              $ref: "#/components/schemas/delete_metrics_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Metric"
+                type: array
+          description: "The deleted metrics, in request order."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete raw metrics from a line
+      tags:
+      - Metrics
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/product/search:
     post:
       description: |
@@ -4364,6 +4694,11 @@ components:
     Unit:
       description: |
         A Unit describes a unit of measurement.
+      example:
+        id: 0
+        symbol: symbol
+        name: name
+        kind_of_quantity: kind_of_quantity
       properties:
         id:
           type: integer
@@ -4521,6 +4856,113 @@ components:
           type: string
         match:
           $ref: "#/components/schemas/Match"
+      type: object
+    MetricType:
+      description: |
+        What a raw metric's tag stream carries, stored as `protocol_config.type`:
+        - `metric`: a numeric timeseries
+        - `product`: the name of the product running on the line
+        - `batch`: the id of the batch running on the line
+        - `interval`: interval boundaries
+      enum:
+      - metric
+      - product
+      - batch
+      - interval
+      type: string
+      x-enum-varnames:
+      - MetricTypeMetric
+      - MetricTypeProduct
+      - MetricTypeBatch
+      - MetricTypeInterval
+    Metric:
+      description: A metric (tag) on a line.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        display_name: display_name
+        kind: raw
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            match: unique
+          match: null
+        machine:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        device_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        unit:
+          id: 0
+          symbol: symbol
+          name: name
+          kind_of_quantity: kind_of_quantity
+        visible: true
+        use_deltasum: true
+        display_decimals: 6
+        disabled: true
+        type: metric
+        protocol_config:
+          key: ""
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          description: The tag name (the key the device sends).
+          type: string
+        display_name:
+          type: string
+        kind:
+          description: How a metric is produced. Only `raw` metrics (tags read from
+            a device) can be written through this API.
+          enum:
+          - raw
+          - calculated
+          - windowed
+          - predictive
+          - recommendation
+          - oql_generated
+          readOnly: true
+          type: string
+          x-enum-varnames:
+          - MetricKindRaw
+          - MetricKindCalculated
+          - MetricKindWindowed
+          - MetricKindPredictive
+          - MetricKindRecommendation
+          - MetricKindOQLGenerated
+        line:
+          $ref: "#/components/schemas/Line"
+        machine:
+          $ref: "#/components/schemas/search_metrics_request_machine"
+        device_id:
+          format: uuid
+          readOnly: true
+          type: string
+        unit:
+          $ref: "#/components/schemas/Unit"
+        visible:
+          type: boolean
+        use_deltasum:
+          type: boolean
+        display_decimals:
+          type: integer
+        disabled:
+          type: boolean
+        type:
+          $ref: "#/components/schemas/MetricType"
+        protocol_config:
+          additionalProperties: true
+          description: The device-specific tag configuration. Not set for non-raw
+            metrics.
+          type: object
       type: object
     OQLQuery:
       description: An object representing an OQL query.
@@ -4880,6 +5322,114 @@ components:
       - error
       - id
       - retryable
+      type: object
+    search_metrics_request_machine:
+      description: "A machine on the line, by `id` or by `name`. ID takes precedence\
+        \ over name."
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+      type: object
+    search_metrics_request:
+      description: Filters for a metric search on one line. `line` is required; the
+        other filters are combined with AND.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        id:
+          format: uuid
+          type: string
+        name:
+          description: Exact tag name.
+          type: string
+        display_name:
+          description: Exact display name.
+          type: string
+        machine:
+          $ref: "#/components/schemas/search_metrics_request_machine"
+        metric_group:
+          $ref: "#/components/schemas/MetricGroup"
+      required:
+      - line
+      type: object
+    set_metrics_request_metrics_inner:
+      description: |
+        One metric to create or update. With `id`, updates that metric; without it,
+        `machine` and `name` are required and an existing metric with that name on
+        that machine is updated, otherwise one is created.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          description: The tag name (the key the device sends). Required on create;
+            cannot be changed.
+          type: string
+        display_name:
+          description: Defaults to `name` on create.
+          type: string
+        machine:
+          $ref: "#/components/schemas/search_metrics_request_machine"
+        unit:
+          description: A unit name such as `kilogram` or `Celsius`; `""` clears the
+            unit.
+          type: string
+        visible:
+          description: Defaults to true on create.
+          type: boolean
+        use_deltasum:
+          description: Defaults to false on create.
+          type: boolean
+        display_decimals:
+          minimum: 0
+          type: integer
+        disabled:
+          description: Defaults to false on create.
+          type: boolean
+        type:
+          $ref: "#/components/schemas/MetricType"
+        protocol_config:
+          additionalProperties: true
+          description: The device-specific tag configuration. Replaces the whole current
+            config when given.
+          type: object
+      type: object
+    set_metrics_request:
+      description: Raw metrics to create or update so that they end up on `line`.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        metrics:
+          items:
+            $ref: "#/components/schemas/set_metrics_request_metrics_inner"
+          maxItems: 200
+          minItems: 1
+          type: array
+      required:
+      - line
+      - metrics
+      type: object
+    delete_metrics_request:
+      description: "Raw metrics on `line` to delete, by id."
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        ids:
+          items:
+            format: uuid
+            type: string
+          maxItems: 200
+          minItems: 1
+          type: array
+      required:
+      - ids
+      - line
       type: object
     bulk_update_intervals_200_response_failed_intervals_inner:
       example:

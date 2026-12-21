@@ -22,6 +22,7 @@ docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
+docs/DeleteMetricsRequest.md
 docs/Factory.md
 docs/GenericError.md
 docs/Interval.md
@@ -37,8 +38,11 @@ docs/MachineGroupsApi.md
 docs/MaintenanceWorkOrder.md
 docs/MaintenanceWorkOrdersApi.md
 docs/Match.md
+docs/Metric.md
 docs/MetricGroup.md
 docs/MetricGroupsApi.md
+docs/MetricType.md
+docs/MetricsApi.md
 docs/OQLApi.md
 docs/OQLQuery.md
 docs/ParameterError.md
@@ -59,7 +63,11 @@ docs/SearchLines400Response.md
 docs/SearchLines409Response.md
 docs/SearchLines500Response.md
 docs/SearchMaintenanceWorkOrdersRequest.md
+docs/SearchMetricsRequest.md
+docs/SearchMetricsRequestMachine.md
 docs/SearchScrapYieldRequest.md
+docs/SetMetricsRequest.md
+docs/SetMetricsRequestMetricsInner.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -81,6 +89,7 @@ src/Oden.Test/Api/IntervalsApiTests.cs
 src/Oden.Test/Api/MachineGroupsApiTests.cs
 src/Oden.Test/Api/MaintenanceWorkOrdersApiTests.cs
 src/Oden.Test/Api/MetricGroupsApiTests.cs
+src/Oden.Test/Api/MetricsApiTests.cs
 src/Oden.Test/Api/OQLApiTests.cs
 src/Oden.Test/Api/ProductAttributesApiTests.cs
 src/Oden.Test/Api/ProductMappingsApiTests.cs
@@ -106,6 +115,7 @@ src/Oden.Test/Model/DashboardExecuteRequestDashboardTests.cs
 src/Oden.Test/Model/DashboardExecuteRequestTests.cs
 src/Oden.Test/Model/DashboardExecuteResultRangeTests.cs
 src/Oden.Test/Model/DashboardExecuteResultTests.cs
+src/Oden.Test/Model/DeleteMetricsRequestTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
 src/Oden.Test/Model/IntervalBulkCreateTests.cs
@@ -119,6 +129,8 @@ src/Oden.Test/Model/LineTests.cs
 src/Oden.Test/Model/MaintenanceWorkOrderTests.cs
 src/Oden.Test/Model/MatchTests.cs
 src/Oden.Test/Model/MetricGroupTests.cs
+src/Oden.Test/Model/MetricTests.cs
+src/Oden.Test/Model/MetricTypeTests.cs
 src/Oden.Test/Model/OQLQueryTests.cs
 src/Oden.Test/Model/ParameterErrorTests.cs
 src/Oden.Test/Model/ProductAttributeTests.cs
@@ -133,7 +145,11 @@ src/Oden.Test/Model/SearchLines400ResponseTests.cs
 src/Oden.Test/Model/SearchLines409ResponseTests.cs
 src/Oden.Test/Model/SearchLines500ResponseTests.cs
 src/Oden.Test/Model/SearchMaintenanceWorkOrdersRequestTests.cs
+src/Oden.Test/Model/SearchMetricsRequestMachineTests.cs
+src/Oden.Test/Model/SearchMetricsRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
+src/Oden.Test/Model/SetMetricsRequestMetricsInnerTests.cs
+src/Oden.Test/Model/SetMetricsRequestTests.cs
 src/Oden.Test/Model/SetScrapYieldRequestTests.cs
 src/Oden.Test/Model/StateCategoryDetailTests.cs
 src/Oden.Test/Model/StateCategorySearchTests.cs
@@ -153,6 +169,7 @@ src/Oden/Api/IntervalsApi.cs
 src/Oden/Api/MachineGroupsApi.cs
 src/Oden/Api/MaintenanceWorkOrdersApi.cs
 src/Oden/Api/MetricGroupsApi.cs
+src/Oden/Api/MetricsApi.cs
 src/Oden/Api/OQLApi.cs
 src/Oden/Api/ProductAttributesApi.cs
 src/Oden/Api/ProductMappingsApi.cs
@@ -196,6 +213,7 @@ src/Oden/Model/DashboardExecuteRequest.cs
 src/Oden/Model/DashboardExecuteRequestDashboard.cs
 src/Oden/Model/DashboardExecuteResult.cs
 src/Oden/Model/DashboardExecuteResultRange.cs
+src/Oden/Model/DeleteMetricsRequest.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
 src/Oden/Model/Interval.cs
@@ -208,7 +226,9 @@ src/Oden/Model/IntervalTypeSet.cs
 src/Oden/Model/Line.cs
 src/Oden/Model/MaintenanceWorkOrder.cs
 src/Oden/Model/Match.cs
+src/Oden/Model/Metric.cs
 src/Oden/Model/MetricGroup.cs
+src/Oden/Model/MetricType.cs
 src/Oden/Model/OQLQuery.cs
 src/Oden/Model/ParameterError.cs
 src/Oden/Model/Product.cs
@@ -223,7 +243,11 @@ src/Oden/Model/SearchLines400Response.cs
 src/Oden/Model/SearchLines409Response.cs
 src/Oden/Model/SearchLines500Response.cs
 src/Oden/Model/SearchMaintenanceWorkOrdersRequest.cs
+src/Oden/Model/SearchMetricsRequest.cs
+src/Oden/Model/SearchMetricsRequestMachine.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
+src/Oden/Model/SetMetricsRequest.cs
+src/Oden/Model/SetMetricsRequestMetricsInner.cs
 src/Oden/Model/SetScrapYieldRequest.cs
 src/Oden/Model/StateCategory.cs
 src/Oden/Model/StateCategoryDetail.cs

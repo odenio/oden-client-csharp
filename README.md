@@ -244,6 +244,9 @@ Class | Method | HTTP request | Description
 *MaintenanceWorkOrdersApi* | [**SearchMaintenanceWorkOrders**](docs/MaintenanceWorkOrdersApi.md#searchmaintenanceworkorders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**SetMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#setmaintenanceworkorder) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
 *MetricGroupsApi* | [**SearchMetricGroups**](docs/MetricGroupsApi.md#searchmetricgroups) | **POST** /v2/metric_group/search | Search metric groups
+*MetricsApi* | [**DeleteMetrics**](docs/MetricsApi.md#deletemetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
+*MetricsApi* | [**SearchMetrics**](docs/MetricsApi.md#searchmetrics) | **POST** /v2/metrics/search | Search metrics on a line
+*MetricsApi* | [**SetMetrics**](docs/MetricsApi.md#setmetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 *OQLApi* | [**RunOqlQuery**](docs/OQLApi.md#runoqlquery) | **POST** /v2/oql/query | Run an OQL query
 *ProductAttributesApi* | [**SearchProductAttributes**](docs/ProductAttributesApi.md#searchproductattributes) | **POST** /v2/product_attribute/search | Search product attributes
 *ProductAttributesApi* | [**SetProductAttribute**](docs/ProductAttributesApi.md#setproductattribute) | **POST** /v2/product_attribute/set | Create or update a product attribute
@@ -288,6 +291,7 @@ Class | Method | HTTP request | Description
  - [Model.DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [Model.DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [Model.DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [Model.DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Model.Factory](docs/Factory.md)
  - [Model.GenericError](docs/GenericError.md)
  - [Model.Interval](docs/Interval.md)
@@ -300,7 +304,9 @@ Class | Method | HTTP request | Description
  - [Model.Line](docs/Line.md)
  - [Model.MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Model.Match](docs/Match.md)
+ - [Model.Metric](docs/Metric.md)
  - [Model.MetricGroup](docs/MetricGroup.md)
+ - [Model.MetricType](docs/MetricType.md)
  - [Model.OQLQuery](docs/OQLQuery.md)
  - [Model.ParameterError](docs/ParameterError.md)
  - [Model.Product](docs/Product.md)
@@ -315,7 +321,11 @@ Class | Method | HTTP request | Description
  - [Model.SearchLines409Response](docs/SearchLines409Response.md)
  - [Model.SearchLines500Response](docs/SearchLines500Response.md)
  - [Model.SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
+ - [Model.SearchMetricsRequest](docs/SearchMetricsRequest.md)
+ - [Model.SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [Model.SetMetricsRequest](docs/SetMetricsRequest.md)
+ - [Model.SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [Model.SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [Model.StateCategory](docs/StateCategory.md)
  - [Model.StateCategoryDetail](docs/StateCategoryDetail.md)
