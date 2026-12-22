@@ -6770,6 +6770,379 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/oql_macro/search:
+    post:
+      description: |
+        Lists the OQL macros your organization can use: its own macros plus Oden's
+        global macros (`global: true`). Filter by exact `id`, exact `name`, or a
+        case-insensitive `name_contains` substring; omit all filters to list every
+        macro. Filters combine with AND. No match returns an empty list.
+
+        A macro's `id` is the `datasetId` Page Builder components reference, and the
+        `macro_id` of turbine scheduled queries. Macros with a `returns` schema
+        (`is_dataset: true`) are usable as Page Builder datasets.
+
+        Any user of the organization may search.
+      operationId: search_oql_macros
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All macros:
+                summary: "List every macro, including global ones"
+                value: {}
+              By id:
+                summary: One macro by id
+                value:
+                  id: 6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11
+              By name substring:
+                summary: Macros whose name contains "oee"
+                value:
+                  name_contains: oee
+            schema:
+              $ref: "#/components/schemas/search_oql_macros_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/OQLMacro"
+                type: array
+          description: The matching macros.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search OQL macros
+      tags:
+      - OQL
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/oql_macro/set:
+    post:
+      description: |
+        **Create** (no `id`): `name` and `expansion` are required. The macro is
+        created in your organization. A name already used by another active macro
+        of your organization is a 409; update that macro by `id` instead. Create is
+        not idempotent: repeating it after a success returns 409.
+
+        **Update** (with `id`): fields you omit keep their current value; send
+        `description: ""` to clear the description, and `null` for `variables`,
+        `returns` or `update_frequency` to clear them. Every update writes a new
+        revision (see `search_oql_macro_revisions`). Another organization's macro
+        is reported as not found. Updating a deleted macro is a 404.
+
+        `name` is the macro's call signature, e.g. `line_oee($line_id, $start, $end)`,
+        and `expansion` is the OQL body, with `$variable` placeholders for the
+        parameters. The body is not executed or validated here; run it with
+        `run_oql_query` first. When a dashboard, page or scheduled query uses the
+        macro, it runs with the permissions of the user viewing or running it.
+
+        Requires an organization admin token. Global macros (`global: true`) can be
+        created, updated or deleted only by Oden admins, and only Oden admins can
+        set `forge_enabled`.
+      operationId: set_oql_macro
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a dataset macro
+                value:
+                  name: "line_throughput($line_id, $start, $end)"
+                  expansion: "metric(line: $line_id, group: \"Throughput\") | range($start,\
+                    \ $end) | avg()"
+                  description: Average throughput for one line
+                  returns:
+                  - name: value
+                    type: number
+                    index: 0
+              Update the body:
+                summary: "Replace a macro's expansion, keeping everything else"
+                value:
+                  id: 6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11
+                  expansion: "metric(line: $line_id, group: \"Throughput\") | range($start,\
+                    \ $end) | max()"
+            schema:
+              $ref: "#/components/schemas/set_oql_macro_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OQLMacro"
+          description: The macro after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update an OQL macro
+      tags:
+      - OQL
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/oql_macro/delete:
+    post:
+      description: |
+        Deletes a macro by `id` (required) and returns it as it was before deletion.
+        Page Builder components, dashboards and scheduled queries that reference the
+        macro stop working. The revision history is kept, and
+        `search_oql_macro_revisions` still lists it. Deleting an already deleted
+        macro, or another organization's macro, is a 404.
+
+        Requires an organization admin token; global macros can be deleted only by
+        Oden admins.
+      operationId: delete_oql_macro
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete a macro by id
+                value:
+                  id: 6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OQLMacro"
+          description: The macro as it was before deletion.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete an OQL macro
+      tags:
+      - OQL
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/oql_macro_revision/search:
+    post:
+      description: |
+        Returns the revision history of one macro (`id` required), newest first,
+        including deleted macros. Each revision carries the full macro content at
+        that point, when it was in effect (`valid_from`/`valid_to`; `valid_to` is
+        absent on the current revision) and who wrote it. The final revision of a
+        deleted macro has `deleted: true`. `limit` caps how many are returned
+        (default 20, maximum 200).
+
+        Use a `revision` number with `restore_oql_macro_revision` to roll back.
+
+        Any user of the organization may list revisions of its own and global
+        macros; another organization's macro is a 404.
+      operationId: search_oql_macro_revisions
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Latest revisions:
+                summary: The ten most recent revisions of a macro
+                value:
+                  id: 6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11
+                  limit: 10
+            schema:
+              $ref: "#/components/schemas/search_oql_macro_revisions_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/OQLMacroRevision"
+                type: array
+          description: "The macro's revisions, newest first."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List an OQL macro's revisions
+      tags:
+      - OQL
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/oql_macro_revision/restore:
+    post:
+      description: |
+        Writes the `name`, `expansion`, `description`, `variables`, `returns` and
+        `update_frequency` of revision `revision` of macro `id` as a new revision,
+        and returns the macro after the restore. Earlier revisions are untouched,
+        so a restore can itself be undone. `forge_enabled` keeps its current value.
+        Both `id` and `revision` are required.
+
+        A deleted macro cannot be restored (400); create a new one with
+        `set_oql_macro` from the revision's content instead. If the restored
+        `name` is now used by another macro of your organization, the restore is a
+        409.
+
+        Requires an organization admin token; global macros can be restored only by
+        Oden admins. Another organization's macro, or a revision that does not
+        exist, is a 404.
+      operationId: restore_oql_macro_revision
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Restore:
+                summary: Roll a macro back to revision 3
+                value:
+                  id: 6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11
+                  revision: 3
+            schema:
+              $ref: "#/components/schemas/restore_oql_macro_revision_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OQLMacro"
+          description: The macro after the restore.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Restore an OQL macro to an earlier revision
+      tags:
+      - OQL
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/scheduled_query/search:
     post:
       description: |
@@ -9634,6 +10007,139 @@ components:
       required:
       - query
       type: object
+    OQLMacro:
+      description: |
+        An OQL macro: a named, parameterized OQL expansion owned by an organization,
+        or global (no organization) and shared by every organization.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        expansion: expansion
+        description: description
+        variables: ""
+        returns: ""
+        update_frequency: ""
+        is_dataset: true
+        global: true
+        forge_enabled: true
+        revision: 0
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+      properties:
+        id:
+          description: The macro id; Page Builder components reference it as `datasetId`.
+          format: uuid
+          type: string
+        name:
+          description: "The macro's call signature, e.g. `line_oee($line_id, $start,\
+            \ $end)`."
+          type: string
+        expansion:
+          description: "The OQL body, with `$variable` placeholders."
+          type: string
+        description:
+          type: string
+        variables:
+          description: "Variable definitions (a JSON object), when set."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        returns:
+          description: "Return column schema (JSON), when set. Its presence makes\
+            \ the macro a Page Builder dataset."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        update_frequency:
+          description: "Polling interval configuration (JSON), when set."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        is_dataset:
+          description: True when the macro has a `returns` schema.
+          readOnly: true
+          type: boolean
+        global:
+          description: "True for Oden's global macros, which have no organization\
+            \ and are shared by all organizations."
+          type: boolean
+        forge_enabled:
+          type: boolean
+        revision:
+          description: The current revision number; every update increments it.
+          format: int64
+          readOnly: true
+          type: integer
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by:
+          description: "Username of whoever wrote the current revision, when known."
+          readOnly: true
+          type: string
+      type: object
+    OQLMacroRevision:
+      description: "One historical revision of an OQL macro, as listed by `search_oql_macro_revisions`."
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        revision: 0
+        name: name
+        expansion: expansion
+        description: description
+        variables: ""
+        returns: ""
+        update_frequency: ""
+        global: true
+        forge_enabled: true
+        valid_from: 2000-01-23T04:56:07.000+00:00
+        valid_to: 2000-01-23T04:56:07.000+00:00
+        deleted: true
+        updated_by: updated_by
+      properties:
+        id:
+          format: uuid
+          type: string
+        revision:
+          format: int64
+          type: integer
+        name:
+          type: string
+        expansion:
+          type: string
+        description:
+          type: string
+        variables:
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        returns:
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        update_frequency:
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        global:
+          type: boolean
+        forge_enabled:
+          type: boolean
+        valid_from:
+          description: When this revision took effect.
+          format: date-time
+          type: string
+        valid_to:
+          description: When this revision was superseded or the macro deleted; absent
+            on the current revision.
+          format: date-time
+          type: string
+        deleted:
+          description: True on the revision that records the macro's deletion.
+          type: boolean
+        updated_by:
+          description: "Username of whoever wrote this revision, when known."
+          type: string
+      type: object
     ScheduledQuery:
       description: |
         A scheduled OQL query (Turbine query, detector) and its configuration.
@@ -11039,6 +11545,93 @@ components:
       required:
       - config
       - line
+      type: object
+    search_oql_macros_request:
+      description: Filters for an OQL macro search. Omit all to list every macro.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          description: "Exact macro name, including its parameter signature."
+          type: string
+        name_contains:
+          description: Case-insensitive substring of the macro name.
+          type: string
+      type: object
+    set_oql_macro_request:
+      description: |
+        Create (omit `id`; `name` and `expansion` required) or update (with `id`;
+        omitted fields are preserved) an OQL macro.
+      properties:
+        id:
+          description: The macro to update. Omit to create.
+          format: uuid
+          type: string
+        name:
+          description: "The macro's call signature, e.g. `line_oee($line_id, $start,\
+            \ $end)`. Required on create."
+          type: string
+        expansion:
+          description: "The OQL body, with `$variable` placeholders. Required on create."
+          type: string
+        description:
+          description: "Human-readable description. On update, `\"\"` clears it."
+          type: string
+        variables:
+          description: "Variable definitions, a JSON object. On update, `null` clears\
+            \ them."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        returns:
+          description: |
+            Return column schema; setting it makes the macro usable as a Page Builder
+            dataset, e.g. `[{"name": "value", "type": "number", "index": 0}]`. On
+            update, `null` clears it.
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        update_frequency:
+          description: "Polling interval configuration, a JSON object. On update,\
+            \ `null` clears it."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        forge_enabled:
+          description: Whether Forge may use the macro. Oden admins only.
+          type: boolean
+        global:
+          description: |
+            Create only: true creates a global macro shared by every organization
+            instead of one in your organization. Oden admins only. Ignored on update;
+            a macro's owner never changes.
+          type: boolean
+      type: object
+    search_oql_macro_revisions_request:
+      properties:
+        id:
+          description: The macro whose revisions to list.
+          format: uuid
+          type: string
+        limit:
+          default: 20
+          description: "Maximum number of revisions to return, newest first."
+          maximum: 200
+          minimum: 1
+          type: integer
+      required:
+      - id
+      type: object
+    restore_oql_macro_revision_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        revision:
+          description: "The revision number to restore, from `search_oql_macro_revisions`."
+          format: int64
+          type: integer
+      required:
+      - id
+      - revision
       type: object
     search_scheduled_queries_request:
       description: Filters for a scheduled query search. All optional; omit all to

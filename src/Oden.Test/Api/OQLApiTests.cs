@@ -55,6 +55,30 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteOqlMacro
+        /// </summary>
+        [Fact]
+        public void DeleteOqlMacroTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DisableAlertRequest disableAlertRequest = null;
+            //var response = instance.DeleteOqlMacro(disableAlertRequest);
+            //Assert.IsType<OQLMacro>(response);
+        }
+
+        /// <summary>
+        /// Test RestoreOqlMacroRevision
+        /// </summary>
+        [Fact]
+        public void RestoreOqlMacroRevisionTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest = null;
+            //var response = instance.RestoreOqlMacroRevision(restoreOqlMacroRevisionRequest);
+            //Assert.IsType<OQLMacro>(response);
+        }
+
+        /// <summary>
         /// Test RunOqlQuery
         /// </summary>
         [Fact]
@@ -64,6 +88,42 @@ namespace Oden.Test.Api
             //OQLQuery oQLQuery = null;
             //string format = null;
             //instance.RunOqlQuery(oQLQuery, format);
+        }
+
+        /// <summary>
+        /// Test SearchOqlMacroRevisions
+        /// </summary>
+        [Fact]
+        public void SearchOqlMacroRevisionsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest = null;
+            //var response = instance.SearchOqlMacroRevisions(searchOqlMacroRevisionsRequest);
+            //Assert.IsType<List<OQLMacroRevision>>(response);
+        }
+
+        /// <summary>
+        /// Test SearchOqlMacros
+        /// </summary>
+        [Fact]
+        public void SearchOqlMacrosTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchOqlMacrosRequest searchOqlMacrosRequest = null;
+            //var response = instance.SearchOqlMacros(searchOqlMacrosRequest);
+            //Assert.IsType<List<OQLMacro>>(response);
+        }
+
+        /// <summary>
+        /// Test SetOqlMacro
+        /// </summary>
+        [Fact]
+        public void SetOqlMacroTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetOqlMacroRequest setOqlMacroRequest = null;
+            //var response = instance.SetOqlMacro(setOqlMacroRequest);
+            //Assert.IsType<OQLMacro>(response);
         }
     }
 }
