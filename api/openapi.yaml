@@ -8323,6 +8323,702 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/dashboard/search:
+    post:
+      description: |
+        Lists the active dashboards of your organization that you can see,
+        without their modules (use `get_dashboard` for those). Filter with
+        `name_contains` (case-insensitive); omit it to list all. Results are
+        ordered by creation time.
+
+        Visibility follows the Oden app's dashboard list:
+        - Private dashboards are only listed for their creator.
+        - Organization admins and Oden admins see every other dashboard.
+        - Other users see a non-private dashboard only when it has no teams
+          (`usergroups`) or they belong to one of its teams.
+
+        Any user of the organization can search; reading a dashboard's
+        modules with `get_dashboard` still requires an organization admin.
+      operationId: search_dashboards
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All:
+                summary: List every dashboard you can see
+                value: {}
+              By name:
+                summary: Dashboards whose name contains "oee"
+                value:
+                  name_contains: oee
+            schema:
+              $ref: "#/components/schemas/search_dashboards_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Dashboard"
+                type: array
+          description: "The matching dashboards, without modules."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List the dashboards you can see
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/dashboard/create:
+    post:
+      description: |
+        Creates a new dashboard with no modules in your organization, with you
+        as its creator. Add modules with `create_dashboard_module`; to copy an
+        existing dashboard use `clone_dashboard`. Each call creates a new
+        dashboard; it is not idempotent.
+
+        Required: `name`. Optional: `description`, `private` (default
+        false), `num_columns` (1-3, default 2), `variables`, and
+        `usergroup_ids` (teams that can see it; each must be a user group of
+        your organization).
+
+        Requires an organization admin token.
+      operationId: create_dashboard
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Minimal:
+                summary: A two-column dashboard
+                value:
+                  name: Line 2 overview
+              Team:
+                summary: A three-column dashboard for one team
+                value:
+                  name: Maintenance board
+                  num_columns: 3
+                  usergroup_ids:
+                  - 3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b
+            schema:
+              $ref: "#/components/schemas/create_dashboard_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+          description: The created dashboard.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create an empty dashboard
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: false
+        openWorldHint: false
+  /v2/dashboard/update:
+    post:
+      description: |
+        Updates a dashboard's `name`, `description`, `private`, `num_columns`,
+        `variables` and teams (`usergroup_ids`) by `id`. Fields you omit keep
+        their current value; `description: ""` clears the description,
+        `usergroup_ids: []` detaches every team. Modules are not changed; use
+        the `*_dashboard_module` endpoints for those.
+
+        `num_columns` (1-3) cannot be smaller than the columns the
+        dashboard's modules already use (400). `usergroup_ids` must be user
+        groups of the dashboard's organization.
+
+        Requires an organization admin token. You can only change a private
+        dashboard if you created it. A dashboard of another organization is
+        reported as not found.
+      operationId: update_dashboard
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Rename:
+                summary: Rename a dashboard
+                value:
+                  id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+                  name: Line 2 overview
+              Share with a team:
+                summary: Restrict a dashboard to one team
+                value:
+                  id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+                  usergroup_ids:
+                  - 3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b
+            schema:
+              $ref: "#/components/schemas/update_dashboard_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+          description: "The dashboard after the update, without modules."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Update a dashboard's settings
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/dashboard/archive:
+    post:
+      description: |
+        Archives (deletes) a dashboard by `id` together with all its modules,
+        and returns the dashboard as it was. Its history is kept. Archiving a
+        dashboard that is already archived is reported as not found.
+
+        Requires an organization admin token. You can only archive a private
+        dashboard if you created it. A dashboard of another organization is
+        reported as not found.
+      operationId: archive_dashboard
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Archive one dashboard
+                value:
+                  id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+          description: "The archived dashboard, without modules."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Archive a dashboard
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/dashboard/get:
+    post:
+      description: |
+        Returns one dashboard's metadata (name, description, column count,
+        privacy, variables, creator) and its OQL (v2) modules with their full
+        statement, visualization, options and grid layout. Modules are ordered
+        top-to-bottom, left-to-right. Legacy (v1, non-OQL) modules are not
+        included.
+
+        `dashboard.id` is required. Find it with `search_dashboards`, or in
+        the dashboard's URL in the Oden app.
+
+        Requires an organization admin token. A dashboard of another
+        organization is reported as not found. `question` and `interpretation`
+        on modules are only returned to Oden admins.
+      operationId: get_dashboard
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Get one dashboard
+                value:
+                  dashboard:
+                    id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+            schema:
+              $ref: "#/components/schemas/get_dashboard_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+          description: The dashboard with its modules.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Get a dashboard and its modules
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/dashboard/clone:
+    post:
+      description: |
+        Creates a new dashboard in your organization that copies every module
+        (OQL and legacy) of `source_dashboard_id`. The source must be a
+        dashboard you can read with `get_dashboard`. The copy always belongs to
+        your organization and you are its creator. Each call creates a new
+        dashboard; it is not idempotent.
+
+        Required: `source_dashboard_id`, `name`. Optional:
+        - `num_columns` (1-3), `description`, `variables`: copied from the
+          source when omitted.
+        - `private` (default false).
+        - `usergroup_ids`: teams that can see the copy; each must be a user
+          group of your organization.
+        - `module_name_replacements`: renames copied modules, keyed by the
+          exact source module name. Module OQL is copied unchanged.
+
+        Requires an organization admin token.
+      operationId: clone_dashboard
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Copy:
+                summary: Copy a dashboard under a new name
+                value:
+                  source_dashboard_id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+                  name: Line 2 overview
+              Copy and rename modules:
+                summary: "Copy, keep it private, rename one module"
+                value:
+                  source_dashboard_id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+                  name: Line 2 overview (draft)
+                  private: true
+                  module_name_replacements:
+                    Line 1 OEE: Line 2 OEE
+            schema:
+              $ref: "#/components/schemas/clone_dashboard_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+          description: The new dashboard. Use `get_dashboard` to read its modules.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Clone a dashboard into your organization
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: false
+        openWorldHint: false
+  /v2/dashboard_module/create:
+    post:
+      description: |
+        Adds a new OQL (v2) module to an existing dashboard. Each call creates
+        a new module; it is not idempotent. Validate the OQL with
+        `run_oql_query` first.
+
+        Required: `dashboard_id`, `name`, `statement`, `visualization`.
+        Layout: `row` (default 0), `col` (0-based, default 0) and
+        `num_columns` (default 1) must fit the dashboard's column count:
+        `col < dashboard.num_columns` and `col + num_columns <=
+        dashboard.num_columns`. `options` is the visualization's options, as
+        a JSON object or a JSON-encoded string.
+
+        Requires an organization admin token. You can only change a private
+        dashboard if you created it. `question` and `interpretation` can only
+        be set by Oden admins.
+      operationId: create_dashboard_module
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Table:
+                summary: Add a table in the top-left cell
+                value:
+                  dashboard_id: 0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d
+                  name: Downtime by reason
+                  statement: "SELECT state_reason, sum(duration) FROM states GROUP\
+                    \ BY state_reason"
+                  visualization: table
+                  row: 0
+                  col: 0
+                  num_columns: 1
+            schema:
+              $ref: "#/components/schemas/create_dashboard_module_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardModule"
+          description: The created module.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Add an OQL module to a dashboard
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: false
+        openWorldHint: false
+  /v2/dashboard_module/update:
+    post:
+      description: |
+        Updates an OQL (v2) module by `id`. Fields you omit keep their current
+        value; send `description: ""` to clear the description. Legacy (v1)
+        modules cannot be updated here and are reported as not found.
+
+        The resulting `col` / `num_columns` must fit the dashboard's column
+        count (see `create_dashboard_module`).
+
+        Requires an organization admin token. You can only change a private
+        dashboard if you created it. `question` and `interpretation` can only
+        be set by Oden admins.
+      operationId: update_dashboard_module
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Change OQL:
+                summary: Replace a module's statement
+                value:
+                  id: 7d1e2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f
+                  statement: "SELECT state_reason, count() FROM states GROUP BY state_reason"
+              Move:
+                summary: Move a module to the second row
+                value:
+                  id: 7d1e2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f
+                  row: 1
+                  col: 0
+            schema:
+              $ref: "#/components/schemas/update_dashboard_module_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardModule"
+          description: The module after the update.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Update an OQL dashboard module
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/dashboard_module/delete:
+    post:
+      description: |
+        Removes an OQL (v2) module from its dashboard by `id` and returns the
+        module as it was. The module's history is kept. Deleting a module that
+        is already deleted, or a legacy (v1) module, is reported as not found.
+
+        Requires an organization admin token. You can only change a private
+        dashboard if you created it.
+      operationId: delete_dashboard_module
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete one module
+                value:
+                  id: 7d1e2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardModule"
+          description: The deleted module.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete an OQL dashboard module
+      tags:
+      - Dashboards
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/maintenance_work_order/search:
     post:
       description: |
@@ -12039,6 +12735,181 @@ components:
       - name
       - type
       type: object
+    DashboardVariable:
+      description: A dashboard-level OQL variable.
+      example:
+        label: label
+        oql: oql
+        description: description
+      properties:
+        label:
+          type: string
+        oql:
+          type: string
+        description:
+          nullable: true
+          type: string
+      required:
+      - label
+      - oql
+      type: object
+    Dashboard:
+      description: "A dashboard and, from `get_dashboard`, its OQL modules."
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        version_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        description: description
+        num_columns: 0
+        private: true
+        creator: creator
+        organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        variables:
+        - label: label
+          oql: oql
+          description: description
+        - label: label
+          oql: oql
+          description: description
+        usergroups:
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        modules:
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          dashboard_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          description: description
+          statement: statement
+          visualization: visualization
+          row: 6
+          col: 1
+          num_columns: 5
+          options: ""
+          question: question
+          interpretation: interpretation
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          dashboard_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          description: description
+          statement: statement
+          visualization: visualization
+          row: 6
+          col: 1
+          num_columns: 5
+          options: ""
+          question: question
+          interpretation: interpretation
+      properties:
+        id:
+          format: uuid
+          type: string
+        version_id:
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          type: string
+        description:
+          nullable: true
+          type: string
+        num_columns:
+          description: Number of layout columns modules are placed in.
+          type: integer
+        private:
+          description: A private dashboard is only listed for its creator.
+          type: boolean
+        creator:
+          description: Username of the creator.
+          readOnly: true
+          type: string
+        organization_id:
+          format: uuid
+          readOnly: true
+          type: string
+        variables:
+          items:
+            $ref: "#/components/schemas/DashboardVariable"
+          type: array
+        usergroups:
+          description: |
+            Teams the dashboard is shared with. Returned by `search_dashboards`, `create_dashboard` and `update_dashboard`.
+          items:
+            $ref: "#/components/schemas/Dashboard_usergroups_inner"
+          type: array
+        modules:
+          items:
+            $ref: "#/components/schemas/DashboardModule"
+          type: array
+      required:
+      - id
+      - name
+      - num_columns
+      - organization_id
+      - private
+      type: object
+    DashboardModule:
+      description: An OQL (v2) dashboard module.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        dashboard_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        description: description
+        statement: statement
+        visualization: visualization
+        row: 6
+        col: 1
+        num_columns: 5
+        options: ""
+        question: question
+        interpretation: interpretation
+      properties:
+        id:
+          format: uuid
+          type: string
+        dashboard_id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          nullable: true
+          type: string
+        statement:
+          description: The module's OQL.
+          type: string
+        visualization:
+          description: "Visualization type, e.g. `table`, `line_chart`, `bar`."
+          type: string
+        row:
+          type: integer
+        col:
+          description: 0-based column.
+          type: integer
+        num_columns:
+          description: Columns the module spans.
+          type: integer
+        options:
+          description: "Visualization options (any JSON value, usually an object)."
+        question:
+          description: Oden-admin only.
+          nullable: true
+          type: string
+        interpretation:
+          description: Oden-admin only.
+          nullable: true
+          type: string
+      required:
+      - col
+      - dashboard_id
+      - id
+      - name
+      - num_columns
+      - row
+      - statement
+      - visualization
+      type: object
     MaintenanceWorkOrder:
       description: An object representing a maintenance work order on a line.
       example:
@@ -13432,6 +14303,190 @@ components:
         line:
           $ref: "#/components/schemas/Line"
       type: object
+    search_dashboards_request:
+      properties:
+        name_contains:
+          description: Case-insensitive substring of the dashboard name.
+          type: string
+      type: object
+    create_dashboard_request:
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        private:
+          default: false
+          type: boolean
+        num_columns:
+          default: 2
+          maximum: 3
+          minimum: 1
+          type: integer
+        variables:
+          items:
+            $ref: "#/components/schemas/DashboardVariable"
+          type: array
+        usergroup_ids:
+          description: User groups (teams) of your organization to attach.
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - name
+      type: object
+    update_dashboard_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          description: Send an empty string to clear.
+          type: string
+        private:
+          type: boolean
+        num_columns:
+          maximum: 3
+          minimum: 1
+          type: integer
+        variables:
+          items:
+            $ref: "#/components/schemas/DashboardVariable"
+          type: array
+        usergroup_ids:
+          description: |
+            The complete new set of teams; omit to keep the current teams, send an empty list to detach them all.
+          items:
+            format: uuid
+            type: string
+          type: array
+      required:
+      - id
+      type: object
+    get_dashboard_request:
+      properties:
+        dashboard:
+          $ref: "#/components/schemas/disable_alert_request"
+      required:
+      - dashboard
+      type: object
+    clone_dashboard_request:
+      properties:
+        source_dashboard_id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          description: Copied from the source when omitted.
+          type: string
+        private:
+          default: false
+          type: boolean
+        num_columns:
+          description: Copied from the source when omitted.
+          maximum: 3
+          minimum: 1
+          type: integer
+        variables:
+          description: Copied from the source when omitted.
+          items:
+            $ref: "#/components/schemas/DashboardVariable"
+          type: array
+        usergroup_ids:
+          description: User groups (teams) of your organization to attach.
+          items:
+            format: uuid
+            type: string
+          type: array
+        module_name_replacements:
+          additionalProperties:
+            type: string
+          description: New module names keyed by the exact source module name.
+          type: object
+      required:
+      - name
+      - source_dashboard_id
+      type: object
+    create_dashboard_module_request:
+      properties:
+        dashboard_id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        statement:
+          description: The module's OQL.
+          type: string
+        visualization:
+          type: string
+        row:
+          default: 0
+          minimum: 0
+          type: integer
+        col:
+          default: 0
+          minimum: 0
+          type: integer
+        num_columns:
+          default: 1
+          minimum: 1
+          type: integer
+        options:
+          description: "Visualization options, as a JSON object or a JSON-encoded\
+            \ string."
+        question:
+          description: Oden-admin only.
+          type: string
+        interpretation:
+          description: Oden-admin only.
+          type: string
+      required:
+      - dashboard_id
+      - name
+      - statement
+      - visualization
+      type: object
+    update_dashboard_module_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          description: Send an empty string to clear.
+          type: string
+        statement:
+          type: string
+        visualization:
+          type: string
+        row:
+          minimum: 0
+          type: integer
+        col:
+          minimum: 0
+          type: integer
+        num_columns:
+          minimum: 1
+          type: integer
+        options:
+          description: "Visualization options, as a JSON object or a JSON-encoded\
+            \ string."
+        question:
+          description: Oden-admin only. Omit to keep; send an empty string to clear.
+          type: string
+        interpretation:
+          description: Oden-admin only. Omit to keep; send an empty string to clear.
+          type: string
+      required:
+      - id
+      type: object
     search_maintenance_work_orders_request:
       properties:
         id:
@@ -13729,6 +14784,21 @@ components:
           format: date-time
           type: string
       type: object
+    Dashboard_usergroups_inner:
+      description: A user group (team) attached to a dashboard.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+      required:
+      - id
+      type: object
+      x-go-type-name: DashboardUserGroup
   securitySchemes:
     APIKeyAuth:
       description: Prefix the value with \"Token\" to indicate the custom authorization
@@ -13744,6 +14814,11 @@ x-mcp-annotation-presets:
     readOnlyHint: false
     destructiveHint: false
     idempotentHint: true
+    openWorldHint: false
+  create:
+    readOnlyHint: false
+    destructiveHint: false
+    idempotentHint: false
     openWorldHint: false
   overwrite:
     readOnlyHint: false

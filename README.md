@@ -233,7 +233,16 @@ Class | Method | HTTP request | Description
 *CalculatedMetricsApi* | [**DeleteCalculatedMetric**](docs/CalculatedMetricsApi.md#deletecalculatedmetric) | **POST** /v2/calculated_metric/delete | Delete a calculated metric
 *CalculatedMetricsApi* | [**SearchCalculatedMetrics**](docs/CalculatedMetricsApi.md#searchcalculatedmetrics) | **POST** /v2/calculated_metric/search | Search calculated metrics on a line
 *CalculatedMetricsApi* | [**SetCalculatedMetric**](docs/CalculatedMetricsApi.md#setcalculatedmetric) | **POST** /v2/calculated_metric/set | Create or update a calculated metric
+*DashboardsApi* | [**ArchiveDashboard**](docs/DashboardsApi.md#archivedashboard) | **POST** /v2/dashboard/archive | Archive a dashboard
+*DashboardsApi* | [**CloneDashboard**](docs/DashboardsApi.md#clonedashboard) | **POST** /v2/dashboard/clone | Clone a dashboard into your organization
+*DashboardsApi* | [**CreateDashboard**](docs/DashboardsApi.md#createdashboard) | **POST** /v2/dashboard/create | Create an empty dashboard
+*DashboardsApi* | [**CreateDashboardModule**](docs/DashboardsApi.md#createdashboardmodule) | **POST** /v2/dashboard_module/create | Add an OQL module to a dashboard
+*DashboardsApi* | [**DeleteDashboardModule**](docs/DashboardsApi.md#deletedashboardmodule) | **POST** /v2/dashboard_module/delete | Delete an OQL dashboard module
 *DashboardsApi* | [**ExecuteDashboard**](docs/DashboardsApi.md#executedashboard) | **POST** /v2/dashboard/execute | Execute a dashboard
+*DashboardsApi* | [**GetDashboard**](docs/DashboardsApi.md#getdashboard) | **POST** /v2/dashboard/get | Get a dashboard and its modules
+*DashboardsApi* | [**SearchDashboards**](docs/DashboardsApi.md#searchdashboards) | **POST** /v2/dashboard/search | List the dashboards you can see
+*DashboardsApi* | [**UpdateDashboard**](docs/DashboardsApi.md#updatedashboard) | **POST** /v2/dashboard/update | Update a dashboard's settings
+*DashboardsApi* | [**UpdateDashboardModule**](docs/DashboardsApi.md#updatedashboardmodule) | **POST** /v2/dashboard_module/update | Update an OQL dashboard module
 *IntervalsApi* | [**BulkDeleteIntervals**](docs/IntervalsApi.md#bulkdeleteintervals) | **POST** /v2/intervals/delete | Delete intervals in a time range
 *IntervalsApi* | [**BulkSetIntervals**](docs/IntervalsApi.md#bulksetintervals) | **POST** /v2/intervals/set | Create a set of intervals
 *IntervalsApi* | [**BulkUpdateIntervals**](docs/IntervalsApi.md#bulkupdateintervals) | **POST** /v2/intervals/update | Update a set of intervals
@@ -349,7 +358,11 @@ Class | Method | HTTP request | Description
  - [Model.BulkUpdateIntervals200Response](docs/BulkUpdateIntervals200Response.md)
  - [Model.BulkUpdateIntervals200ResponseFailedIntervalsInner](docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md)
  - [Model.CalculatedMetric](docs/CalculatedMetric.md)
+ - [Model.CloneDashboardRequest](docs/CloneDashboardRequest.md)
+ - [Model.CreateDashboardModuleRequest](docs/CreateDashboardModuleRequest.md)
+ - [Model.CreateDashboardRequest](docs/CreateDashboardRequest.md)
  - [Model.CustomMetadata](docs/CustomMetadata.md)
+ - [Model.Dashboard](docs/Dashboard.md)
  - [Model.DashboardColumnSpec](docs/DashboardColumnSpec.md)
  - [Model.DashboardExecuteFilters](docs/DashboardExecuteFilters.md)
  - [Model.DashboardExecuteFiltersCustomIntervalsInner](docs/DashboardExecuteFiltersCustomIntervalsInner.md)
@@ -360,6 +373,9 @@ Class | Method | HTTP request | Description
  - [Model.DashboardExecuteRequest](docs/DashboardExecuteRequest.md)
  - [Model.DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [Model.DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [Model.DashboardModule](docs/DashboardModule.md)
+ - [Model.DashboardUsergroupsInner](docs/DashboardUsergroupsInner.md)
+ - [Model.DashboardVariable](docs/DashboardVariable.md)
  - [Model.DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
  - [Model.DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [Model.DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
@@ -369,6 +385,7 @@ Class | Method | HTTP request | Description
  - [Model.DisableAlertRequest](docs/DisableAlertRequest.md)
  - [Model.Factory](docs/Factory.md)
  - [Model.GenericError](docs/GenericError.md)
+ - [Model.GetDashboardRequest](docs/GetDashboardRequest.md)
  - [Model.GetPageRequest](docs/GetPageRequest.md)
  - [Model.GetProcessAiConfigRequest](docs/GetProcessAiConfigRequest.md)
  - [Model.Interval](docs/Interval.md)
@@ -419,6 +436,7 @@ Class | Method | HTTP request | Description
  - [Model.ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [Model.SearchAlertsRequest](docs/SearchAlertsRequest.md)
  - [Model.SearchCalculatedMetricsRequest](docs/SearchCalculatedMetricsRequest.md)
+ - [Model.SearchDashboardsRequest](docs/SearchDashboardsRequest.md)
  - [Model.SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [Model.SearchIntervalTypeLineWorkflowsRequest](docs/SearchIntervalTypeLineWorkflowsRequest.md)
  - [Model.SearchLines400Response](docs/SearchLines400Response.md)
@@ -477,6 +495,8 @@ Class | Method | HTTP request | Description
  - [Model.StateReasonSet](docs/StateReasonSet.md)
  - [Model.Target](docs/Target.md)
  - [Model.Unit](docs/Unit.md)
+ - [Model.UpdateDashboardModuleRequest](docs/UpdateDashboardModuleRequest.md)
+ - [Model.UpdateDashboardRequest](docs/UpdateDashboardRequest.md)
  - [Model.UpdateStateReasonsRequest](docs/UpdateStateReasonsRequest.md)
  - [Model.WindowedMetric](docs/WindowedMetric.md)
  - [Model.WindowedMetricSourceMetricsInner](docs/WindowedMetricSourceMetricsInner.md)

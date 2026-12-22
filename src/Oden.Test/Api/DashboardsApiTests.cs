@@ -55,6 +55,66 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test ArchiveDashboard
+        /// </summary>
+        [Fact]
+        public void ArchiveDashboardTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DisableAlertRequest disableAlertRequest = null;
+            //var response = instance.ArchiveDashboard(disableAlertRequest);
+            //Assert.IsType<Dashboard>(response);
+        }
+
+        /// <summary>
+        /// Test CloneDashboard
+        /// </summary>
+        [Fact]
+        public void CloneDashboardTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //CloneDashboardRequest cloneDashboardRequest = null;
+            //var response = instance.CloneDashboard(cloneDashboardRequest);
+            //Assert.IsType<Dashboard>(response);
+        }
+
+        /// <summary>
+        /// Test CreateDashboard
+        /// </summary>
+        [Fact]
+        public void CreateDashboardTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //CreateDashboardRequest createDashboardRequest = null;
+            //var response = instance.CreateDashboard(createDashboardRequest);
+            //Assert.IsType<Dashboard>(response);
+        }
+
+        /// <summary>
+        /// Test CreateDashboardModule
+        /// </summary>
+        [Fact]
+        public void CreateDashboardModuleTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //CreateDashboardModuleRequest createDashboardModuleRequest = null;
+            //var response = instance.CreateDashboardModule(createDashboardModuleRequest);
+            //Assert.IsType<DashboardModule>(response);
+        }
+
+        /// <summary>
+        /// Test DeleteDashboardModule
+        /// </summary>
+        [Fact]
+        public void DeleteDashboardModuleTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //DisableAlertRequest disableAlertRequest = null;
+            //var response = instance.DeleteDashboardModule(disableAlertRequest);
+            //Assert.IsType<DashboardModule>(response);
+        }
+
+        /// <summary>
         /// Test ExecuteDashboard
         /// </summary>
         [Fact]
@@ -64,6 +124,54 @@ namespace Oden.Test.Api
             //DashboardExecuteRequest dashboardExecuteRequest = null;
             //var response = instance.ExecuteDashboard(dashboardExecuteRequest);
             //Assert.IsType<List<DashboardExecuteResult>>(response);
+        }
+
+        /// <summary>
+        /// Test GetDashboard
+        /// </summary>
+        [Fact]
+        public void GetDashboardTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //GetDashboardRequest getDashboardRequest = null;
+            //var response = instance.GetDashboard(getDashboardRequest);
+            //Assert.IsType<Dashboard>(response);
+        }
+
+        /// <summary>
+        /// Test SearchDashboards
+        /// </summary>
+        [Fact]
+        public void SearchDashboardsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchDashboardsRequest searchDashboardsRequest = null;
+            //var response = instance.SearchDashboards(searchDashboardsRequest);
+            //Assert.IsType<List<Dashboard>>(response);
+        }
+
+        /// <summary>
+        /// Test UpdateDashboard
+        /// </summary>
+        [Fact]
+        public void UpdateDashboardTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //UpdateDashboardRequest updateDashboardRequest = null;
+            //var response = instance.UpdateDashboard(updateDashboardRequest);
+            //Assert.IsType<Dashboard>(response);
+        }
+
+        /// <summary>
+        /// Test UpdateDashboardModule
+        /// </summary>
+        [Fact]
+        public void UpdateDashboardModuleTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //UpdateDashboardModuleRequest updateDashboardModuleRequest = null;
+            //var response = instance.UpdateDashboardModule(updateDashboardModuleRequest);
+            //Assert.IsType<DashboardModule>(response);
         }
     }
 }

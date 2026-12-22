@@ -17,7 +17,11 @@ docs/BulkUpdateIntervals200Response.md
 docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md
 docs/CalculatedMetric.md
 docs/CalculatedMetricsApi.md
+docs/CloneDashboardRequest.md
+docs/CreateDashboardModuleRequest.md
+docs/CreateDashboardRequest.md
 docs/CustomMetadata.md
+docs/Dashboard.md
 docs/DashboardColumnSpec.md
 docs/DashboardExecuteFilters.md
 docs/DashboardExecuteFiltersCustomIntervalsInner.md
@@ -28,6 +32,9 @@ docs/DashboardExecuteRange.md
 docs/DashboardExecuteRequest.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
+docs/DashboardModule.md
+docs/DashboardUsergroupsInner.md
+docs/DashboardVariable.md
 docs/DashboardsApi.md
 docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
@@ -38,6 +45,7 @@ docs/Device.md
 docs/DisableAlertRequest.md
 docs/Factory.md
 docs/GenericError.md
+docs/GetDashboardRequest.md
 docs/GetPageRequest.md
 docs/GetProcessAiConfigRequest.md
 docs/Interval.md
@@ -101,6 +109,7 @@ docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
 docs/SearchAlertsRequest.md
 docs/SearchCalculatedMetricsRequest.md
+docs/SearchDashboardsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
 docs/SearchLines400Response.md
@@ -162,6 +171,8 @@ docs/Target.md
 docs/TargetsApi.md
 docs/TurbineApi.md
 docs/Unit.md
+docs/UpdateDashboardModuleRequest.md
+docs/UpdateDashboardRequest.md
 docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
@@ -200,6 +211,9 @@ src/Oden.Test/Model/BulkSetTargetsRequestTests.cs
 src/Oden.Test/Model/BulkUpdateIntervals200ResponseFailedIntervalsInnerTests.cs
 src/Oden.Test/Model/BulkUpdateIntervals200ResponseTests.cs
 src/Oden.Test/Model/CalculatedMetricTests.cs
+src/Oden.Test/Model/CloneDashboardRequestTests.cs
+src/Oden.Test/Model/CreateDashboardModuleRequestTests.cs
+src/Oden.Test/Model/CreateDashboardRequestTests.cs
 src/Oden.Test/Model/CustomMetadataTests.cs
 src/Oden.Test/Model/DashboardColumnSpecTests.cs
 src/Oden.Test/Model/DashboardExecuteFiltersCustomIntervalsInnerTests.cs
@@ -211,6 +225,10 @@ src/Oden.Test/Model/DashboardExecuteRangeTests.cs
 src/Oden.Test/Model/DashboardExecuteRequestTests.cs
 src/Oden.Test/Model/DashboardExecuteResultRangeTests.cs
 src/Oden.Test/Model/DashboardExecuteResultTests.cs
+src/Oden.Test/Model/DashboardModuleTests.cs
+src/Oden.Test/Model/DashboardTests.cs
+src/Oden.Test/Model/DashboardUsergroupsInnerTests.cs
+src/Oden.Test/Model/DashboardVariableTests.cs
 src/Oden.Test/Model/DeleteCalculatedMetricRequestTests.cs
 src/Oden.Test/Model/DeleteMetricGroupRequestTests.cs
 src/Oden.Test/Model/DeleteMetricIntervalTypeMappingRequestTests.cs
@@ -220,6 +238,7 @@ src/Oden.Test/Model/DeviceTests.cs
 src/Oden.Test/Model/DisableAlertRequestTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
+src/Oden.Test/Model/GetDashboardRequestTests.cs
 src/Oden.Test/Model/GetPageRequestTests.cs
 src/Oden.Test/Model/GetProcessAiConfigRequestTests.cs
 src/Oden.Test/Model/IntervalBulkCreateTests.cs
@@ -270,6 +289,7 @@ src/Oden.Test/Model/ScrapYieldDataTests.cs
 src/Oden.Test/Model/ScrapYieldSchemaTests.cs
 src/Oden.Test/Model/SearchAlertsRequestTests.cs
 src/Oden.Test/Model/SearchCalculatedMetricsRequestTests.cs
+src/Oden.Test/Model/SearchDashboardsRequestTests.cs
 src/Oden.Test/Model/SearchDevicesRequestTests.cs
 src/Oden.Test/Model/SearchIntervalTypeLineWorkflowsRequestTests.cs
 src/Oden.Test/Model/SearchLines400ResponseTests.cs
@@ -328,6 +348,8 @@ src/Oden.Test/Model/StateReasonSetTests.cs
 src/Oden.Test/Model/StateReasonTests.cs
 src/Oden.Test/Model/TargetTests.cs
 src/Oden.Test/Model/UnitTests.cs
+src/Oden.Test/Model/UpdateDashboardModuleRequestTests.cs
+src/Oden.Test/Model/UpdateDashboardRequestTests.cs
 src/Oden.Test/Model/UpdateStateReasonsRequestTests.cs
 src/Oden.Test/Model/WindowedMetricSourceMetricsInnerTests.cs
 src/Oden.Test/Model/WindowedMetricTemplateFunctionTests.cs
@@ -383,7 +405,11 @@ src/Oden/Model/BulkSetTargetsRequest.cs
 src/Oden/Model/BulkUpdateIntervals200Response.cs
 src/Oden/Model/BulkUpdateIntervals200ResponseFailedIntervalsInner.cs
 src/Oden/Model/CalculatedMetric.cs
+src/Oden/Model/CloneDashboardRequest.cs
+src/Oden/Model/CreateDashboardModuleRequest.cs
+src/Oden/Model/CreateDashboardRequest.cs
 src/Oden/Model/CustomMetadata.cs
+src/Oden/Model/Dashboard.cs
 src/Oden/Model/DashboardColumnSpec.cs
 src/Oden/Model/DashboardExecuteFilters.cs
 src/Oden/Model/DashboardExecuteFiltersCustomIntervalsInner.cs
@@ -394,6 +420,9 @@ src/Oden/Model/DashboardExecuteRange.cs
 src/Oden/Model/DashboardExecuteRequest.cs
 src/Oden/Model/DashboardExecuteResult.cs
 src/Oden/Model/DashboardExecuteResultRange.cs
+src/Oden/Model/DashboardModule.cs
+src/Oden/Model/DashboardUsergroupsInner.cs
+src/Oden/Model/DashboardVariable.cs
 src/Oden/Model/DeleteCalculatedMetricRequest.cs
 src/Oden/Model/DeleteMetricGroupRequest.cs
 src/Oden/Model/DeleteMetricIntervalTypeMappingRequest.cs
@@ -403,6 +432,7 @@ src/Oden/Model/Device.cs
 src/Oden/Model/DisableAlertRequest.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
+src/Oden/Model/GetDashboardRequest.cs
 src/Oden/Model/GetPageRequest.cs
 src/Oden/Model/GetProcessAiConfigRequest.cs
 src/Oden/Model/Interval.cs
@@ -453,6 +483,7 @@ src/Oden/Model/ScrapYieldData.cs
 src/Oden/Model/ScrapYieldSchema.cs
 src/Oden/Model/SearchAlertsRequest.cs
 src/Oden/Model/SearchCalculatedMetricsRequest.cs
+src/Oden/Model/SearchDashboardsRequest.cs
 src/Oden/Model/SearchDevicesRequest.cs
 src/Oden/Model/SearchIntervalTypeLineWorkflowsRequest.cs
 src/Oden/Model/SearchLines400Response.cs
@@ -511,6 +542,8 @@ src/Oden/Model/StateReasonSearch.cs
 src/Oden/Model/StateReasonSet.cs
 src/Oden/Model/Target.cs
 src/Oden/Model/Unit.cs
+src/Oden/Model/UpdateDashboardModuleRequest.cs
+src/Oden/Model/UpdateDashboardRequest.cs
 src/Oden/Model/UpdateStateReasonsRequest.cs
 src/Oden/Model/WindowedMetric.cs
 src/Oden/Model/WindowedMetricSourceMetricsInner.cs
