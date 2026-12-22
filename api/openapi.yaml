@@ -3832,20 +3832,41 @@ paths:
   /v2/intervals/set:
     post:
       description: |
-        Create (Does not update) a group of custom intervals, for the same `type` and `line`.
-        Line and type do not need to be included in each individual interval, just once at the top level.
+        Create (does not update) a group of intervals of one `type` on one `line`, for example to backfill
+        history. Line and type are given once at the top level, not in each interval. Requires an
+        organization admin and write access to the line. Returns the ids of the created intervals.
 
-        Limitations:
-        - Cannot excees 2500 intervals per request.
-        - Will not write over other intervals
-        - Does not support "batch", "run", or "state" interval types.
+        Works for custom interval types and for the built-in `RUN`, `STATE` and `BATCH` types. Built-in
+        intervals get the same metadata handling as `set_interval`:
+        - `RUN`: `metadata.product` (id or name) is required. The product is mapped to the line if it is not
+          already (a product given by name that does not exist yet is created). An optional
+          `metadata.target` (`metric_group`, `lsl`, `target_value`, `usl`) is upserted as the product's
+          target on the line, applied in start time order. `name` is the run (work order) name.
+        - `STATE`: `metadata.category` (id or name) is required; `metadata.reason` (id or name, on this line
+          and in that category) and `metadata.comment` are optional.
+        - `BATCH`: `name` is the batch value.
+        Product, mapping and target changes are only kept if the intervals are created.
+
+        Rules:
+        - At most 2500 intervals per request.
+        - Custom intervals never write over existing intervals.
+        - Built-in intervals may land inside one existing interval of the same type, which is cut short
+          (and resumed after the batch) to make room. A batch that overlaps more than one existing interval,
+          or one that starts inside the batch, is rejected as a whole.
+        - Custom intervals need both `start_time` and `end_time`.
+        - Built-in intervals are contiguous: each needs `start_time`, and `end_time` may be omitted (it is
+          the next interval's `start_time`). An `end_time` that is given must equal the next interval's
+          `start_time`, with no gaps or overlaps. Omitting `end_time` on the last interval leaves it open-ended.
+          The last `STATE` must be open-ended unless an existing state continues after it.
+        - Not idempotent: before re-sending a batch that may already have been written, search for it with
+          `search_intervals`.
       operationId: bulk_set_intervals
       requestBody:
         content:
           application/json:
             examples:
               Create a set of intervals:
-                summary: Create a set of intervals
+                summary: Create a set of custom intervals
                 value:
                   type:
                     name: operator id
@@ -3860,6 +3881,72 @@ paths:
                   - start_time: 2021-04-04T09:00:04Z
                     end_time: 2021-04-04T09:30:04Z
                     name: Example Value 2
+              Backfill runs:
+                summary: Backfill consecutive runs with products and a target
+                value:
+                  type:
+                    name: RUN
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  intervals:
+                  - start_time: 2021-04-04T06:00:00Z
+                    end_time: 2021-04-04T10:00:00Z
+                    name: WO-1001
+                    metadata:
+                      product:
+                        name: Widget A
+                      target:
+                        metric_group:
+                          name: Line Speed
+                        lsl: 90
+                        target_value: 100
+                        usl: 110
+                  - start_time: 2021-04-04T10:00:00Z
+                    end_time: 2021-04-04T14:00:00Z
+                    name: WO-1002
+                    metadata:
+                      product:
+                        id: 9b2f8f43-1b7c-4d6e-9a43-3a6f2f4b8c11
+              Backfill states:
+                summary: Backfill states with categories and reasons; the last one
+                  stays open
+                value:
+                  type:
+                    name: STATE
+                  line:
+                    name: Line 01
+                    factory:
+                      name: Factory A
+                  intervals:
+                  - start_time: 2021-04-04T06:00:00Z
+                    metadata:
+                      category:
+                        name: Running
+                  - start_time: 2021-04-04T10:00:00Z
+                    metadata:
+                      category:
+                        name: Planned Downtime
+                      reason:
+                        name: Product changeover
+                      comment: Switched to Widget B
+                  - start_time: 2021-04-04T10:30:00Z
+                    metadata:
+                      category:
+                        id: 12
+              Backfill batches:
+                summary: Backfill consecutive batches
+                value:
+                  type:
+                    name: BATCH
+                  line:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  intervals:
+                  - start_time: 2021-04-04T06:00:00Z
+                    end_time: 2021-04-04T08:00:00Z
+                    name: LOT-001
+                  - start_time: 2021-04-04T08:00:00Z
+                    end_time: 2021-04-04T10:00:00Z
+                    name: LOT-002
             schema:
               $ref: "#/components/schemas/IntervalBulkCreate"
         required: true
