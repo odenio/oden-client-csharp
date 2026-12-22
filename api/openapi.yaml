@@ -6770,6 +6770,560 @@ paths:
       x-mcp-annotations:
         readOnlyHint: true
         openWorldHint: false
+  /v2/scheduled_query/search:
+    post:
+      description: |
+        Lists your organization's scheduled OQL queries (also called Turbine queries
+        or detectors). Each one runs an OQL query, or an OQL macro, on a fixed
+        `schedule` and writes intervals of `interval_type` from the result.
+
+        Every filter is optional and they combine with AND; send `{}` to list all.
+        `interval_type` may be given by `id` or `name`.
+
+        The response includes the full OQL text. Use `search_scheduled_query_tasks`
+        to see whether recent executions failed and why.
+      operationId: search_scheduled_queries
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All scheduled queries:
+                summary: List every scheduled query
+                value: {}
+              Enabled queries writing one interval type:
+                summary: "Enabled queries for an interval type, by name"
+                value:
+                  enabled: true
+                  interval_type:
+                    name: Low Line Speed
+            schema:
+              $ref: "#/components/schemas/search_scheduled_queries_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ScheduledQuery"
+                type: array
+          description: The matching scheduled queries.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search scheduled OQL queries
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/scheduled_query/set:
+    post:
+      description: |
+        **Create** (no `id`): `label`, `task_type`, and exactly one of `query` or
+        `macro_id` are required. `interval_type` is required unless `task_type` is
+        `create_run_interval`, where it defaults to the built-in `RUN` type.
+        `schedule` defaults to `60s`, `enabled` to `true`. Create is not idempotent:
+        sending the same body twice creates two scheduled queries, so search by
+        `label` first when retrying.
+
+        **Update** (with `id`): fields you omit keep their current value. Sending
+        `query` switches the scheduled query to that inline OQL and clears its
+        macro; sending `macro_id` does the reverse. `variables`, when sent,
+        replaces the whole map (`{}` clears it).
+
+        **Task types and the columns the OQL must return:**
+        - `create_custom_interval`: line id, bucket timestamp, then a boolean "is
+          breaching" (or a `metadata` JSON string) column; an optional
+          `interval_name` column overrides `default_value` per interval.
+          `default_value` names the interval otherwise.
+        - `create_run_interval`: line id, bucket timestamp, boolean column; starts and
+          ends runs.
+        - `create_custom_interval_bulk`: named columns `line_id`, `start`, `end`,
+          `interval_name`, and optionally `metadata`; writes many intervals per
+          execution.
+
+        `schedule` is a Go duration such as `10s`, `1m` or `1h`. `variables` are
+        static `$name` substitutions applied before execution. The OQL is not
+        validated here; lines it reads are authorized when it runs.
+
+        The interval type must belong to your organization (the built-in `RUN` type
+        is allowed, and only with `create_run_interval`). A macro must be your
+        organization's own or a global one. Requires an organization admin token.
+      operationId: set_scheduled_query
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create a custom interval detector:
+                summary: Create a detector from inline OQL
+                value:
+                  label: Low line speed
+                  task_type: create_custom_interval
+                  interval_type:
+                    name: Low Line Speed
+                  default_value: Low speed
+                  schedule: 1m
+                  query: "SELECT line.id AS line_id, bucket(1m) AS bucket, avg(metric('Line\
+                    \ Speed')) < 10 FROM watermark() GROUP BY line_id, bucket"
+              Create from a macro:
+                summary: Create a detector that runs a macro
+                value:
+                  label: Startup scrap
+                  task_type: create_custom_interval
+                  interval_type:
+                    id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  default_value: Startup scrap
+                  macro_id: 0b6a3a57-6d0b-4c51-9d55-0e3c1f3f1a7e
+                  variables:
+                    $lineId: '''8a5c1b8e-3a6a-4e0e-9a3b-6f3c2a7d9e10'''
+              Disable:
+                summary: Disable an existing scheduled query
+                value:
+                  id: 6f9e2d0c-8a51-4b8e-9d1f-2a3b4c5d6e7f
+                  enabled: false
+            schema:
+              $ref: "#/components/schemas/ScheduledQuery"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScheduledQuery"
+          description: The scheduled query after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a scheduled OQL query
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/scheduled_query/delete:
+    post:
+      description: |
+        Deletes a scheduled query by `id` (required) and returns it as it was. It
+        stops running within about a minute. Intervals it already wrote are kept.
+        Deleting an id that does not exist, or was already deleted, is a 404.
+        Requires an organization admin token.
+      operationId: delete_scheduled_query
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete by id:
+                summary: Delete a scheduled query
+                value:
+                  id: 6f9e2d0c-8a51-4b8e-9d1f-2a3b4c5d6e7f
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScheduledQuery"
+          description: The deleted scheduled query.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a scheduled OQL query
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/scheduled_query_task/search:
+    post:
+      description: |
+        Lists executions (tasks) of your organization's scheduled queries whose
+        scheduled time falls in [`start`, `end`). Use it to find out whether a
+        detector is failing and why: failed tasks carry the error in `metadata`.
+
+        `start` and `end` are required and at most 24 hours apart. `status`
+        defaults to `[failed]`. Asking for `success` requires `scheduled_query`,
+        since a busy organization records a successful task every few seconds.
+        Results are newest first and capped at 1000; narrow the window if you hit
+        the cap.
+      operationId: search_scheduled_query_tasks
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Recent failures:
+                summary: Failures across the organization in a window
+                value:
+                  start: 2026-10-15T00:00:00Z
+                  end: 2026-10-16T00:00:00Z
+              One query, every status:
+                summary: All executions of one scheduled query
+                value:
+                  scheduled_query:
+                    id: 6f9e2d0c-8a51-4b8e-9d1f-2a3b4c5d6e7f
+                  start: 2026-10-15T12:00:00Z
+                  end: 2026-10-15T13:00:00Z
+                  status:
+                  - started
+                  - success
+                  - failed
+            schema:
+              $ref: "#/components/schemas/search_scheduled_query_tasks_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ScheduledQueryTask"
+                type: array
+          description: "The matching tasks, newest first."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search scheduled query executions
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/oql_generated_metric/search:
+    post:
+      description: |
+        Lists your organization's OQL-generated metrics: metrics whose values are
+        computed by an OQL macro on a `schedule` and published as if a machine had
+        reported them.
+
+        Every filter is optional and they combine with AND; send `{}` to list all.
+        `line` may be given by `id`, or by `name` and `factory`. Metrics on lines
+        you cannot read are left out.
+      operationId: search_oql_generated_metrics
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All:
+                summary: List every OQL-generated metric
+                value: {}
+              On one line:
+                summary: "Metrics on a line, by name"
+                value:
+                  line:
+                    name: Line 1
+                    factory:
+                      name: Plant A
+            schema:
+              $ref: "#/components/schemas/search_oql_generated_metrics_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/OQLGeneratedMetric"
+                type: array
+          description: The matching OQL-generated metrics.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search OQL-generated metrics
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/oql_generated_metric/set:
+    post:
+      description: |
+        **Create** (no `id`): `machine_id`, `display_name`, `macro_id` and
+        `column_config` are required. The metric is published on the line of
+        `machine_id`, under `name`, which is `display_name` in snake_case.
+        Defaults: `schedule` `60s`, `enabled` `true`, `display_decimals` 2,
+        `use_deltasum` `false`. Create is not idempotent: search by `display_name`
+        before retrying.
+
+        **Update** (with `id`): fields you omit keep their current value.
+        `variables` and `column_config`, when sent, replace the whole map. Changing
+        `display_name` changes `name`.
+
+        `column_config` maps metric fields to columns the macro returns: `value` is
+        required; `event_timestamp` is required when the macro returns more than one
+        row per execution (otherwise the end of the query window is used).
+        `variables` are static `$name` substitutions applied to the macro.
+        `schedule` is a duration from `60s` to `10m`.
+
+        The machine must be on a line in your organization that you can write to,
+        and the macro must be your organization's own or a global one. Requires an
+        organization admin token.
+      operationId: set_oql_generated_metric
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Publish a macro's value every minute
+                value:
+                  machine_id: 3d2c1b0a-9f8e-4d7c-8b6a-5f4e3d2c1b0a
+                  display_name: Rolling OEE
+                  macro_id: 0b6a3a57-6d0b-4c51-9d55-0e3c1f3f1a7e
+                  column_config:
+                    value: oee
+                  variables:
+                    $lineId: '''8a5c1b8e-3a6a-4e0e-9a3b-6f3c2a7d9e10'''
+                  schedule: 1m
+              Disable:
+                summary: Stop publishing an existing metric
+                value:
+                  id: 9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d
+                  enabled: false
+            schema:
+              $ref: "#/components/schemas/OQLGeneratedMetric"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OQLGeneratedMetric"
+          description: The OQL-generated metric after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update an OQL-generated metric
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/oql_generated_metric/delete:
+    post:
+      description: |
+        Deletes an OQL-generated metric by `id` (required) and returns it as it was.
+        It stops publishing within about a minute; values already published are
+        kept. Deleting an id that does not exist, or was already deleted, is a 404.
+        Requires an organization admin token and write access to the metric's line.
+      operationId: delete_oql_generated_metric
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete by id:
+                summary: Delete an OQL-generated metric
+                value:
+                  id: 9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OQLGeneratedMetric"
+          description: The deleted OQL-generated metric.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete an OQL-generated metric
+      tags:
+      - Turbine
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/dashboard/execute:
     post:
       description: |
@@ -9080,6 +9634,199 @@ components:
       required:
       - query
       type: object
+    ScheduledQuery:
+      description: |
+        A scheduled OQL query (Turbine query, detector) and its configuration.
+        As a `set` body: omit `id` to create, include it to update (omitted fields
+        are preserved); send at most one of `query` and `macro_id`.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        label: label
+        enabled: true
+        task_type: create_custom_interval
+        schedule: schedule
+        query: query
+        macro_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        variables:
+          key: variables
+        default_value: default_value
+        interval_type:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          match: unique
+        created: 2000-01-23T04:56:07.000+00:00
+        updated: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          format: uuid
+          type: string
+        label:
+          type: string
+        enabled:
+          type: boolean
+        task_type:
+          description: |
+            What a scheduled query does with its result:
+            - `create_custom_interval`: starts and ends custom intervals as lines breach
+            - `create_run_interval`: starts and ends runs
+            - `create_custom_interval_bulk`: writes every returned row as an interval
+          enum:
+          - create_custom_interval
+          - create_run_interval
+          - create_custom_interval_bulk
+          type: string
+          x-enum-varnames:
+          - ScheduledQueryTaskTypeCreateCustomInterval
+          - ScheduledQueryTaskTypeCreateRunInterval
+          - ScheduledQueryTaskTypeCreateCustomIntervalBulk
+        schedule:
+          description: "Run cadence as a duration, e.g. `60s`."
+          type: string
+        query:
+          description: Inline OQL. Null when the scheduled query runs a macro.
+          nullable: true
+          type: string
+        macro_id:
+          description: The OQL macro run instead of `query`. Null when `query` is
+            set.
+          format: uuid
+          nullable: true
+          type: string
+        variables:
+          additionalProperties:
+            type: string
+          description: Static `$name` substitutions applied before execution.
+          type: object
+        default_value:
+          type: string
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+        created:
+          format: date-time
+          readOnly: true
+          type: string
+        updated:
+          format: date-time
+          readOnly: true
+          type: string
+      type: object
+    ScheduledQueryTaskStatus:
+      description: Outcome of a scheduled query execution. Shared by ScheduledQueryTask
+        and the task search filter.
+      enum:
+      - started
+      - success
+      - failed
+      type: string
+      x-enum-varnames:
+      - ScheduledQueryTaskStatusStarted
+      - ScheduledQueryTaskStatusSuccess
+      - ScheduledQueryTaskStatusFailed
+    ScheduledQueryTask:
+      description: One scheduled execution of a scheduled query.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        scheduled_query_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        status: started
+        timestamp: 2000-01-23T04:56:07.000+00:00
+        metadata: metadata
+        retries: 0
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        scheduled_query_id:
+          format: uuid
+          readOnly: true
+          type: string
+        status:
+          $ref: "#/components/schemas/ScheduledQueryTaskStatus"
+        timestamp:
+          description: The scheduled time the execution covers.
+          format: date-time
+          readOnly: true
+          type: string
+        metadata:
+          description: "Execution details as recorded by Turbine; for a failed task,\
+            \ the error."
+          readOnly: true
+          type: string
+        retries:
+          readOnly: true
+          type: integer
+      type: object
+    OQLGeneratedMetric:
+      description: |
+        An OQL-generated metric and its configuration. As a `set` body: omit `id`
+        to create, include it to update (omitted fields are preserved).
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        display_name: display_name
+        description: description
+        label: label
+        enabled: true
+        line: ""
+        machine_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        macro_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        variables:
+          key: variables
+        column_config:
+          key: column_config
+        schedule: schedule
+        use_deltasum: true
+        display_decimals: 0
+        unit_id: 6
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          description: "The published metric name, `display_name` in snake_case."
+          readOnly: true
+          type: string
+        display_name:
+          type: string
+        description:
+          nullable: true
+          type: string
+        label:
+          nullable: true
+          type: string
+        enabled:
+          type: boolean
+        line:
+          allOf:
+          - $ref: "#/components/schemas/Line"
+          description: "The line of `machine_id`, where the metric is published."
+          readOnly: true
+        machine_id:
+          format: uuid
+          type: string
+        macro_id:
+          format: uuid
+          type: string
+        variables:
+          additionalProperties:
+            type: string
+          type: object
+        column_config:
+          additionalProperties:
+            type: string
+          type: object
+        schedule:
+          type: string
+        use_deltasum:
+          type: boolean
+        display_decimals:
+          minimum: 0
+          nullable: true
+          type: integer
+        unit_id:
+          nullable: true
+          type: integer
+      type: object
     DashboardExecuteRequest:
       description: |
         Request envelope for executing every module in a dashboard.
@@ -10292,6 +11039,65 @@ components:
       required:
       - config
       - line
+      type: object
+    search_scheduled_queries_request:
+      description: Filters for a scheduled query search. All optional; omit all to
+        list every scheduled query.
+      properties:
+        id:
+          format: uuid
+          type: string
+        label:
+          description: Exact label.
+          type: string
+        enabled:
+          type: boolean
+        interval_type:
+          $ref: "#/components/schemas/IntervalType"
+      type: object
+    search_scheduled_query_tasks_request:
+      description: Filters for a scheduled query task search.
+      properties:
+        scheduled_query:
+          $ref: "#/components/schemas/disable_alert_request"
+        start:
+          format: date-time
+          type: string
+        end:
+          description: Exclusive; at most 24 hours after `start`.
+          format: date-time
+          type: string
+        status:
+          description: "Defaults to `[failed]`."
+          items:
+            $ref: "#/components/schemas/ScheduledQueryTaskStatus"
+          type: array
+      required:
+      - end
+      - start
+      type: object
+    search_oql_generated_metrics_request:
+      description: Filters for an OQL-generated metric search. All optional; omit
+        all to list every metric.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          description: Exact `name` or `display_name`.
+          type: string
+        label:
+          type: string
+        enabled:
+          type: boolean
+        machine_id:
+          format: uuid
+          type: string
+        macro_id:
+          format: uuid
+          type: string
+        line:
+          $ref: "#/components/schemas/Line"
       type: object
     search_maintenance_work_orders_request:
       properties:

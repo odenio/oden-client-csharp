@@ -301,6 +301,13 @@ Class | Method | HTTP request | Description
 *TargetsApi* | [**SearchTargets**](docs/TargetsApi.md#searchtargets) | **POST** /v2/target/search | Search metric targets
 *TargetsApi* | [**SetPerformanceTarget**](docs/TargetsApi.md#setperformancetarget) | **POST** /v2/performance_target/set | Create or update a line's performance (rate) target for a product
 *TargetsApi* | [**SetTarget**](docs/TargetsApi.md#settarget) | **POST** /v2/target/set | Create or update a metric target
+*TurbineApi* | [**DeleteOqlGeneratedMetric**](docs/TurbineApi.md#deleteoqlgeneratedmetric) | **POST** /v2/oql_generated_metric/delete | Delete an OQL-generated metric
+*TurbineApi* | [**DeleteScheduledQuery**](docs/TurbineApi.md#deletescheduledquery) | **POST** /v2/scheduled_query/delete | Delete a scheduled OQL query
+*TurbineApi* | [**SearchOqlGeneratedMetrics**](docs/TurbineApi.md#searchoqlgeneratedmetrics) | **POST** /v2/oql_generated_metric/search | Search OQL-generated metrics
+*TurbineApi* | [**SearchScheduledQueries**](docs/TurbineApi.md#searchscheduledqueries) | **POST** /v2/scheduled_query/search | Search scheduled OQL queries
+*TurbineApi* | [**SearchScheduledQueryTasks**](docs/TurbineApi.md#searchscheduledquerytasks) | **POST** /v2/scheduled_query_task/search | Search scheduled query executions
+*TurbineApi* | [**SetOqlGeneratedMetric**](docs/TurbineApi.md#setoqlgeneratedmetric) | **POST** /v2/oql_generated_metric/set | Create or update an OQL-generated metric
+*TurbineApi* | [**SetScheduledQuery**](docs/TurbineApi.md#setscheduledquery) | **POST** /v2/scheduled_query/set | Create or update a scheduled OQL query
 *WindowedMetricsApi* | [**DeleteWindowedMetric**](docs/WindowedMetricsApi.md#deletewindowedmetric) | **POST** /v2/windowed_metric/delete | Delete a windowed metric
 *WindowedMetricsApi* | [**SearchWindowedMetricTemplateFunctions**](docs/WindowedMetricsApi.md#searchwindowedmetrictemplatefunctions) | **POST** /v2/windowed_metric_template_function/search | List windowed metric template functions
 *WindowedMetricsApi* | [**SearchWindowedMetrics**](docs/WindowedMetricsApi.md#searchwindowedmetrics) | **POST** /v2/windowed_metric/search | Search windowed metrics on a line
@@ -360,6 +367,7 @@ Class | Method | HTTP request | Description
  - [Model.MetricGroupMapping](docs/MetricGroupMapping.md)
  - [Model.MetricIntervalTypeMapping](docs/MetricIntervalTypeMapping.md)
  - [Model.MetricType](docs/MetricType.md)
+ - [Model.OQLGeneratedMetric](docs/OQLGeneratedMetric.md)
  - [Model.OQLQuery](docs/OQLQuery.md)
  - [Model.ParameterError](docs/ParameterError.md)
  - [Model.ProcessAIConfig](docs/ProcessAIConfig.md)
@@ -369,6 +377,9 @@ Class | Method | HTTP request | Description
  - [Model.QualitySchema](docs/QualitySchema.md)
  - [Model.QualityTest](docs/QualityTest.md)
  - [Model.RunMetadata](docs/RunMetadata.md)
+ - [Model.ScheduledQuery](docs/ScheduledQuery.md)
+ - [Model.ScheduledQueryTask](docs/ScheduledQueryTask.md)
+ - [Model.ScheduledQueryTaskStatus](docs/ScheduledQueryTaskStatus.md)
  - [Model.ScrapYieldData](docs/ScrapYieldData.md)
  - [Model.ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [Model.SearchAlertsRequest](docs/SearchAlertsRequest.md)
@@ -382,7 +393,10 @@ Class | Method | HTTP request | Description
  - [Model.SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [Model.SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
  - [Model.SearchMetricsRequest](docs/SearchMetricsRequest.md)
+ - [Model.SearchOqlGeneratedMetricsRequest](docs/SearchOqlGeneratedMetricsRequest.md)
  - [Model.SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
+ - [Model.SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
+ - [Model.SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [Model.SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [Model.SetAlertRequest](docs/SetAlertRequest.md)
