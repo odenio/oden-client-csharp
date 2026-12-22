@@ -5232,6 +5232,307 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/alert/search:
+    post:
+      description: |
+        Returns your organization's threshold alerts (the platform's "Manage
+        Organization - Alerts"), optionally filtered by `id`, exact `name`,
+        `kind`, or `active`. Omit every filter to list all alerts, enabled and
+        disabled.
+
+        There are two kinds:
+        - `target`: fires when a metric group's value on a line stays past a
+          limit derived from the running product's target for at least
+          `duration_seconds`, while the line is in `category`. The limit is
+          `usl * scale + offset` for `bound: upper` and `lsl * scale + offset`
+          for `bound: lower`.
+        - `state_duration`: fires when a line stays in `category` (and, if set,
+          the state reason `reason_name`) for at least `duration_seconds`.
+
+        Each alert lists its email `subscriptions`. `lines` is listed for target
+        alerts. It is omitted for state-duration alerts because the platform
+        cannot list their lines yet.
+
+        Any user in the organization may search. Target alerts on lines you
+        cannot read are left out.
+      operationId: search_alerts
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All alerts:
+                summary: List every alert
+                value: {}
+              Enabled state-duration alerts:
+                summary: Only enabled state-duration alerts
+                value:
+                  kind: state_duration
+                  active: true
+              By id:
+                summary: One alert by id
+                value:
+                  id: 0b0f5a8e-3c1d-4e2f-9a7b-6c5d4e3f2a1b
+            schema:
+              $ref: "#/components/schemas/search_alerts_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Alert"
+                type: array
+          description: The matching alerts.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search threshold alerts
+      tags:
+      - Alerts
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/alert/set:
+    post:
+      description: |
+        **Create** (no `id`): `kind`, `name`, `category`, `duration_seconds` and
+        at least one entry in `lines` are required. Target alerts also need
+        `metric_group` and `bound`. `scale` defaults to 1, `offset` to 0, and
+        `active` to true. A name that another alert of your organization
+        already uses is a 409, so a retried create does not make a duplicate.
+
+        **Update** (with `id`): fields you omit keep their current value.
+        `kind` cannot change. Send `reason_name: ""` to clear a state-duration
+        alert's reason.
+
+        `lines` and `subscriptions.emails` **add to** what the alert already
+        has. Lines and subscribers cannot be removed through this API. To stop
+        an alert, call `disable_alert` (or send `active: false`). Re-sending a
+        line or email that is already attached is a no-op. `auto_snooze_seconds`
+        and `once_per_violation` apply to every email in this request's
+        `subscriptions.emails`. A new subscriber without them gets 1800 seconds
+        and true.
+
+        References:
+        - `lines`: each by `id`, by `name` plus `factory`, or by `secondary_name`.
+        - `metric_group`: by `id` or `name`.
+        - `category`: by `id` or `name`. It can be one of your organization's
+          categories or a built-in one.
+        - `reason_name` (state-duration only): must be a state reason under
+          `category` on at least one line in this request's `lines`. It is
+          checked whenever `reason_name` or `category` is sent, so include a
+          line that defines the reason in those updates.
+
+        Everything referenced must belong to your organization. You also need
+        write permission on every line in `lines` and, for a target alert being
+        updated, on the lines it already has. A state-duration alert's existing
+        lines cannot be read yet, so an update to one checks only the lines in
+        the request.
+
+        Requires an organization admin token. A token not associated with an
+        organization gets a 403.
+      operationId: set_alert
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create state-duration alert:
+                summary: Email when a line is down for 30 minutes
+                value:
+                  kind: state_duration
+                  name: Line 3 down 30 min
+                  category:
+                    name: Unplanned Downtime
+                  duration_seconds: 1800
+                  lines:
+                  - id: 2fc8b5e5-fb88-48a7-9c35-4a763206608c
+                  subscriptions:
+                    emails:
+                    - shift-lead@example.com
+                    auto_snooze_seconds: 3600
+                    once_per_violation: true
+              Create target alert:
+                summary: Email when line speed stays above 110% of USL for 10 minutes
+                value:
+                  kind: target
+                  name: Line speed above USL
+                  metric_group:
+                    name: Line Speed
+                  bound: upper
+                  scale: 1.1
+                  offset: 0
+                  category:
+                    name: Uptime
+                  duration_seconds: 600
+                  lines:
+                  - name: Line 3
+                    factory:
+                      name: Plant A
+                  subscriptions:
+                    emails:
+                    - process-eng@example.com
+              Add a subscriber:
+                summary: Add an email to an existing alert
+                value:
+                  id: 0b0f5a8e-3c1d-4e2f-9a7b-6c5d4e3f2a1b
+                  subscriptions:
+                    emails:
+                    - supervisor@example.com
+            schema:
+              $ref: "#/components/schemas/set_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+          description: The alert after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a threshold alert
+      tags:
+      - Alerts
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/alert/disable:
+    post:
+      description: |
+        Stops an alert from firing by setting `active: false`. Alerts cannot be
+        deleted: a disabled alert keeps its definition, lines and subscribers,
+        still appears in `search_alerts`, and comes back with `set_alert` and
+        `active: true`. Disabling an alert that is already disabled returns it
+        unchanged.
+
+        Requires an organization admin token, plus write permission on a target
+        alert's lines. A state-duration alert's lines cannot be read yet, so
+        disabling one checks only the organization admin role.
+      operationId: disable_alert
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Disable:
+                summary: Disable an alert by id
+                value:
+                  id: 0b0f5a8e-3c1d-4e2f-9a7b-6c5d4e3f2a1b
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+          description: The alert after it was disabled.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Disable a threshold alert
+      tags:
+      - Alerts
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/state_reason/update:
     post:
       description: |
@@ -7672,6 +7973,160 @@ components:
       - lines
       - name
       type: object
+    AlertKind:
+      description: |
+        `target` alerts watch a metric group against the running product's
+        target limits. `state_duration` alerts watch how long a line stays in a
+        state.
+      enum:
+      - target
+      - state_duration
+      type: string
+      x-enum-varnames:
+      - AlertKindTarget
+      - AlertKindStateDuration
+    AlertBound:
+      description: |
+        Which target limit a target alert watches: `upper` fires above
+        `usl * scale + offset`, `lower` fires below `lsl * scale + offset`.
+      enum:
+      - upper
+      - lower
+      type: string
+      x-enum-varnames:
+      - AlertBoundUpper
+      - AlertBoundLower
+    AlertSubscription:
+      description: One email subscriber of an alert.
+      example:
+        email: email
+        auto_snooze_seconds: 5
+        once_per_violation: true
+      properties:
+        email:
+          type: string
+        auto_snooze_seconds:
+          description: "After an email is sent, further emails for the same line are\
+            \ held back for this many seconds."
+          type: integer
+        once_per_violation:
+          description: "When true, at most one email is sent per violation."
+          type: boolean
+      type: object
+    Alert:
+      description: A threshold alert and its subscribers.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        kind: target
+        name: name
+        description: description
+        active: true
+        category:
+          id: 0
+          name: name
+        reason_name: reason_name
+        metric_group:
+          name: name
+          description: description
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          unit_kind_of_quantity: unit_kind_of_quantity
+          labels:
+          - name: CONTROLLABLE
+            priority: 1
+          - name: CONTROLLABLE
+            priority: 1
+          match: unique
+        bound: upper
+        scale: 0.8008281904610115
+        offset: 6.027456183070403
+        duration_seconds: 1
+        lines:
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        subscriptions:
+        - email: email
+          auto_snooze_seconds: 5
+          once_per_violation: true
+        - email: email
+          auto_snooze_seconds: 5
+          once_per_violation: true
+      properties:
+        id:
+          format: uuid
+          type: string
+        kind:
+          $ref: "#/components/schemas/AlertKind"
+        name:
+          type: string
+        description:
+          type: string
+        active:
+          description: False when the alert is disabled and does not fire.
+          type: boolean
+        category:
+          $ref: "#/components/schemas/StateCategory"
+        reason_name:
+          description: "State-duration alerts only. The state reason the alert is\
+            \ narrowed to, if any."
+          type: string
+        metric_group:
+          $ref: "#/components/schemas/MetricGroup"
+        bound:
+          $ref: "#/components/schemas/AlertBound"
+        scale:
+          description: Target alerts only. Multiplies the target limit.
+          format: double
+          type: number
+        offset:
+          description: Target alerts only. Added to the scaled target limit.
+          format: double
+          type: number
+        duration_seconds:
+          description: How long the condition must hold before the alert fires.
+          type: integer
+        lines:
+          description: |
+            The lines the alert watches. Omitted for state-duration alerts,
+            except in the response that creates one, because the platform
+            cannot list their lines yet.
+          items:
+            $ref: "#/components/schemas/Line"
+          type: array
+        subscriptions:
+          items:
+            $ref: "#/components/schemas/AlertSubscription"
+          type: array
+      type: object
     IntervalBulkCreate:
       description: A set of intervals to create
       example:
@@ -8671,7 +9126,7 @@ components:
             value_contains: value_contains
       properties:
         dashboard:
-          $ref: "#/components/schemas/DashboardExecuteRequest_dashboard"
+          $ref: "#/components/schemas/disable_alert_request"
         range:
           $ref: "#/components/schemas/DashboardExecuteRange"
         filters:
@@ -9628,6 +10083,93 @@ components:
       required:
       - metric_id
       type: object
+    search_alerts_request:
+      description: Filters for an alert search. Omit all of them to list every alert.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        kind:
+          $ref: "#/components/schemas/AlertKind"
+        active:
+          type: boolean
+      type: object
+    set_alert_request_subscriptions:
+      description: |
+        Email subscribers to add or update. Emails already subscribed get the
+        settings given here. Subscribers not listed are kept.
+      properties:
+        emails:
+          items:
+            format: email
+            type: string
+          maxItems: 100
+          type: array
+        auto_snooze_seconds:
+          minimum: 0
+          type: integer
+        once_per_violation:
+          type: boolean
+      type: object
+      x-go-type-name: AlertSubscriptionsInput
+    set_alert_request:
+      description: |
+        Create (omit `id`) or update (with `id`; omitted fields are kept) a
+        threshold alert. `lines` and `subscriptions` only add.
+      properties:
+        id:
+          format: uuid
+          type: string
+        kind:
+          $ref: "#/components/schemas/AlertKind"
+        name:
+          type: string
+        description:
+          type: string
+        active:
+          default: true
+          type: boolean
+        category:
+          $ref: "#/components/schemas/StateCategory"
+        reason_name:
+          description: State-duration alerts only. Narrows the alert to one state
+            reason; "" clears it.
+          type: string
+        metric_group:
+          $ref: "#/components/schemas/MetricGroup"
+        bound:
+          $ref: "#/components/schemas/AlertBound"
+        scale:
+          default: 1
+          format: double
+          type: number
+        offset:
+          default: 0
+          format: double
+          type: number
+        duration_seconds:
+          minimum: 1
+          type: integer
+        lines:
+          items:
+            $ref: "#/components/schemas/Line"
+          maxItems: 500
+          type: array
+        subscriptions:
+          $ref: "#/components/schemas/set_alert_request_subscriptions"
+      type: object
+    disable_alert_request:
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          type: string
+      required:
+      - id
+      type: object
     update_state_reasons_request:
       description: |
         Change the existing reason `name` under `category` on every line in
@@ -9799,16 +10341,6 @@ components:
           type: string
         var_name:
           type: string
-      type: object
-    DashboardExecuteRequest_dashboard:
-      example:
-        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
-      properties:
-        id:
-          format: uuid
-          type: string
-      required:
-      - id
       type: object
     DashboardExecuteFilters_lines_inner:
       anyOf: []

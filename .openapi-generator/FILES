@@ -4,6 +4,11 @@ Oden.sln
 README.md
 api/openapi.yaml
 appveyor.yml
+docs/Alert.md
+docs/AlertBound.md
+docs/AlertKind.md
+docs/AlertSubscription.md
+docs/AlertsApi.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
@@ -21,7 +26,6 @@ docs/DashboardExecuteFiltersStates.md
 docs/DashboardExecuteFiltersStatesStateCategoryAndReasonsInner.md
 docs/DashboardExecuteRange.md
 docs/DashboardExecuteRequest.md
-docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
@@ -31,6 +35,7 @@ docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
 docs/DeleteStateReasonsRequest.md
 docs/Device.md
+docs/DisableAlertRequest.md
 docs/Factory.md
 docs/GenericError.md
 docs/GetProcessAiConfigRequest.md
@@ -76,6 +81,7 @@ docs/RunMetadata.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
+docs/SearchAlertsRequest.md
 docs/SearchCalculatedMetricsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
@@ -89,6 +95,8 @@ docs/SearchMetricsRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
+docs/SetAlertRequest.md
+docs/SetAlertRequestSubscriptions.md
 docs/SetCalculatedMetricRequest.md
 docs/SetCalculatedMetricRequestComponentsInner.md
 docs/SetCalculatedMetricRequestMachine.md
@@ -128,6 +136,7 @@ docs/WindowedMetricTemplateFunction.md
 docs/WindowedMetricsApi.md
 docs/WorkflowMode.md
 git_push.sh
+src/Oden.Test/Api/AlertsApiTests.cs
 src/Oden.Test/Api/CalculatedMetricsApiTests.cs
 src/Oden.Test/Api/DashboardsApiTests.cs
 src/Oden.Test/Api/IntervalsApiTests.cs
@@ -145,6 +154,10 @@ src/Oden.Test/Api/ScrapYieldDataApiTests.cs
 src/Oden.Test/Api/StatesApiTests.cs
 src/Oden.Test/Api/TargetsApiTests.cs
 src/Oden.Test/Api/WindowedMetricsApiTests.cs
+src/Oden.Test/Model/AlertBoundTests.cs
+src/Oden.Test/Model/AlertKindTests.cs
+src/Oden.Test/Model/AlertSubscriptionTests.cs
+src/Oden.Test/Model/AlertTests.cs
 src/Oden.Test/Model/BatchMetadataTests.cs
 src/Oden.Test/Model/BulkDeleteIntervals200ResponseTests.cs
 src/Oden.Test/Model/BulkDeleteQualityTestsRequestTests.cs
@@ -160,7 +173,6 @@ src/Oden.Test/Model/DashboardExecuteFiltersStatesStateCategoryAndReasonsInnerTes
 src/Oden.Test/Model/DashboardExecuteFiltersStatesTests.cs
 src/Oden.Test/Model/DashboardExecuteFiltersTests.cs
 src/Oden.Test/Model/DashboardExecuteRangeTests.cs
-src/Oden.Test/Model/DashboardExecuteRequestDashboardTests.cs
 src/Oden.Test/Model/DashboardExecuteRequestTests.cs
 src/Oden.Test/Model/DashboardExecuteResultRangeTests.cs
 src/Oden.Test/Model/DashboardExecuteResultTests.cs
@@ -170,6 +182,7 @@ src/Oden.Test/Model/DeleteMetricIntervalTypeMappingRequestTests.cs
 src/Oden.Test/Model/DeleteMetricsRequestTests.cs
 src/Oden.Test/Model/DeleteStateReasonsRequestTests.cs
 src/Oden.Test/Model/DeviceTests.cs
+src/Oden.Test/Model/DisableAlertRequestTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
 src/Oden.Test/Model/GetProcessAiConfigRequestTests.cs
@@ -203,6 +216,7 @@ src/Oden.Test/Model/QualityTestTests.cs
 src/Oden.Test/Model/RunMetadataTests.cs
 src/Oden.Test/Model/ScrapYieldDataTests.cs
 src/Oden.Test/Model/ScrapYieldSchemaTests.cs
+src/Oden.Test/Model/SearchAlertsRequestTests.cs
 src/Oden.Test/Model/SearchCalculatedMetricsRequestTests.cs
 src/Oden.Test/Model/SearchDevicesRequestTests.cs
 src/Oden.Test/Model/SearchIntervalTypeLineWorkflowsRequestTests.cs
@@ -216,6 +230,8 @@ src/Oden.Test/Model/SearchMetricsRequestTests.cs
 src/Oden.Test/Model/SearchProcessAiConfigRevisionsRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
+src/Oden.Test/Model/SetAlertRequestSubscriptionsTests.cs
+src/Oden.Test/Model/SetAlertRequestTests.cs
 src/Oden.Test/Model/SetCalculatedMetricRequestComponentsInnerTests.cs
 src/Oden.Test/Model/SetCalculatedMetricRequestMachineTests.cs
 src/Oden.Test/Model/SetCalculatedMetricRequestTests.cs
@@ -252,6 +268,7 @@ src/Oden.Test/Model/WindowedMetricTemplateFunctionTests.cs
 src/Oden.Test/Model/WindowedMetricTests.cs
 src/Oden.Test/Model/WorkflowModeTests.cs
 src/Oden.Test/Oden.Test.csproj
+src/Oden/Api/AlertsApi.cs
 src/Oden/Api/CalculatedMetricsApi.cs
 src/Oden/Api/DashboardsApi.cs
 src/Oden/Api/IntervalsApi.cs
@@ -287,6 +304,10 @@ src/Oden/Client/RequestOptions.cs
 src/Oden/Client/RetryConfiguration.cs
 src/Oden/Client/WebRequestPathBuilder.cs
 src/Oden/Model/AbstractOpenAPISchema.cs
+src/Oden/Model/Alert.cs
+src/Oden/Model/AlertBound.cs
+src/Oden/Model/AlertKind.cs
+src/Oden/Model/AlertSubscription.cs
 src/Oden/Model/BatchMetadata.cs
 src/Oden/Model/BulkDeleteIntervals200Response.cs
 src/Oden/Model/BulkDeleteQualityTestsRequest.cs
@@ -303,7 +324,6 @@ src/Oden/Model/DashboardExecuteFiltersStates.cs
 src/Oden/Model/DashboardExecuteFiltersStatesStateCategoryAndReasonsInner.cs
 src/Oden/Model/DashboardExecuteRange.cs
 src/Oden/Model/DashboardExecuteRequest.cs
-src/Oden/Model/DashboardExecuteRequestDashboard.cs
 src/Oden/Model/DashboardExecuteResult.cs
 src/Oden/Model/DashboardExecuteResultRange.cs
 src/Oden/Model/DeleteCalculatedMetricRequest.cs
@@ -312,6 +332,7 @@ src/Oden/Model/DeleteMetricIntervalTypeMappingRequest.cs
 src/Oden/Model/DeleteMetricsRequest.cs
 src/Oden/Model/DeleteStateReasonsRequest.cs
 src/Oden/Model/Device.cs
+src/Oden/Model/DisableAlertRequest.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
 src/Oden/Model/GetProcessAiConfigRequest.cs
@@ -345,6 +366,7 @@ src/Oden/Model/QualityTest.cs
 src/Oden/Model/RunMetadata.cs
 src/Oden/Model/ScrapYieldData.cs
 src/Oden/Model/ScrapYieldSchema.cs
+src/Oden/Model/SearchAlertsRequest.cs
 src/Oden/Model/SearchCalculatedMetricsRequest.cs
 src/Oden/Model/SearchDevicesRequest.cs
 src/Oden/Model/SearchIntervalTypeLineWorkflowsRequest.cs
@@ -358,6 +380,8 @@ src/Oden/Model/SearchMetricsRequest.cs
 src/Oden/Model/SearchProcessAiConfigRevisionsRequest.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
+src/Oden/Model/SetAlertRequest.cs
+src/Oden/Model/SetAlertRequestSubscriptions.cs
 src/Oden/Model/SetCalculatedMetricRequest.cs
 src/Oden/Model/SetCalculatedMetricRequestComponentsInner.cs
 src/Oden/Model/SetCalculatedMetricRequestMachine.cs

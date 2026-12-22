@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oden", "src\Oden\Oden.csproj", "{8A8207F2-F821-4B93-8A68-305DDD85682F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oden", "src\Oden\Oden.csproj", "{3229F9C5-CD7B-4827-A6B2-AEBCF6BE3C1B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oden.Test", "src\Oden.Test\Oden.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{8A8207F2-F821-4B93-8A68-305DDD85682F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8A8207F2-F821-4B93-8A68-305DDD85682F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8A8207F2-F821-4B93-8A68-305DDD85682F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8A8207F2-F821-4B93-8A68-305DDD85682F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3229F9C5-CD7B-4827-A6B2-AEBCF6BE3C1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3229F9C5-CD7B-4827-A6B2-AEBCF6BE3C1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3229F9C5-CD7B-4827-A6B2-AEBCF6BE3C1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3229F9C5-CD7B-4827-A6B2-AEBCF6BE3C1B}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU
