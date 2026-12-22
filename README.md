@@ -290,10 +290,16 @@ Class | Method | HTTP request | Description
 *QualityTestApi* | [**DeleteQualityTest**](docs/QualityTestApi.md#deletequalitytest) | **POST** /v2/quality_test/delete | Delete a quality test
 *QualityTestApi* | [**SearchQualitySchemas**](docs/QualityTestApi.md#searchqualityschemas) | **POST** /v2/quality_schema/search | Search quality schemas for a factory
 *QualityTestApi* | [**SearchQualityTests**](docs/QualityTestApi.md#searchqualitytests) | **POST** /v2/quality_test/search | Search quality tests
+*QualityTestApi* | [**SetQualitySchema**](docs/QualityTestApi.md#setqualityschema) | **POST** /v2/quality_schema/set | Create or update an offline quality schema
 *QualityTestApi* | [**SetQualityTest**](docs/QualityTestApi.md#setqualitytest) | **POST** /v2/quality_test/set | Create or update a quality test result
 *ScrapYieldDataApi* | [**DeleteScrapYield**](docs/ScrapYieldDataApi.md#deletescrapyield) | **POST** /v2/scrap_yield/delete | Delete a scrap/yield record
+*ScrapYieldDataApi* | [**DeleteScrapYieldSchema**](docs/ScrapYieldDataApi.md#deletescrapyieldschema) | **POST** /v2/scrap_yield_schema/delete | Delete a factory's scrap/yield schema
+*ScrapYieldDataApi* | [**SearchScrapCodes**](docs/ScrapYieldDataApi.md#searchscrapcodes) | **POST** /v2/scrap_code/search | Search a factory's scrap codes
 *ScrapYieldDataApi* | [**SearchScrapYield**](docs/ScrapYieldDataApi.md#searchscrapyield) | **POST** /v2/scrap_yield/search | Search scrap/yield records
+*ScrapYieldDataApi* | [**SearchScrapYieldSchemas**](docs/ScrapYieldDataApi.md#searchscrapyieldschemas) | **POST** /v2/scrap_yield_schema/search | Get a factory's scrap/yield schema
+*ScrapYieldDataApi* | [**SetScrapCodes**](docs/ScrapYieldDataApi.md#setscrapcodes) | **POST** /v2/scrap_codes/set | Create scrap codes for a factory
 *ScrapYieldDataApi* | [**SetScrapYield**](docs/ScrapYieldDataApi.md#setscrapyield) | **POST** /v2/scrap_yield/set | Create or update a scrap/yield record
+*ScrapYieldDataApi* | [**SetScrapYieldSchema**](docs/ScrapYieldDataApi.md#setscrapyieldschema) | **POST** /v2/scrap_yield_schema/set | Create or update a factory's scrap/yield schema
 *StatesApi* | [**DeleteStateCategory**](docs/StatesApi.md#deletestatecategory) | **POST** /v2/state_category/delete | Delete a state category
 *StatesApi* | [**DeleteStateReasons**](docs/StatesApi.md#deletestatereasons) | **POST** /v2/state_reason/delete | Remove a state reason from one or more lines
 *StatesApi* | [**SearchStateCategories**](docs/StatesApi.md#searchstatecategories) | **POST** /v2/state_category/search | Search state categories
@@ -388,6 +394,7 @@ Class | Method | HTTP request | Description
  - [Model.ScheduledQuery](docs/ScheduledQuery.md)
  - [Model.ScheduledQueryTask](docs/ScheduledQueryTask.md)
  - [Model.ScheduledQueryTaskStatus](docs/ScheduledQueryTaskStatus.md)
+ - [Model.ScrapCode](docs/ScrapCode.md)
  - [Model.ScrapYieldData](docs/ScrapYieldData.md)
  - [Model.ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [Model.SearchAlertsRequest](docs/SearchAlertsRequest.md)
@@ -407,6 +414,7 @@ Class | Method | HTTP request | Description
  - [Model.SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [Model.SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
  - [Model.SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
+ - [Model.SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [Model.SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [Model.SetAlertRequest](docs/SetAlertRequest.md)
@@ -429,6 +437,8 @@ Class | Method | HTTP request | Description
  - [Model.SetOqlMacroRequest](docs/SetOqlMacroRequest.md)
  - [Model.SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [Model.SetProcessAiConfigRequest](docs/SetProcessAiConfigRequest.md)
+ - [Model.SetScrapCodesRequest](docs/SetScrapCodesRequest.md)
+ - [Model.SetScrapCodesRequestScrapCodesInner](docs/SetScrapCodesRequestScrapCodesInner.md)
  - [Model.SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [Model.StateCategory](docs/StateCategory.md)
  - [Model.StateCategoryDetail](docs/StateCategoryDetail.md)

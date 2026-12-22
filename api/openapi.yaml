@@ -5999,6 +5999,447 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/scrap_yield_schema/search:
+    post:
+      description: |
+        Returns the scrap/yield schema that tells Oden how to read the
+        `raw_data` of scrap/yield records sent to `set_scrap_yield`. A factory
+        has at most one active schema.
+
+        Identify it by `factory` (by `id` or `name`) or by the schema `id`.
+        Searching by factory returns an empty list when the factory has no
+        schema; an unknown schema `id` is a 404.
+
+        Requires read access to the factory.
+      operationId: search_scrap_yield_schemas
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By factory name:
+                summary: The schema for Factory A
+                value:
+                  factory:
+                    name: Factory A
+              By id:
+                summary: A schema by id
+                value:
+                  id: 6f1c3c56-2f0e-4b7a-9d55-1c1f4b0f8a21
+            schema:
+              $ref: "#/components/schemas/ScrapYieldSchema"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ScrapYieldSchema"
+                type: array
+          description: "The factory's schema, or an empty list if it has none."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Get a factory's scrap/yield schema
+      tags:
+      - Scrap/Yield Data
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/scrap_yield_schema/set:
+    post:
+      description: |
+        Configures how scrap/yield `raw_data` is read for a factory. A factory
+        has at most one schema, so this is an upsert keyed on the factory.
+
+        - `scrap_json_path` / `yield_json_path`: the top-level key in
+          `raw_data` holding the scrap / yield amount, e.g. `scrap` for
+          `{"scrap": 12.5, "yield": 300}`. This is a plain key name, not a
+          JSONPath expression (no `$.`), and nested keys are not supported.
+        - `scrap_code_json_path`: optional top-level key holding the scrap code
+          (reason); send an empty string to clear it.
+        - `scrap_conversion_factor` / `yield_conversion_factor`: multipliers
+          (greater than 0) applied to the raw amounts.
+        - `scrap_unit` / `yield_unit`: the unit of the converted amounts, by
+          `id`. Unit ids are not validated against the unit catalog.
+
+        **Create** (the factory has no schema yet): `factory` and every field
+        above except `scrap_code_json_path` are required.
+
+        **Update** (the factory already has a schema, or `id` is given): fields
+        you omit keep their current value. A schema cannot be moved to another
+        factory. Sending the current values again is a no-op.
+
+        Requires an organization admin token and write access to the factory.
+      operationId: set_scrap_yield_schema
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a schema for Factory A
+                value:
+                  factory:
+                    name: Factory A
+                  scrap_json_path: scrap
+                  scrap_conversion_factor: 1
+                  scrap_unit:
+                    id: 13
+                  yield_json_path: yield
+                  yield_conversion_factor: 1
+                  yield_unit:
+                    id: 13
+                  scrap_code_json_path: scrap_code
+              Update:
+                summary: Change the scrap conversion factor
+                value:
+                  factory:
+                    name: Factory A
+                  scrap_conversion_factor: 0.4536
+            schema:
+              $ref: "#/components/schemas/ScrapYieldSchema"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScrapYieldSchema"
+          description: The schema after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a factory's scrap/yield schema
+      tags:
+      - Scrap/Yield Data
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/scrap_yield_schema/delete:
+    post:
+      description: |
+        Deletes the factory's scrap/yield schema, identified by `factory` or by
+        schema `id`. Scrap/yield records already sent are kept, but the factory
+        has no schema to read new ones until another is set. Returns the
+        deleted schema; deleting a factory with no schema is a 404.
+
+        Requires an organization admin token and write access to the factory.
+      operationId: delete_scrap_yield_schema
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By factory name:
+                summary: Delete the schema for Factory A
+                value:
+                  factory:
+                    name: Factory A
+            schema:
+              $ref: "#/components/schemas/ScrapYieldSchema"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScrapYieldSchema"
+          description: The deleted schema.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a factory's scrap/yield schema
+      tags:
+      - Scrap/Yield Data
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/scrap_code/search:
+    post:
+      description: |
+        Lists the scrap codes (scrap reasons) defined for a factory, sorted by
+        `code`. `factory` is required; optionally filter by exact `code` or
+        `display_name`. Returns an empty list when nothing matches.
+
+        Requires read access to the factory.
+      operationId: search_scrap_codes
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All codes:
+                summary: Every scrap code in Factory A
+                value:
+                  factory:
+                    name: Factory A
+              One code:
+                summary: Look up one code
+                value:
+                  factory:
+                    name: Factory A
+                  code: "101"
+            schema:
+              $ref: "#/components/schemas/search_scrap_codes_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ScrapCode"
+                type: array
+          description: The matching scrap codes.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search a factory's scrap codes
+      tags:
+      - Scrap/Yield Data
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/scrap_codes/set:
+    post:
+      description: |
+        Ensures each listed scrap code exists in the factory, creating the
+        missing ones. Idempotent: a code that already exists is returned as it
+        is, and its `display_name` is NOT changed (renaming existing codes is
+        not supported). Codes not in the list are left alone.
+
+        `factory` and at least one entry in `scrap_codes` are required; each
+        entry needs a non-empty `code`, unique within the request (at most 500
+        per call). The scrap code values in scrap/yield `raw_data` (see
+        `scrap_code_json_path` on the factory's scrap/yield schema) refer to
+        `code`.
+
+        Requires an organization admin token and write access to the factory.
+      operationId: set_scrap_codes
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create codes:
+                summary: Add two scrap reasons to Factory A
+                value:
+                  factory:
+                    name: Factory A
+                  scrap_codes:
+                  - code: "101"
+                    display_name: Edge trim
+                  - code: "102"
+                    display_name: Contamination
+            schema:
+              $ref: "#/components/schemas/set_scrap_codes_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ScrapCode"
+                type: array
+          description: "Every requested code as stored, in request order."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create scrap codes for a factory
+      tags:
+      - Scrap/Yield Data
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: true
+        openWorldHint: false
   /v2/quality_test/set:
     post:
       description: |
@@ -6378,6 +6819,115 @@ paths:
       - Quality Test
       x-mcp-annotations:
         readOnlyHint: true
+        openWorldHint: false
+  /v2/quality_schema/set:
+    post:
+      description: |
+        Creates or updates a quality schema, which defines the fields of the
+        offline quality (lab) test results sent to `set_quality_test`. A factory
+        can have several schemas; tests reference one by its `id`.
+
+        `schema` is a JSON array (or a string containing one) of field
+        definitions, each an object with:
+        - `name` (required, unique): the key in the test results
+        - `type` (required): one of `string`, `integer`, `float`, `bool`,
+          `object`, `array`
+        - `label`: display name; `required`, `identifier`: booleans
+          (`identifier` fields together identify a test)
+
+        **Create** (no `id`): `factory` and `schema` are required. If the
+        factory already has a schema with the same `schema` and `description`,
+        that one is returned instead of creating a duplicate.
+
+        **Update** (with `id`, the stringified integer returned on create):
+        `factory` is still required and must be the schema's factory. Fields
+        you omit keep their current value.
+
+        Requires an organization admin token and write access to the factory.
+      operationId: set_quality_schema
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a schema for Factory A
+                value:
+                  factory:
+                    name: Factory A
+                  description: Tensile tests
+                  schema:
+                  - name: sample_id
+                    type: string
+                    label: Sample ID
+                    required: true
+                    identifier: true
+                  - name: tensile_strength
+                    type: float
+                    label: Tensile Strength
+              Update description:
+                summary: Rename an existing schema
+                value:
+                  id: "23"
+                  factory:
+                    name: Factory A
+                  description: Tensile tests (ASTM D638)
+            schema:
+              $ref: "#/components/schemas/QualitySchema"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QualitySchema"
+          description: The quality schema after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update an offline quality schema
+      tags:
+      - Quality Test
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
         openWorldHint: false
   /v2/process_ai_config/search:
     post:
@@ -9361,23 +9911,84 @@ components:
       type: object
     ScrapYieldSchema:
       description: |
-        Scrap yield schema represents a factory's scrap/yield data ingestion configuration.
+        Scrap yield schema represents a factory's scrap/yield data ingestion configuration. The json paths are top-level keys of a scrap/yield record's `raw_data`.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        factory:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
+          match: unique
+        scrap_json_path: scrap_json_path
+        scrap_conversion_factor: 0.8008281904610115
+        scrap_unit:
+          id: 0
+          symbol: symbol
+          name: name
+          kind_of_quantity: kind_of_quantity
+        yield_json_path: yield_json_path
+        yield_conversion_factor: 6.027456183070403
+        yield_unit:
+          id: 0
+          symbol: symbol
+          name: name
+          kind_of_quantity: kind_of_quantity
+        scrap_code_json_path: scrap_code_json_path
       properties:
         id:
           format: uuid
           type: string
         factory:
           $ref: "#/components/schemas/Factory"
+        scrap_json_path:
+          description: Top-level raw_data key holding the scrap amount.
+          type: string
         scrap_conversion_factor:
           format: double
           type: number
         scrap_unit:
           $ref: "#/components/schemas/Unit"
+        yield_json_path:
+          description: Top-level raw_data key holding the yield amount.
+          type: string
         yield_conversion_factor:
           format: double
           type: number
         yield_unit:
           $ref: "#/components/schemas/Unit"
+        scrap_code_json_path:
+          description: Top-level raw_data key holding the scrap code; empty when unused.
+          type: string
+      type: object
+    ScrapCode:
+      description: A scrap code (scrap reason) defined for a factory.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        code: code
+        display_name: display_name
+        factory:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
+          match: unique
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        code:
+          description: The code as it appears in scrap/yield raw data.
+          type: string
+        display_name:
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
       type: object
     ScrapYieldData:
       description: |
@@ -11485,6 +12096,41 @@ components:
       required:
       - data
       - interval
+      type: object
+    search_scrap_codes_request:
+      description: Filters for a factory's scrap codes. `factory` is required.
+      properties:
+        factory:
+          $ref: "#/components/schemas/Factory"
+        code:
+          type: string
+        display_name:
+          type: string
+      required:
+      - factory
+      type: object
+    set_scrap_codes_request_scrap_codes_inner:
+      description: A scrap code to ensure exists.
+      properties:
+        code:
+          type: string
+        display_name:
+          type: string
+      required:
+      - code
+      type: object
+    set_scrap_codes_request:
+      description: The scrap codes to ensure exist in a factory.
+      properties:
+        factory:
+          $ref: "#/components/schemas/Factory"
+        scrap_codes:
+          items:
+            $ref: "#/components/schemas/set_scrap_codes_request_scrap_codes_inner"
+          type: array
+      required:
+      - factory
+      - scrap_codes
       type: object
     bulk_delete_quality_tests_request:
       properties:

@@ -8,6 +8,7 @@ All URIs are relative to *https://api.oden.app*
 | [**DeleteQualityTest**](QualityTestApi.md#deletequalitytest) | **POST** /v2/quality_test/delete | Delete a quality test |
 | [**SearchQualitySchemas**](QualityTestApi.md#searchqualityschemas) | **POST** /v2/quality_schema/search | Search quality schemas for a factory |
 | [**SearchQualityTests**](QualityTestApi.md#searchqualitytests) | **POST** /v2/quality_test/search | Search quality tests |
+| [**SetQualitySchema**](QualityTestApi.md#setqualityschema) | **POST** /v2/quality_schema/set | Create or update an offline quality schema |
 | [**SetQualityTest**](QualityTestApi.md#setqualitytest) | **POST** /v2/quality_test/set | Create or update a quality test result |
 
 <a id="bulkdeletequalitytests"></a>
@@ -415,6 +416,112 @@ void (empty response body)
 | **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 | **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
 | **404** | Entity not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="setqualityschema"></a>
+# **SetQualitySchema**
+> QualitySchema SetQualitySchema (QualitySchema qualitySchema)
+
+Create or update an offline quality schema
+
+Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to `set_quality_test`. A factory can have several schemas; tests reference one by its `id`.  `schema` is a JSON array (or a string containing one) of field definitions, each an object with: - `name` (required, unique): the key in the test results - `type` (required): one of `string`, `integer`, `float`, `bool`,   `object`, `array` - `label`: display name; `required`, `identifier`: booleans   (`identifier` fields together identify a test)  **Create** (no `id`): `factory` and `schema` are required. If the factory already has a schema with the same `schema` and `description`, that one is returned instead of creating a duplicate.  **Update** (with `id`, the stringified integer returned on create): `factory` is still required and must be the schema's factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class SetQualitySchemaExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new QualityTestApi(httpClient, config, httpClientHandler);
+            var qualitySchema = new QualitySchema(); // QualitySchema | 
+
+            try
+            {
+                // Create or update an offline quality schema
+                QualitySchema result = apiInstance.SetQualitySchema(qualitySchema);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling QualityTestApi.SetQualitySchema: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SetQualitySchemaWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Create or update an offline quality schema
+    ApiResponse<QualitySchema> response = apiInstance.SetQualitySchemaWithHttpInfo(qualitySchema);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling QualityTestApi.SetQualitySchemaWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **qualitySchema** | [**QualitySchema**](QualitySchema.md) |  |  |
+
+### Return type
+
+[**QualitySchema**](QualitySchema.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The quality schema after set. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

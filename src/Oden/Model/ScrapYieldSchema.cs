@@ -28,7 +28,7 @@ using OpenAPIDateConverter = Oden.Client.OpenAPIDateConverter;
 namespace Oden.Model
 {
     /// <summary>
-    /// Scrap yield schema represents a factory&#39;s scrap/yield data ingestion configuration. 
+    /// Scrap yield schema represents a factory&#39;s scrap/yield data ingestion configuration. The json paths are top-level keys of a scrap/yield record&#39;s &#x60;raw_data&#x60;. 
     /// </summary>
     [DataContract(Name = "ScrapYieldSchema")]
     public partial class ScrapYieldSchema : IValidatableObject
@@ -38,18 +38,24 @@ namespace Oden.Model
         /// </summary>
         /// <param name="id">id.</param>
         /// <param name="factory">factory.</param>
+        /// <param name="scrapJsonPath">Top-level raw_data key holding the scrap amount..</param>
         /// <param name="scrapConversionFactor">scrapConversionFactor.</param>
         /// <param name="scrapUnit">scrapUnit.</param>
+        /// <param name="yieldJsonPath">Top-level raw_data key holding the yield amount..</param>
         /// <param name="yieldConversionFactor">yieldConversionFactor.</param>
         /// <param name="yieldUnit">yieldUnit.</param>
-        public ScrapYieldSchema(Guid id = default, Factory factory = default, double scrapConversionFactor = default, Unit scrapUnit = default, double yieldConversionFactor = default, Unit yieldUnit = default)
+        /// <param name="scrapCodeJsonPath">Top-level raw_data key holding the scrap code; empty when unused..</param>
+        public ScrapYieldSchema(Guid id = default, Factory factory = default, string scrapJsonPath = default, double scrapConversionFactor = default, Unit scrapUnit = default, string yieldJsonPath = default, double yieldConversionFactor = default, Unit yieldUnit = default, string scrapCodeJsonPath = default)
         {
             this.Id = id;
             this.Factory = factory;
+            this.ScrapJsonPath = scrapJsonPath;
             this.ScrapConversionFactor = scrapConversionFactor;
             this.ScrapUnit = scrapUnit;
+            this.YieldJsonPath = yieldJsonPath;
             this.YieldConversionFactor = yieldConversionFactor;
             this.YieldUnit = yieldUnit;
+            this.ScrapCodeJsonPath = scrapCodeJsonPath;
         }
 
         /// <summary>
@@ -65,6 +71,13 @@ namespace Oden.Model
         public Factory Factory { get; set; }
 
         /// <summary>
+        /// Top-level raw_data key holding the scrap amount.
+        /// </summary>
+        /// <value>Top-level raw_data key holding the scrap amount.</value>
+        [DataMember(Name = "scrap_json_path", EmitDefaultValue = false)]
+        public string ScrapJsonPath { get; set; }
+
+        /// <summary>
         /// Gets or Sets ScrapConversionFactor
         /// </summary>
         [DataMember(Name = "scrap_conversion_factor", EmitDefaultValue = false)]
@@ -75,6 +88,13 @@ namespace Oden.Model
         /// </summary>
         [DataMember(Name = "scrap_unit", EmitDefaultValue = false)]
         public Unit ScrapUnit { get; set; }
+
+        /// <summary>
+        /// Top-level raw_data key holding the yield amount.
+        /// </summary>
+        /// <value>Top-level raw_data key holding the yield amount.</value>
+        [DataMember(Name = "yield_json_path", EmitDefaultValue = false)]
+        public string YieldJsonPath { get; set; }
 
         /// <summary>
         /// Gets or Sets YieldConversionFactor
@@ -89,6 +109,13 @@ namespace Oden.Model
         public Unit YieldUnit { get; set; }
 
         /// <summary>
+        /// Top-level raw_data key holding the scrap code; empty when unused.
+        /// </summary>
+        /// <value>Top-level raw_data key holding the scrap code; empty when unused.</value>
+        [DataMember(Name = "scrap_code_json_path", EmitDefaultValue = false)]
+        public string ScrapCodeJsonPath { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -98,10 +125,13 @@ namespace Oden.Model
             sb.Append("class ScrapYieldSchema {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Factory: ").Append(Factory).Append("\n");
+            sb.Append("  ScrapJsonPath: ").Append(ScrapJsonPath).Append("\n");
             sb.Append("  ScrapConversionFactor: ").Append(ScrapConversionFactor).Append("\n");
             sb.Append("  ScrapUnit: ").Append(ScrapUnit).Append("\n");
+            sb.Append("  YieldJsonPath: ").Append(YieldJsonPath).Append("\n");
             sb.Append("  YieldConversionFactor: ").Append(YieldConversionFactor).Append("\n");
             sb.Append("  YieldUnit: ").Append(YieldUnit).Append("\n");
+            sb.Append("  ScrapCodeJsonPath: ").Append(ScrapCodeJsonPath).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

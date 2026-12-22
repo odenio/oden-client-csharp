@@ -74,6 +74,15 @@ namespace Oden.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ScrapJsonPath'
+        /// </summary>
+        [Fact]
+        public void ScrapJsonPathTest()
+        {
+            // TODO unit test for the property 'ScrapJsonPath'
+        }
+
+        /// <summary>
         /// Test the property 'ScrapConversionFactor'
         /// </summary>
         [Fact]
@@ -92,6 +101,15 @@ namespace Oden.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'YieldJsonPath'
+        /// </summary>
+        [Fact]
+        public void YieldJsonPathTest()
+        {
+            // TODO unit test for the property 'YieldJsonPath'
+        }
+
+        /// <summary>
         /// Test the property 'YieldConversionFactor'
         /// </summary>
         [Fact]
@@ -107,6 +125,15 @@ namespace Oden.Test.Model
         public void YieldUnitTest()
         {
             // TODO unit test for the property 'YieldUnit'
+        }
+
+        /// <summary>
+        /// Test the property 'ScrapCodeJsonPath'
+        /// </summary>
+        [Fact]
+        public void ScrapCodeJsonPathTest()
+        {
+            // TODO unit test for the property 'ScrapCodeJsonPath'
         }
     }
 }

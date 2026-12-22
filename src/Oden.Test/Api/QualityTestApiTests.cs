@@ -99,6 +99,18 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test SetQualitySchema
+        /// </summary>
+        [Fact]
+        public void SetQualitySchemaTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //QualitySchema qualitySchema = null;
+            //var response = instance.SetQualitySchema(qualitySchema);
+            //Assert.IsType<QualitySchema>(response);
+        }
+
+        /// <summary>
         /// Test SetQualityTest
         /// </summary>
         [Fact]

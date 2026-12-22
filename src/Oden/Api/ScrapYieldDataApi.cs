@@ -50,6 +50,48 @@ namespace Oden.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteScrapYieldWithHttpInfo(SearchScrapYieldRequest searchScrapYieldRequest);
         /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ScrapYieldSchema</returns>
+        ScrapYieldSchema DeleteScrapYieldSchema(ScrapYieldSchema scrapYieldSchema);
+
+        /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ApiResponse of ScrapYieldSchema</returns>
+        ApiResponse<ScrapYieldSchema> DeleteScrapYieldSchemaWithHttpInfo(ScrapYieldSchema scrapYieldSchema);
+        /// <summary>
+        /// Search a factory&#39;s scrap codes
+        /// </summary>
+        /// <remarks>
+        /// Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <returns>List&lt;ScrapCode&gt;</returns>
+        List<ScrapCode> SearchScrapCodes(SearchScrapCodesRequest searchScrapCodesRequest);
+
+        /// <summary>
+        /// Search a factory&#39;s scrap codes
+        /// </summary>
+        /// <remarks>
+        /// Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <returns>ApiResponse of List&lt;ScrapCode&gt;</returns>
+        ApiResponse<List<ScrapCode>> SearchScrapCodesWithHttpInfo(SearchScrapCodesRequest searchScrapCodesRequest);
+        /// <summary>
         /// Search scrap/yield records
         /// </summary>
         /// <remarks>
@@ -70,6 +112,48 @@ namespace Oden.Api
         /// <param name="searchScrapYieldRequest"></param>
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> SearchScrapYieldWithHttpInfo(SearchScrapYieldRequest searchScrapYieldRequest);
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>List&lt;ScrapYieldSchema&gt;</returns>
+        List<ScrapYieldSchema> SearchScrapYieldSchemas(ScrapYieldSchema scrapYieldSchema);
+
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ApiResponse of List&lt;ScrapYieldSchema&gt;</returns>
+        ApiResponse<List<ScrapYieldSchema>> SearchScrapYieldSchemasWithHttpInfo(ScrapYieldSchema scrapYieldSchema);
+        /// <summary>
+        /// Create scrap codes for a factory
+        /// </summary>
+        /// <remarks>
+        /// Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <returns>List&lt;ScrapCode&gt;</returns>
+        List<ScrapCode> SetScrapCodes(SetScrapCodesRequest setScrapCodesRequest);
+
+        /// <summary>
+        /// Create scrap codes for a factory
+        /// </summary>
+        /// <remarks>
+        /// Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <returns>ApiResponse of List&lt;ScrapCode&gt;</returns>
+        ApiResponse<List<ScrapCode>> SetScrapCodesWithHttpInfo(SetScrapCodesRequest setScrapCodesRequest);
         /// <summary>
         /// Create or update a scrap/yield record
         /// </summary>
@@ -93,6 +177,27 @@ namespace Oden.Api
         /// <param name="pattern">Optional pattern type to use for matching: - &#x60;exact&#x60; for exact match - &#x60;contains&#x60; for the string to be contained in the query - &#x60;regex&#x60; to match based on a regular expression  (optional, default to exact)</param>
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> SetScrapYieldWithHttpInfo(SetScrapYieldRequest setScrapYieldRequest, string pattern = default);
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ScrapYieldSchema</returns>
+        ScrapYieldSchema SetScrapYieldSchema(ScrapYieldSchema scrapYieldSchema);
+
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ApiResponse of ScrapYieldSchema</returns>
+        ApiResponse<ScrapYieldSchema> SetScrapYieldSchemaWithHttpInfo(ScrapYieldSchema scrapYieldSchema);
         #endregion Synchronous Operations
     }
 
@@ -126,6 +231,52 @@ namespace Oden.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteScrapYieldWithHttpInfoAsync(SearchScrapYieldRequest searchScrapYieldRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScrapYieldSchema</returns>
+        System.Threading.Tasks.Task<ScrapYieldSchema> DeleteScrapYieldSchemaAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScrapYieldSchema)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ScrapYieldSchema>> DeleteScrapYieldSchemaWithHttpInfoAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Search a factory&#39;s scrap codes
+        /// </summary>
+        /// <remarks>
+        /// Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScrapCode&gt;</returns>
+        System.Threading.Tasks.Task<List<ScrapCode>> SearchScrapCodesAsync(SearchScrapCodesRequest searchScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Search a factory&#39;s scrap codes
+        /// </summary>
+        /// <remarks>
+        /// Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScrapCode&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<ScrapCode>>> SearchScrapCodesWithHttpInfoAsync(SearchScrapCodesRequest searchScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Search scrap/yield records
         /// </summary>
         /// <remarks>
@@ -148,6 +299,52 @@ namespace Oden.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> SearchScrapYieldWithHttpInfoAsync(SearchScrapYieldRequest searchScrapYieldRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScrapYieldSchema&gt;</returns>
+        System.Threading.Tasks.Task<List<ScrapYieldSchema>> SearchScrapYieldSchemasAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScrapYieldSchema&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<ScrapYieldSchema>>> SearchScrapYieldSchemasWithHttpInfoAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create scrap codes for a factory
+        /// </summary>
+        /// <remarks>
+        /// Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScrapCode&gt;</returns>
+        System.Threading.Tasks.Task<List<ScrapCode>> SetScrapCodesAsync(SetScrapCodesRequest setScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create scrap codes for a factory
+        /// </summary>
+        /// <remarks>
+        /// Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScrapCode&gt;)</returns>
+        System.Threading.Tasks.Task<ApiResponse<List<ScrapCode>>> SetScrapCodesWithHttpInfoAsync(SetScrapCodesRequest setScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create or update a scrap/yield record
         /// </summary>
@@ -173,6 +370,29 @@ namespace Oden.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> SetScrapYieldWithHttpInfoAsync(SetScrapYieldRequest setScrapYieldRequest, string pattern = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScrapYieldSchema</returns>
+        System.Threading.Tasks.Task<ScrapYieldSchema> SetScrapYieldSchemaAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema
+        /// </summary>
+        /// <remarks>
+        /// Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScrapYieldSchema)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ScrapYieldSchema>> SetScrapYieldSchemaWithHttpInfoAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -512,6 +732,260 @@ namespace Oden.Api
         }
 
         /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ScrapYieldSchema</returns>
+        public ScrapYieldSchema DeleteScrapYieldSchema(ScrapYieldSchema scrapYieldSchema)
+        {
+            Oden.Client.ApiResponse<ScrapYieldSchema> localVarResponse = DeleteScrapYieldSchemaWithHttpInfo(scrapYieldSchema);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ApiResponse of ScrapYieldSchema</returns>
+        public Oden.Client.ApiResponse<ScrapYieldSchema> DeleteScrapYieldSchemaWithHttpInfo(ScrapYieldSchema scrapYieldSchema)
+        {
+            // verify the required parameter 'scrapYieldSchema' is set
+            if (scrapYieldSchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'scrapYieldSchema' when calling ScrapYieldDataApi->DeleteScrapYieldSchema");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scrapYieldSchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScrapYieldSchema>("/v2/scrap_yield_schema/delete", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteScrapYieldSchema", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScrapYieldSchema</returns>
+        public async System.Threading.Tasks.Task<ScrapYieldSchema> DeleteScrapYieldSchemaAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<ScrapYieldSchema> localVarResponse = await DeleteScrapYieldSchemaWithHttpInfoAsync(scrapYieldSchema, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a factory&#39;s scrap/yield schema Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScrapYieldSchema)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ScrapYieldSchema>> DeleteScrapYieldSchemaWithHttpInfoAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scrapYieldSchema' is set
+            if (scrapYieldSchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'scrapYieldSchema' when calling ScrapYieldDataApi->DeleteScrapYieldSchema");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scrapYieldSchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScrapYieldSchema>("/v2/scrap_yield_schema/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteScrapYieldSchema", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search a factory&#39;s scrap codes Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <returns>List&lt;ScrapCode&gt;</returns>
+        public List<ScrapCode> SearchScrapCodes(SearchScrapCodesRequest searchScrapCodesRequest)
+        {
+            Oden.Client.ApiResponse<List<ScrapCode>> localVarResponse = SearchScrapCodesWithHttpInfo(searchScrapCodesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search a factory&#39;s scrap codes Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <returns>ApiResponse of List&lt;ScrapCode&gt;</returns>
+        public Oden.Client.ApiResponse<List<ScrapCode>> SearchScrapCodesWithHttpInfo(SearchScrapCodesRequest searchScrapCodesRequest)
+        {
+            // verify the required parameter 'searchScrapCodesRequest' is set
+            if (searchScrapCodesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchScrapCodesRequest' when calling ScrapYieldDataApi->SearchScrapCodes");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchScrapCodesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<ScrapCode>>("/v2/scrap_code/search", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchScrapCodes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Search a factory&#39;s scrap codes Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScrapCode&gt;</returns>
+        public async System.Threading.Tasks.Task<List<ScrapCode>> SearchScrapCodesAsync(SearchScrapCodesRequest searchScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<ScrapCode>> localVarResponse = await SearchScrapCodesWithHttpInfoAsync(searchScrapCodesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Search a factory&#39;s scrap codes Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="searchScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScrapCode&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<ScrapCode>>> SearchScrapCodesWithHttpInfoAsync(SearchScrapCodesRequest searchScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'searchScrapCodesRequest' is set
+            if (searchScrapCodesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchScrapCodesRequest' when calling ScrapYieldDataApi->SearchScrapCodes");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = searchScrapCodesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<ScrapCode>>("/v2/scrap_code/search", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchScrapCodes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Search scrap/yield records Searches for scrap/yield records for a given Interval 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
@@ -630,6 +1104,260 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SearchScrapYield", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>List&lt;ScrapYieldSchema&gt;</returns>
+        public List<ScrapYieldSchema> SearchScrapYieldSchemas(ScrapYieldSchema scrapYieldSchema)
+        {
+            Oden.Client.ApiResponse<List<ScrapYieldSchema>> localVarResponse = SearchScrapYieldSchemasWithHttpInfo(scrapYieldSchema);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ApiResponse of List&lt;ScrapYieldSchema&gt;</returns>
+        public Oden.Client.ApiResponse<List<ScrapYieldSchema>> SearchScrapYieldSchemasWithHttpInfo(ScrapYieldSchema scrapYieldSchema)
+        {
+            // verify the required parameter 'scrapYieldSchema' is set
+            if (scrapYieldSchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'scrapYieldSchema' when calling ScrapYieldDataApi->SearchScrapYieldSchemas");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scrapYieldSchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<ScrapYieldSchema>>("/v2/scrap_yield_schema/search", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchScrapYieldSchemas", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScrapYieldSchema&gt;</returns>
+        public async System.Threading.Tasks.Task<List<ScrapYieldSchema>> SearchScrapYieldSchemasAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<ScrapYieldSchema>> localVarResponse = await SearchScrapYieldSchemasWithHttpInfoAsync(scrapYieldSchema, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a factory&#39;s scrap/yield schema Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScrapYieldSchema&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<ScrapYieldSchema>>> SearchScrapYieldSchemasWithHttpInfoAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scrapYieldSchema' is set
+            if (scrapYieldSchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'scrapYieldSchema' when calling ScrapYieldDataApi->SearchScrapYieldSchemas");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scrapYieldSchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<ScrapYieldSchema>>("/v2/scrap_yield_schema/search", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SearchScrapYieldSchemas", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create scrap codes for a factory Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <returns>List&lt;ScrapCode&gt;</returns>
+        public List<ScrapCode> SetScrapCodes(SetScrapCodesRequest setScrapCodesRequest)
+        {
+            Oden.Client.ApiResponse<List<ScrapCode>> localVarResponse = SetScrapCodesWithHttpInfo(setScrapCodesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create scrap codes for a factory Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <returns>ApiResponse of List&lt;ScrapCode&gt;</returns>
+        public Oden.Client.ApiResponse<List<ScrapCode>> SetScrapCodesWithHttpInfo(SetScrapCodesRequest setScrapCodesRequest)
+        {
+            // verify the required parameter 'setScrapCodesRequest' is set
+            if (setScrapCodesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setScrapCodesRequest' when calling ScrapYieldDataApi->SetScrapCodes");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setScrapCodesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<List<ScrapCode>>("/v2/scrap_codes/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetScrapCodes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create scrap codes for a factory Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of List&lt;ScrapCode&gt;</returns>
+        public async System.Threading.Tasks.Task<List<ScrapCode>> SetScrapCodesAsync(SetScrapCodesRequest setScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<List<ScrapCode>> localVarResponse = await SetScrapCodesWithHttpInfoAsync(setScrapCodesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create scrap codes for a factory Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="setScrapCodesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (List&lt;ScrapCode&gt;)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<List<ScrapCode>>> SetScrapCodesWithHttpInfoAsync(SetScrapCodesRequest setScrapCodesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'setScrapCodesRequest' is set
+            if (setScrapCodesRequest == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'setScrapCodesRequest' when calling ScrapYieldDataApi->SetScrapCodes");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = setScrapCodesRequest;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<List<ScrapCode>>("/v2/scrap_codes/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetScrapCodes", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -767,6 +1495,133 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SetScrapYield", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ScrapYieldSchema</returns>
+        public ScrapYieldSchema SetScrapYieldSchema(ScrapYieldSchema scrapYieldSchema)
+        {
+            Oden.Client.ApiResponse<ScrapYieldSchema> localVarResponse = SetScrapYieldSchemaWithHttpInfo(scrapYieldSchema);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <returns>ApiResponse of ScrapYieldSchema</returns>
+        public Oden.Client.ApiResponse<ScrapYieldSchema> SetScrapYieldSchemaWithHttpInfo(ScrapYieldSchema scrapYieldSchema)
+        {
+            // verify the required parameter 'scrapYieldSchema' is set
+            if (scrapYieldSchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'scrapYieldSchema' when calling ScrapYieldDataApi->SetScrapYieldSchema");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scrapYieldSchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScrapYieldSchema>("/v2/scrap_yield_schema/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetScrapYieldSchema", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScrapYieldSchema</returns>
+        public async System.Threading.Tasks.Task<ScrapYieldSchema> SetScrapYieldSchemaAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<ScrapYieldSchema> localVarResponse = await SetScrapYieldSchemaWithHttpInfoAsync(scrapYieldSchema, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update a factory&#39;s scrap/yield schema Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scrapYieldSchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScrapYieldSchema)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ScrapYieldSchema>> SetScrapYieldSchemaWithHttpInfoAsync(ScrapYieldSchema scrapYieldSchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scrapYieldSchema' is set
+            if (scrapYieldSchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'scrapYieldSchema' when calling ScrapYieldDataApi->SetScrapYieldSchema");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scrapYieldSchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScrapYieldSchema>("/v2/scrap_yield_schema/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetScrapYieldSchema", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

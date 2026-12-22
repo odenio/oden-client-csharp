@@ -85,6 +85,7 @@ docs/RunMetadata.md
 docs/ScheduledQuery.md
 docs/ScheduledQueryTask.md
 docs/ScheduledQueryTaskStatus.md
+docs/ScrapCode.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
@@ -105,6 +106,7 @@ docs/SearchOqlMacrosRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScheduledQueriesRequest.md
 docs/SearchScheduledQueryTasksRequest.md
+docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetAlertRequest.md
@@ -127,6 +129,8 @@ docs/SetMetricsRequestMetricsInner.md
 docs/SetOqlMacroRequest.md
 docs/SetPerformanceTargetRequest.md
 docs/SetProcessAiConfigRequest.md
+docs/SetScrapCodesRequest.md
+docs/SetScrapCodesRequestScrapCodesInner.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -236,6 +240,7 @@ src/Oden.Test/Model/RunMetadataTests.cs
 src/Oden.Test/Model/ScheduledQueryTaskStatusTests.cs
 src/Oden.Test/Model/ScheduledQueryTaskTests.cs
 src/Oden.Test/Model/ScheduledQueryTests.cs
+src/Oden.Test/Model/ScrapCodeTests.cs
 src/Oden.Test/Model/ScrapYieldDataTests.cs
 src/Oden.Test/Model/ScrapYieldSchemaTests.cs
 src/Oden.Test/Model/SearchAlertsRequestTests.cs
@@ -255,6 +260,7 @@ src/Oden.Test/Model/SearchOqlMacrosRequestTests.cs
 src/Oden.Test/Model/SearchProcessAiConfigRevisionsRequestTests.cs
 src/Oden.Test/Model/SearchScheduledQueriesRequestTests.cs
 src/Oden.Test/Model/SearchScheduledQueryTasksRequestTests.cs
+src/Oden.Test/Model/SearchScrapCodesRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
 src/Oden.Test/Model/SetAlertRequestSubscriptionsTests.cs
@@ -277,6 +283,8 @@ src/Oden.Test/Model/SetMetricsRequestTests.cs
 src/Oden.Test/Model/SetOqlMacroRequestTests.cs
 src/Oden.Test/Model/SetPerformanceTargetRequestTests.cs
 src/Oden.Test/Model/SetProcessAiConfigRequestTests.cs
+src/Oden.Test/Model/SetScrapCodesRequestScrapCodesInnerTests.cs
+src/Oden.Test/Model/SetScrapCodesRequestTests.cs
 src/Oden.Test/Model/SetScrapYieldRequestTests.cs
 src/Oden.Test/Model/StateCategoryDetailTests.cs
 src/Oden.Test/Model/StateCategorySearchTests.cs
@@ -400,6 +408,7 @@ src/Oden/Model/RunMetadata.cs
 src/Oden/Model/ScheduledQuery.cs
 src/Oden/Model/ScheduledQueryTask.cs
 src/Oden/Model/ScheduledQueryTaskStatus.cs
+src/Oden/Model/ScrapCode.cs
 src/Oden/Model/ScrapYieldData.cs
 src/Oden/Model/ScrapYieldSchema.cs
 src/Oden/Model/SearchAlertsRequest.cs
@@ -419,6 +428,7 @@ src/Oden/Model/SearchOqlMacrosRequest.cs
 src/Oden/Model/SearchProcessAiConfigRevisionsRequest.cs
 src/Oden/Model/SearchScheduledQueriesRequest.cs
 src/Oden/Model/SearchScheduledQueryTasksRequest.cs
+src/Oden/Model/SearchScrapCodesRequest.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
 src/Oden/Model/SetAlertRequest.cs
@@ -441,6 +451,8 @@ src/Oden/Model/SetMetricsRequestMetricsInner.cs
 src/Oden/Model/SetOqlMacroRequest.cs
 src/Oden/Model/SetPerformanceTargetRequest.cs
 src/Oden/Model/SetProcessAiConfigRequest.cs
+src/Oden/Model/SetScrapCodesRequest.cs
+src/Oden/Model/SetScrapCodesRequestScrapCodesInner.cs
 src/Oden/Model/SetScrapYieldRequest.cs
 src/Oden/Model/StateCategory.cs
 src/Oden/Model/StateCategoryDetail.cs

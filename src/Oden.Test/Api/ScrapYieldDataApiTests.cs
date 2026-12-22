@@ -66,6 +66,30 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteScrapYieldSchema
+        /// </summary>
+        [Fact]
+        public void DeleteScrapYieldSchemaTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ScrapYieldSchema scrapYieldSchema = null;
+            //var response = instance.DeleteScrapYieldSchema(scrapYieldSchema);
+            //Assert.IsType<ScrapYieldSchema>(response);
+        }
+
+        /// <summary>
+        /// Test SearchScrapCodes
+        /// </summary>
+        [Fact]
+        public void SearchScrapCodesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchScrapCodesRequest searchScrapCodesRequest = null;
+            //var response = instance.SearchScrapCodes(searchScrapCodesRequest);
+            //Assert.IsType<List<ScrapCode>>(response);
+        }
+
+        /// <summary>
         /// Test SearchScrapYield
         /// </summary>
         [Fact]
@@ -74,6 +98,30 @@ namespace Oden.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //SearchScrapYieldRequest searchScrapYieldRequest = null;
             //instance.SearchScrapYield(searchScrapYieldRequest);
+        }
+
+        /// <summary>
+        /// Test SearchScrapYieldSchemas
+        /// </summary>
+        [Fact]
+        public void SearchScrapYieldSchemasTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ScrapYieldSchema scrapYieldSchema = null;
+            //var response = instance.SearchScrapYieldSchemas(scrapYieldSchema);
+            //Assert.IsType<List<ScrapYieldSchema>>(response);
+        }
+
+        /// <summary>
+        /// Test SetScrapCodes
+        /// </summary>
+        [Fact]
+        public void SetScrapCodesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SetScrapCodesRequest setScrapCodesRequest = null;
+            //var response = instance.SetScrapCodes(setScrapCodesRequest);
+            //Assert.IsType<List<ScrapCode>>(response);
         }
 
         /// <summary>
@@ -86,6 +134,18 @@ namespace Oden.Test.Api
             //SetScrapYieldRequest setScrapYieldRequest = null;
             //string pattern = null;
             //instance.SetScrapYield(setScrapYieldRequest, pattern);
+        }
+
+        /// <summary>
+        /// Test SetScrapYieldSchema
+        /// </summary>
+        [Fact]
+        public void SetScrapYieldSchemaTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //ScrapYieldSchema scrapYieldSchema = null;
+            //var response = instance.SetScrapYieldSchema(scrapYieldSchema);
+            //Assert.IsType<ScrapYieldSchema>(response);
         }
     }
 }

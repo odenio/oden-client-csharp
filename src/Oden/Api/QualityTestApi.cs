@@ -113,6 +113,27 @@ namespace Oden.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> SearchQualityTestsWithHttpInfo(QualityTest qualityTest);
         /// <summary>
+        /// Create or update an offline quality schema
+        /// </summary>
+        /// <remarks>
+        /// Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <returns>QualitySchema</returns>
+        QualitySchema SetQualitySchema(QualitySchema qualitySchema);
+
+        /// <summary>
+        /// Create or update an offline quality schema
+        /// </summary>
+        /// <remarks>
+        /// Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <returns>ApiResponse of QualitySchema</returns>
+        ApiResponse<QualitySchema> SetQualitySchemaWithHttpInfo(QualitySchema qualitySchema);
+        /// <summary>
         /// Create or update a quality test result
         /// </summary>
         /// <remarks>
@@ -234,6 +255,29 @@ namespace Oden.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> SearchQualityTestsWithHttpInfoAsync(QualityTest qualityTest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or update an offline quality schema
+        /// </summary>
+        /// <remarks>
+        /// Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of QualitySchema</returns>
+        System.Threading.Tasks.Task<QualitySchema> SetQualitySchemaAsync(QualitySchema qualitySchema, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or update an offline quality schema
+        /// </summary>
+        /// <remarks>
+        /// Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </remarks>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (QualitySchema)</returns>
+        System.Threading.Tasks.Task<ApiResponse<QualitySchema>> SetQualitySchemaWithHttpInfoAsync(QualitySchema qualitySchema, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create or update a quality test result
         /// </summary>
@@ -964,6 +1008,133 @@ namespace Oden.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SearchQualityTests", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update an offline quality schema Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <returns>QualitySchema</returns>
+        public QualitySchema SetQualitySchema(QualitySchema qualitySchema)
+        {
+            Oden.Client.ApiResponse<QualitySchema> localVarResponse = SetQualitySchemaWithHttpInfo(qualitySchema);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update an offline quality schema Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <returns>ApiResponse of QualitySchema</returns>
+        public Oden.Client.ApiResponse<QualitySchema> SetQualitySchemaWithHttpInfo(QualitySchema qualitySchema)
+        {
+            // verify the required parameter 'qualitySchema' is set
+            if (qualitySchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'qualitySchema' when calling QualityTestApi->SetQualitySchema");
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = qualitySchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<QualitySchema>("/v2/quality_schema/set", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetQualitySchema", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or update an offline quality schema Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of QualitySchema</returns>
+        public async System.Threading.Tasks.Task<QualitySchema> SetQualitySchemaAsync(QualitySchema qualitySchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Oden.Client.ApiResponse<QualitySchema> localVarResponse = await SetQualitySchemaWithHttpInfoAsync(qualitySchema, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or update an offline quality schema Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+        /// </summary>
+        /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="qualitySchema"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (QualitySchema)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<QualitySchema>> SetQualitySchemaWithHttpInfoAsync(QualitySchema qualitySchema, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'qualitySchema' is set
+            if (qualitySchema == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'qualitySchema' when calling QualityTestApi->SetQualitySchema");
+
+
+            Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Oden.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = qualitySchema;
+
+            // authentication (APIKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<QualitySchema>("/v2/quality_schema/set", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetQualitySchema", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
