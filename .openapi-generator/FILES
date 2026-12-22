@@ -4,6 +4,9 @@ Oden.sln
 README.md
 api/openapi.yaml
 appveyor.yml
+docs/ActionSchema.md
+docs/ActionSchemaRevision.md
+docs/ActionSchemasApi.md
 docs/Alert.md
 docs/AlertBound.md
 docs/AlertKind.md
@@ -99,6 +102,7 @@ docs/PublishPageRequest.md
 docs/QualitySchema.md
 docs/QualityTest.md
 docs/QualityTestApi.md
+docs/RestoreActionSchemaRevisionRequest.md
 docs/RestoreOqlMacroRevisionRequest.md
 docs/RestorePageRevisionRequest.md
 docs/RunMetadata.md
@@ -133,6 +137,7 @@ docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchShiftGroupsRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
+docs/SetActionSchemaRequest.md
 docs/SetAlertRequest.md
 docs/SetAlertRequestSubscriptions.md
 docs/SetCalculatedMetricRequest.md
@@ -186,6 +191,7 @@ docs/WindowedMetricTemplateFunction.md
 docs/WindowedMetricsApi.md
 docs/WorkflowMode.md
 git_push.sh
+src/Oden.Test/Api/ActionSchemasApiTests.cs
 src/Oden.Test/Api/AlertsApiTests.cs
 src/Oden.Test/Api/CalculatedMetricsApiTests.cs
 src/Oden.Test/Api/DashboardsApiTests.cs
@@ -207,6 +213,8 @@ src/Oden.Test/Api/StatesApiTests.cs
 src/Oden.Test/Api/TargetsApiTests.cs
 src/Oden.Test/Api/TurbineApiTests.cs
 src/Oden.Test/Api/WindowedMetricsApiTests.cs
+src/Oden.Test/Model/ActionSchemaRevisionTests.cs
+src/Oden.Test/Model/ActionSchemaTests.cs
 src/Oden.Test/Model/AlertBoundTests.cs
 src/Oden.Test/Model/AlertKindTests.cs
 src/Oden.Test/Model/AlertSubscriptionTests.cs
@@ -287,6 +295,7 @@ src/Oden.Test/Model/ProductTests.cs
 src/Oden.Test/Model/PublishPageRequestTests.cs
 src/Oden.Test/Model/QualitySchemaTests.cs
 src/Oden.Test/Model/QualityTestTests.cs
+src/Oden.Test/Model/RestoreActionSchemaRevisionRequestTests.cs
 src/Oden.Test/Model/RestoreOqlMacroRevisionRequestTests.cs
 src/Oden.Test/Model/RestorePageRevisionRequestTests.cs
 src/Oden.Test/Model/RunMetadataTests.cs
@@ -320,6 +329,7 @@ src/Oden.Test/Model/SearchScrapCodesRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
 src/Oden.Test/Model/SearchShiftGroupsRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
+src/Oden.Test/Model/SetActionSchemaRequestTests.cs
 src/Oden.Test/Model/SetAlertRequestSubscriptionsTests.cs
 src/Oden.Test/Model/SetAlertRequestTests.cs
 src/Oden.Test/Model/SetCalculatedMetricRequestComponentsInnerTests.cs
@@ -368,6 +378,7 @@ src/Oden.Test/Model/WindowedMetricTemplateFunctionTests.cs
 src/Oden.Test/Model/WindowedMetricTests.cs
 src/Oden.Test/Model/WorkflowModeTests.cs
 src/Oden.Test/Oden.Test.csproj
+src/Oden/Api/ActionSchemasApi.cs
 src/Oden/Api/AlertsApi.cs
 src/Oden/Api/CalculatedMetricsApi.cs
 src/Oden/Api/DashboardsApi.cs
@@ -407,6 +418,8 @@ src/Oden/Client/RequestOptions.cs
 src/Oden/Client/RetryConfiguration.cs
 src/Oden/Client/WebRequestPathBuilder.cs
 src/Oden/Model/AbstractOpenAPISchema.cs
+src/Oden/Model/ActionSchema.cs
+src/Oden/Model/ActionSchemaRevision.cs
 src/Oden/Model/Alert.cs
 src/Oden/Model/AlertBound.cs
 src/Oden/Model/AlertKind.cs
@@ -487,6 +500,7 @@ src/Oden/Model/ProductMapping.cs
 src/Oden/Model/PublishPageRequest.cs
 src/Oden/Model/QualitySchema.cs
 src/Oden/Model/QualityTest.cs
+src/Oden/Model/RestoreActionSchemaRevisionRequest.cs
 src/Oden/Model/RestoreOqlMacroRevisionRequest.cs
 src/Oden/Model/RestorePageRevisionRequest.cs
 src/Oden/Model/RunMetadata.cs
@@ -520,6 +534,7 @@ src/Oden/Model/SearchScrapCodesRequest.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
 src/Oden/Model/SearchShiftGroupsRequest.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
+src/Oden/Model/SetActionSchemaRequest.cs
 src/Oden/Model/SetAlertRequest.cs
 src/Oden/Model/SetAlertRequestSubscriptions.cs
 src/Oden/Model/SetCalculatedMetricRequest.cs

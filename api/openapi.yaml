@@ -9593,6 +9593,435 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: true
+  /v2/action_schema/search:
+    post:
+      description: |
+        Lists your organization's action schemas. Filter by exact `id` or exact
+        `name`; omit both to list every schema. Filters combine with AND. No match
+        returns an empty list. Results are sorted by name.
+
+        An action schema defines the form an operator fills in from a Page Builder
+        `button` component (which references it as `actionSchemaId`) and what the
+        submission writes:
+        - `inputs`: runtime context the schema needs, an object mapping a key to
+          `{"type": "string" | "number" | "options", "required": <bool>}`.
+        - `form_schema`: a JSON Schema (draft-07) for the form fields. A field can
+          take its choices from an input with `"x-options": "{{inputs.<key>}}"`.
+        - `ui_schema`: a react-jsonschema-form UI schema for those fields.
+        - `write_template`: what a submission writes, with `{{formData.<field>}}`
+          and `{{now}}` expressions. `{}` is "spread mode": all form data is
+          written under the schema's `name` with a `Responded At` timestamp.
+
+        Any user of the organization may search.
+      operationId: search_action_schemas
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All schemas:
+                summary: List every action schema
+                value: {}
+              By id:
+                summary: One schema by id
+                value:
+                  id: 3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14
+              By name:
+                summary: One schema by name
+                value:
+                  name: Downtime Reason
+            schema:
+              $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ActionSchema"
+                type: array
+          description: The matching action schemas.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search action schemas
+      tags:
+      - Action Schemas
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/action_schema/set:
+    post:
+      description: |
+        **Create** (no `id`): `name` is required; `inputs`, `form_schema`,
+        `ui_schema` and `write_template` default to `{}`. The schema is created in
+        your organization. A name already used by another of your organization's
+        schemas is a 409; update that schema by `id` instead. Create is not
+        idempotent: repeating it after a success returns 409.
+
+        **Update** (with `id`): fields you omit (or send as `null`) keep their
+        current value; send `{}` to clear one. Every update writes a new revision
+        (see `search_action_schema_revisions`). Pass `expected_revision` (the
+        `revision` from `search_action_schemas`) to fail with a 409 instead of
+        overwriting a change someone else made since you read it. Another
+        organization's schema, and a deleted one, is a 404.
+
+        `inputs`, `form_schema`, `ui_schema` and `write_template` must each be a
+        JSON object (a string holding a JSON object is also accepted). Each value
+        of `inputs` must be `{"type": "string" | "number" | "options",
+        "required": true | false}`. Template expressions are not checked.
+        See `search_action_schemas` for what each field means.
+
+        Requires an organization admin token.
+      operationId: set_action_schema
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a downtime reason form
+                value:
+                  name: Downtime Reason
+                  inputs:
+                    reasons:
+                      type: options
+                      required: true
+                  form_schema:
+                    type: object
+                    required:
+                    - reason
+                    properties:
+                      reason:
+                        type: string
+                        title: Reason
+                        x-options: "{{inputs.reasons}}"
+                      comment:
+                        type: string
+                        title: Comment
+                  ui_schema:
+                    comment:
+                      ui:widget: textarea
+                  write_template:
+                    Reason: "{{formData.reason}}"
+                    Comment: "{{formData.comment}}"
+                    Submitted At: "{{now}}"
+              Rename:
+                summary: "Rename a schema, guarding against concurrent edits"
+                value:
+                  id: 3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14
+                  name: Downtime Reason (v2)
+                  expected_revision: 4
+            schema:
+              $ref: "#/components/schemas/set_action_schema_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionSchema"
+          description: The action schema after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update an action schema
+      tags:
+      - Action Schemas
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/action_schema/delete:
+    post:
+      description: |
+        Deletes an action schema by `id` (required) and returns it as it was before
+        deletion. Page Builder buttons that reference it stop working; nothing
+        checks for them first. The revision history is kept and
+        `search_action_schema_revisions` still lists it. Deleting an already
+        deleted schema, or another organization's schema, is a 404.
+
+        Requires an organization admin token.
+      operationId: delete_action_schema
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete a schema by id
+                value:
+                  id: 3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionSchema"
+          description: The action schema as it was before deletion.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete an action schema
+      tags:
+      - Action Schemas
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/action_schema_revision/search:
+    post:
+      description: |
+        Returns the revision history of one action schema (`id` required), newest
+        first, including deleted schemas. Each revision carries the schema's full
+        content at that point, when it was in effect (`valid_from`/`valid_to`;
+        `valid_to` is absent on the current revision) and who wrote it. When the
+        newest revision has a `valid_to`, the schema has been deleted. Revisions
+        are numbered from 0. `limit` caps how many are returned (default 20,
+        maximum 200).
+
+        Use a `revision` number with `restore_action_schema_revision` to roll back.
+
+        Any user of the organization may list revisions; another organization's
+        schema is a 404.
+      operationId: search_action_schema_revisions
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Latest revisions:
+                summary: The five most recent revisions of a schema
+                value:
+                  id: 3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14
+                  limit: 5
+            schema:
+              $ref: "#/components/schemas/search_oql_macro_revisions_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ActionSchemaRevision"
+                type: array
+          description: "The schema's revisions, newest first."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List an action schema's revisions
+      tags:
+      - Action Schemas
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/action_schema_revision/restore:
+    post:
+      description: |
+        Writes the `name`, `inputs`, `form_schema`, `ui_schema` and
+        `write_template` of revision `revision` of schema `id` as a new revision,
+        and returns the schema after the restore. Earlier revisions are untouched,
+        so a restore can itself be undone. Both `id` and `revision` are required.
+
+        A deleted schema cannot be restored (400); create a new one with
+        `set_action_schema` from the revision's content instead. If the restored
+        `name` is now used by another schema of your organization, the restore is
+        a 409.
+
+        Requires an organization admin token. Another organization's schema, or a
+        revision that does not exist, is a 404.
+      operationId: restore_action_schema_revision
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Restore:
+                summary: Roll a schema back to revision 2
+                value:
+                  id: 3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14
+                  revision: 2
+            schema:
+              $ref: "#/components/schemas/restore_action_schema_revision_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionSchema"
+          description: The action schema after the restore.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Restore an action schema to an earlier revision
+      tags:
+      - Action Schemas
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/page/search:
     post:
       description: |
@@ -13417,6 +13846,141 @@ components:
         match:
           $ref: "#/components/schemas/Match"
       type: object
+    ActionSchema:
+      description: |
+        An org-level action schema: the form an operator fills in from a Page Builder
+        `button` (which references it as `actionSchemaId`) and what a submission writes.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        inputs:
+          key: ""
+        form_schema:
+          key: ""
+        ui_schema:
+          key: ""
+        write_template:
+          key: ""
+        revision: 0
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+      properties:
+        id:
+          description: The schema id; Page Builder buttons reference it as `actionSchemaId`.
+          format: uuid
+          type: string
+        name:
+          type: string
+        organization_id:
+          format: uuid
+          readOnly: true
+          type: string
+        inputs:
+          additionalProperties: true
+          description: "Input declarations, key -> `{type, required}`."
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        form_schema:
+          additionalProperties: true
+          description: JSON Schema (draft-07) for the operator form.
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        ui_schema:
+          additionalProperties: true
+          description: react-jsonschema-form UI schema.
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        write_template:
+          additionalProperties: true
+          description: "What a submission writes; `{}` is spread mode."
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        revision:
+          description: "The current revision number, from 0; every update increments\
+            \ it."
+          format: int64
+          readOnly: true
+          type: integer
+        updated_at:
+          description: When the current revision was written.
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by:
+          description: "Username of whoever wrote the current revision, when known."
+          readOnly: true
+          type: string
+      type: object
+    ActionSchemaRevision:
+      description: One historical revision of an action schema.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        revision: 0
+        name: name
+        inputs:
+          key: ""
+        form_schema:
+          key: ""
+        ui_schema:
+          key: ""
+        write_template:
+          key: ""
+        valid_from: 2000-01-23T04:56:07.000+00:00
+        valid_to: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        revision:
+          format: int64
+          readOnly: true
+          type: integer
+        name:
+          readOnly: true
+          type: string
+        inputs:
+          additionalProperties: true
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        form_schema:
+          additionalProperties: true
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        ui_schema:
+          additionalProperties: true
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        write_template:
+          additionalProperties: true
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        valid_from:
+          description: When this revision took effect.
+          format: date-time
+          readOnly: true
+          type: string
+        valid_to:
+          description: When this revision was superseded or the schema deleted; absent
+            on the current revision.
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by:
+          description: "Username of whoever wrote this revision, when known."
+          readOnly: true
+          type: string
+      type: object
     PageRevisionStatus:
       description: |
         `active`: the published revision users see. `draft`: saved as a draft
@@ -14988,6 +15552,68 @@ components:
           type: string
         match:
           $ref: "#/components/schemas/Match"
+      type: object
+    set_action_schema_request:
+      description: |
+        Create (omit `id`; `name` required) or update (with `id`; omitted or null
+        fields are preserved) an action schema.
+      properties:
+        id:
+          description: The schema to update. Omit to create.
+          format: uuid
+          type: string
+        name:
+          description: "Schema name, unique within your organization. Required on\
+            \ create."
+          type: string
+        inputs:
+          additionalProperties: true
+          description: |
+            Input declarations: key -> `{"type": "string" | "number" | "options",
+            "required": <bool>}`.
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        form_schema:
+          additionalProperties: true
+          description: JSON Schema (draft-07) for the operator form.
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        ui_schema:
+          additionalProperties: true
+          description: react-jsonschema-form UI schema.
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        write_template:
+          additionalProperties: true
+          description: |
+            What a submission writes, e.g. `{"Reason": "{{formData.reason}}",
+            "At": "{{now}}"}`. `{}` is spread mode.
+          type: object
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        expected_revision:
+          description: |
+            Update only: the revision you last read. The update is a 409 if the
+            schema has changed since.
+          format: int64
+          type: integer
+      type: object
+    restore_action_schema_revision_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        revision:
+          description: "The revision number to restore, from `search_action_schema_revisions`."
+          format: int64
+          minimum: 0
+          type: integer
+      required:
+      - id
+      - revision
       type: object
     search_pages_request:
       description: Filters for a page search. All optional; omit all to list every

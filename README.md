@@ -199,18 +199,18 @@ namespace Example
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
-            var apiInstance = new AlertsApi(httpClient, config, httpClientHandler);
+            var apiInstance = new ActionSchemasApi(httpClient, config, httpClientHandler);
             var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
 
             try
             {
-                // Disable a threshold alert
-                Alert result = apiInstance.DisableAlert(disableAlertRequest);
+                // Delete an action schema
+                ActionSchema result = apiInstance.DeleteActionSchema(disableAlertRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException e)
             {
-                Debug.Print("Exception when calling AlertsApi.DisableAlert: " + e.Message );
+                Debug.Print("Exception when calling ActionSchemasApi.DeleteActionSchema: " + e.Message );
                 Debug.Print("Status Code: "+ e.ErrorCode);
                 Debug.Print(e.StackTrace);
             }
@@ -227,6 +227,11 @@ All URIs are relative to *https://api.oden.app*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ActionSchemasApi* | [**DeleteActionSchema**](docs/ActionSchemasApi.md#deleteactionschema) | **POST** /v2/action_schema/delete | Delete an action schema
+*ActionSchemasApi* | [**RestoreActionSchemaRevision**](docs/ActionSchemasApi.md#restoreactionschemarevision) | **POST** /v2/action_schema_revision/restore | Restore an action schema to an earlier revision
+*ActionSchemasApi* | [**SearchActionSchemaRevisions**](docs/ActionSchemasApi.md#searchactionschemarevisions) | **POST** /v2/action_schema_revision/search | List an action schema's revisions
+*ActionSchemasApi* | [**SearchActionSchemas**](docs/ActionSchemasApi.md#searchactionschemas) | **POST** /v2/action_schema/search | Search action schemas
+*ActionSchemasApi* | [**SetActionSchema**](docs/ActionSchemasApi.md#setactionschema) | **POST** /v2/action_schema/set | Create or update an action schema
 *AlertsApi* | [**DisableAlert**](docs/AlertsApi.md#disablealert) | **POST** /v2/alert/disable | Disable a threshold alert
 *AlertsApi* | [**SearchAlerts**](docs/AlertsApi.md#searchalerts) | **POST** /v2/alert/search | Search threshold alerts
 *AlertsApi* | [**SetAlert**](docs/AlertsApi.md#setalert) | **POST** /v2/alert/set | Create or update a threshold alert
@@ -350,6 +355,8 @@ Class | Method | HTTP request | Description
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [Model.ActionSchema](docs/ActionSchema.md)
+ - [Model.ActionSchemaRevision](docs/ActionSchemaRevision.md)
  - [Model.Alert](docs/Alert.md)
  - [Model.AlertBound](docs/AlertBound.md)
  - [Model.AlertKind](docs/AlertKind.md)
@@ -430,6 +437,7 @@ Class | Method | HTTP request | Description
  - [Model.PublishPageRequest](docs/PublishPageRequest.md)
  - [Model.QualitySchema](docs/QualitySchema.md)
  - [Model.QualityTest](docs/QualityTest.md)
+ - [Model.RestoreActionSchemaRevisionRequest](docs/RestoreActionSchemaRevisionRequest.md)
  - [Model.RestoreOqlMacroRevisionRequest](docs/RestoreOqlMacroRevisionRequest.md)
  - [Model.RestorePageRevisionRequest](docs/RestorePageRevisionRequest.md)
  - [Model.RunMetadata](docs/RunMetadata.md)
@@ -463,6 +471,7 @@ Class | Method | HTTP request | Description
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [Model.SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
  - [Model.SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
+ - [Model.SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [Model.SetAlertRequest](docs/SetAlertRequest.md)
  - [Model.SetAlertRequestSubscriptions](docs/SetAlertRequestSubscriptions.md)
  - [Model.SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)
