@@ -12,6 +12,7 @@ docs/AlertBound.md
 docs/AlertKind.md
 docs/AlertSubscription.md
 docs/AlertsApi.md
+docs/AttributeType.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
@@ -40,6 +41,7 @@ docs/DashboardUsergroupsInner.md
 docs/DashboardVariable.md
 docs/DashboardsApi.md
 docs/DeleteCalculatedMetricRequest.md
+docs/DeleteLineAttributesRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
@@ -64,6 +66,8 @@ docs/IntervalTypeSet.md
 docs/IntervalTypeWorkflowType.md
 docs/IntervalsApi.md
 docs/Line.md
+docs/LineAttribute.md
+docs/LineAttributesApi.md
 docs/Machine.md
 docs/MachineGroupsApi.md
 docs/MaintenanceWorkOrder.md
@@ -118,9 +122,13 @@ docs/SearchCalculatedMetricsRequest.md
 docs/SearchDashboardsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
+docs/SearchLineAttributes200ResponseInner.md
+docs/SearchLineAttributesRequest.md
 docs/SearchLines400Response.md
 docs/SearchLines409Response.md
 docs/SearchLines500Response.md
+docs/SearchLinesByAttributeRequest.md
+docs/SearchLinesByAttributeRequestConditionsInner.md
 docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
@@ -147,6 +155,7 @@ docs/SetDeviceRequest.md
 docs/SetFactoryRequest.md
 docs/SetIntervalTypeLineWorkflowsRequest.md
 docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md
+docs/SetLineAttributesRequest.md
 docs/SetLineRequest.md
 docs/SetMachineRequest.md
 docs/SetMetricGroupLabelsRequest.md
@@ -196,6 +205,7 @@ src/Oden.Test/Api/AlertsApiTests.cs
 src/Oden.Test/Api/CalculatedMetricsApiTests.cs
 src/Oden.Test/Api/DashboardsApiTests.cs
 src/Oden.Test/Api/IntervalsApiTests.cs
+src/Oden.Test/Api/LineAttributesApiTests.cs
 src/Oden.Test/Api/MachineGroupsApiTests.cs
 src/Oden.Test/Api/MaintenanceWorkOrdersApiTests.cs
 src/Oden.Test/Api/MetricGroupsApiTests.cs
@@ -219,6 +229,7 @@ src/Oden.Test/Model/AlertBoundTests.cs
 src/Oden.Test/Model/AlertKindTests.cs
 src/Oden.Test/Model/AlertSubscriptionTests.cs
 src/Oden.Test/Model/AlertTests.cs
+src/Oden.Test/Model/AttributeTypeTests.cs
 src/Oden.Test/Model/BatchMetadataTests.cs
 src/Oden.Test/Model/BulkDeleteIntervals200ResponseTests.cs
 src/Oden.Test/Model/BulkDeleteQualityTestsRequestTests.cs
@@ -245,6 +256,7 @@ src/Oden.Test/Model/DashboardTests.cs
 src/Oden.Test/Model/DashboardUsergroupsInnerTests.cs
 src/Oden.Test/Model/DashboardVariableTests.cs
 src/Oden.Test/Model/DeleteCalculatedMetricRequestTests.cs
+src/Oden.Test/Model/DeleteLineAttributesRequestTests.cs
 src/Oden.Test/Model/DeleteMetricGroupRequestTests.cs
 src/Oden.Test/Model/DeleteMetricIntervalTypeMappingRequestTests.cs
 src/Oden.Test/Model/DeleteMetricsRequestTests.cs
@@ -267,6 +279,7 @@ src/Oden.Test/Model/IntervalTypeLineWorkflowTests.cs
 src/Oden.Test/Model/IntervalTypeSetTests.cs
 src/Oden.Test/Model/IntervalTypeTests.cs
 src/Oden.Test/Model/IntervalTypeWorkflowTypeTests.cs
+src/Oden.Test/Model/LineAttributeTests.cs
 src/Oden.Test/Model/LineTests.cs
 src/Oden.Test/Model/MachineTests.cs
 src/Oden.Test/Model/MaintenanceWorkOrderTests.cs
@@ -310,9 +323,13 @@ src/Oden.Test/Model/SearchCalculatedMetricsRequestTests.cs
 src/Oden.Test/Model/SearchDashboardsRequestTests.cs
 src/Oden.Test/Model/SearchDevicesRequestTests.cs
 src/Oden.Test/Model/SearchIntervalTypeLineWorkflowsRequestTests.cs
+src/Oden.Test/Model/SearchLineAttributes200ResponseInnerTests.cs
+src/Oden.Test/Model/SearchLineAttributesRequestTests.cs
 src/Oden.Test/Model/SearchLines400ResponseTests.cs
 src/Oden.Test/Model/SearchLines409ResponseTests.cs
 src/Oden.Test/Model/SearchLines500ResponseTests.cs
+src/Oden.Test/Model/SearchLinesByAttributeRequestConditionsInnerTests.cs
+src/Oden.Test/Model/SearchLinesByAttributeRequestTests.cs
 src/Oden.Test/Model/SearchMachinesRequestTests.cs
 src/Oden.Test/Model/SearchMaintenanceWorkOrdersRequestTests.cs
 src/Oden.Test/Model/SearchMetricIntervalTypeMappingsRequestTests.cs
@@ -339,6 +356,7 @@ src/Oden.Test/Model/SetDeviceRequestTests.cs
 src/Oden.Test/Model/SetFactoryRequestTests.cs
 src/Oden.Test/Model/SetIntervalTypeLineWorkflowsRequestTests.cs
 src/Oden.Test/Model/SetIntervalTypeLineWorkflowsRequestWorkflowsInnerTests.cs
+src/Oden.Test/Model/SetLineAttributesRequestTests.cs
 src/Oden.Test/Model/SetLineRequestTests.cs
 src/Oden.Test/Model/SetMachineRequestTests.cs
 src/Oden.Test/Model/SetMetricGroupLabelsRequestTests.cs
@@ -383,6 +401,7 @@ src/Oden/Api/AlertsApi.cs
 src/Oden/Api/CalculatedMetricsApi.cs
 src/Oden/Api/DashboardsApi.cs
 src/Oden/Api/IntervalsApi.cs
+src/Oden/Api/LineAttributesApi.cs
 src/Oden/Api/MachineGroupsApi.cs
 src/Oden/Api/MaintenanceWorkOrdersApi.cs
 src/Oden/Api/MetricGroupsApi.cs
@@ -424,6 +443,7 @@ src/Oden/Model/Alert.cs
 src/Oden/Model/AlertBound.cs
 src/Oden/Model/AlertKind.cs
 src/Oden/Model/AlertSubscription.cs
+src/Oden/Model/AttributeType.cs
 src/Oden/Model/BatchMetadata.cs
 src/Oden/Model/BulkDeleteIntervals200Response.cs
 src/Oden/Model/BulkDeleteQualityTestsRequest.cs
@@ -450,6 +470,7 @@ src/Oden/Model/DashboardModule.cs
 src/Oden/Model/DashboardUsergroupsInner.cs
 src/Oden/Model/DashboardVariable.cs
 src/Oden/Model/DeleteCalculatedMetricRequest.cs
+src/Oden/Model/DeleteLineAttributesRequest.cs
 src/Oden/Model/DeleteMetricGroupRequest.cs
 src/Oden/Model/DeleteMetricIntervalTypeMappingRequest.cs
 src/Oden/Model/DeleteMetricsRequest.cs
@@ -473,6 +494,7 @@ src/Oden/Model/IntervalTypeLineWorkflow.cs
 src/Oden/Model/IntervalTypeSet.cs
 src/Oden/Model/IntervalTypeWorkflowType.cs
 src/Oden/Model/Line.cs
+src/Oden/Model/LineAttribute.cs
 src/Oden/Model/Machine.cs
 src/Oden/Model/MaintenanceWorkOrder.cs
 src/Oden/Model/Match.cs
@@ -515,9 +537,13 @@ src/Oden/Model/SearchCalculatedMetricsRequest.cs
 src/Oden/Model/SearchDashboardsRequest.cs
 src/Oden/Model/SearchDevicesRequest.cs
 src/Oden/Model/SearchIntervalTypeLineWorkflowsRequest.cs
+src/Oden/Model/SearchLineAttributes200ResponseInner.cs
+src/Oden/Model/SearchLineAttributesRequest.cs
 src/Oden/Model/SearchLines400Response.cs
 src/Oden/Model/SearchLines409Response.cs
 src/Oden/Model/SearchLines500Response.cs
+src/Oden/Model/SearchLinesByAttributeRequest.cs
+src/Oden/Model/SearchLinesByAttributeRequestConditionsInner.cs
 src/Oden/Model/SearchMachinesRequest.cs
 src/Oden/Model/SearchMaintenanceWorkOrdersRequest.cs
 src/Oden/Model/SearchMetricIntervalTypeMappingsRequest.cs
@@ -544,6 +570,7 @@ src/Oden/Model/SetDeviceRequest.cs
 src/Oden/Model/SetFactoryRequest.cs
 src/Oden/Model/SetIntervalTypeLineWorkflowsRequest.cs
 src/Oden/Model/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.cs
+src/Oden/Model/SetLineAttributesRequest.cs
 src/Oden/Model/SetLineRequest.cs
 src/Oden/Model/SetMachineRequest.cs
 src/Oden/Model/SetMetricGroupLabelsRequest.cs

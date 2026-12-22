@@ -2809,6 +2809,615 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/attribute_type/search:
+    post:
+      description: |
+        Lists the line attribute types defined for your organization, each with the
+        values it allows. A line attribute type (for example "Process Type" with values
+        "Extrusion" and "Molding") classifies lines; use `set_line_attributes` to tag
+        a line with one of its values and `search_lines_by_attribute` to find lines by
+        value.
+
+        Filter by `id` or exact `name`; send `{}` to list every type. The result is
+        always an array, empty when nothing matches. Sorted by name.
+
+        Line attribute types are not product attributes: for those use
+        `search_product_attributes`.
+      operationId: search_attribute_types
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All types:
+                summary: List every attribute type
+                value: {}
+              By name:
+                summary: One attribute type by name
+                value:
+                  name: Process Type
+            schema:
+              $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/AttributeType"
+                type: array
+          description: The matching attribute types.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search line attribute types
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/attribute_type/set:
+    post:
+      description: |
+        **Create** (no `id`): `name` is required; `values` is the optional list of
+        allowed values. Creating a type whose `name` already exists in your
+        organization returns the existing type unchanged when `values` is omitted or
+        lists exactly the same values (so a retry is safe), and 409 otherwise; update
+        it by `id` instead.
+
+        **Update** (with `id`): `name` renames the type (409 if another type already
+        has that name). `values`, when present, is the complete new list of allowed
+        values: values not in it are removed, and every line tagged with a removed
+        value loses that tag. Omit `values` to keep them unchanged. `values: []` is
+        rejected; delete the type instead. Values are case-sensitive and must be
+        unique and non-empty.
+
+        Requires an organization admin token.
+      operationId: set_attribute_type
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a type with its allowed values
+                value:
+                  name: Process Type
+                  values:
+                  - Extrusion
+                  - Molding
+              Add a value:
+                summary: Replace the allowed values of an existing type
+                value:
+                  id: 6f1c2f0e-6a43-4b1e-9d55-3b3f5b0f2a11
+                  values:
+                  - Extrusion
+                  - Molding
+                  - Blow Molding
+              Rename:
+                summary: Rename an existing type
+                value:
+                  id: 6f1c2f0e-6a43-4b1e-9d55-3b3f5b0f2a11
+                  name: Process
+            schema:
+              $ref: "#/components/schemas/AttributeType"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttributeType"
+          description: The attribute type after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a line attribute type
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/attribute_type/delete:
+    post:
+      description: |
+        Deletes a line attribute type identified by `id` or by `name` (`id` wins when
+        both are sent). Its values are deleted with it, and every line tagged with
+        one of them loses that tag. Returns the type as it was before deletion.
+        Deleting a type that does not exist (or was already deleted) is a 404.
+
+        Requires an organization admin token.
+      operationId: delete_attribute_type
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete an attribute type by id
+                value:
+                  id: 6f1c2f0e-6a43-4b1e-9d55-3b3f5b0f2a11
+              By name:
+                summary: Delete an attribute type by name
+                value:
+                  name: Process Type
+            schema:
+              $ref: "#/components/schemas/AttributeType"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttributeType"
+          description: The deleted attribute type.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a line attribute type
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/line_attributes/search:
+    post:
+      description: |
+        Returns the attribute values currently set on each of the given `lines`
+        (required, at least one). Identify each line by `id`, or by `name` plus
+        `factory`, as in `search_lines`; each entry must resolve to exactly one line.
+        Returns one entry per line, in request order, with an
+        empty `attributes` list for a line that has none. Requires read permission on
+        every line.
+      operationId: search_line_attributes
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By line id:
+                summary: Attributes of one line
+                value:
+                  lines:
+                  - id: 1b7c0d5e-2a9f-4f43-8f4e-5f8e7a2c9d10
+              By line name:
+                summary: Attributes of a line identified by name and factory
+                value:
+                  lines:
+                  - name: Line 01
+                    factory:
+                      name: Factory A
+            schema:
+              $ref: "#/components/schemas/search_line_attributes_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/search_line_attributes_200_response_inner"
+                type: array
+          description: The attributes of each requested line.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Get the attribute values set on lines
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/line_attributes/set:
+    post:
+      description: |
+        Sets attribute values on one `line` (required; by `id`, or `name` plus
+        `factory`). Each entry of `attributes` names an attribute type (by `id` or
+        `name`) of the line's organization and one of that type's allowed `values`;
+        the type and value must already exist (create them with
+        `set_attribute_type`). A line may carry several values of the same type.
+
+        `mode` decides what happens to values already on the line:
+        - `replace_types` (default): for each attribute type mentioned in
+          `attributes`, the line's values of that type become exactly the ones sent;
+          values of types not mentioned are kept. Setting "Process Type" does not drop
+          an existing "Region".
+        - `replace_all`: `attributes` is the line's complete new set; every current
+          value not in it is removed. `attributes: []` clears the line.
+        - `add`: the values are added; nothing is removed.
+
+        Every mode is idempotent. Unknown or other-organization attribute types are
+        404, values a type does not allow are 400 (the error lists the allowed
+        values), and nothing is written in either case. Returns the line's complete
+        attribute set after the change.
+
+        Requires an organization admin token and write permission on the line.
+      operationId: set_line_attributes
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Set one type:
+                summary: "Set the line's Process Type, keeping its other attributes"
+                value:
+                  line:
+                    id: 1b7c0d5e-2a9f-4f43-8f4e-5f8e7a2c9d10
+                  attributes:
+                  - attribute_type:
+                      name: Process Type
+                    value: Extrusion
+              Replace everything:
+                summary: Make these the line's only attribute values
+                value:
+                  line:
+                    name: Line 01
+                    factory:
+                      name: Factory A
+                  mode: replace_all
+                  attributes:
+                  - attribute_type:
+                      name: Process Type
+                    value: Extrusion
+                  - attribute_type:
+                      name: Region
+                    value: EMEA
+            schema:
+              $ref: "#/components/schemas/set_line_attributes_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_line_attributes_200_response_inner"
+          description: The line's attributes after the change.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Set attribute values on a line
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/line_attributes/delete:
+    post:
+      description: |
+        Removes the listed attribute values from one `line` (required; by `id`, or
+        `name` plus `factory`). `attributes` is required and needs at least one entry,
+        each an attribute type (by `id` or `name`) and a `value` that type allows.
+        Removing a value the line does not carry is a no-op, so the call is
+        idempotent. The attribute types and their values are not changed. Returns the
+        line's complete attribute set after the change.
+
+        Requires an organization admin token and write permission on the line.
+      operationId: delete_line_attributes
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Remove one value:
+                summary: Remove the line's Process Type value
+                value:
+                  line:
+                    id: 1b7c0d5e-2a9f-4f43-8f4e-5f8e7a2c9d10
+                  attributes:
+                  - attribute_type:
+                      name: Process Type
+                    value: Extrusion
+            schema:
+              $ref: "#/components/schemas/delete_line_attributes_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_line_attributes_200_response_inner"
+          description: The line's attributes after the change.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Remove attribute values from a line
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/line/search_by_attributes:
+    post:
+      description: |
+        Returns the visible lines of your organization whose attribute values match
+        `conditions` (required, at least one). Each condition names an attribute type
+        (by `id` or `name`), a `value` that type allows, and an `operator`: `equal`
+        (default, the line carries the value) or `not_equal` (it does not).
+        `combiner` joins the conditions: `and` (default, every condition holds) or
+        `or` (at least one holds).
+
+        Lines you cannot read are left out. Returns an empty array when nothing
+        matches; an unknown attribute type is 404 and a value the type does not allow
+        is 400. Sorted by line name.
+      operationId: search_lines_by_attribute
+      requestBody:
+        content:
+          application/json:
+            examples:
+              One value:
+                summary: Lines whose Process Type is Extrusion
+                value:
+                  conditions:
+                  - attribute_type:
+                      name: Process Type
+                    value: Extrusion
+              Two values, both required:
+                summary: Extrusion lines in EMEA
+                value:
+                  combiner: and
+                  conditions:
+                  - attribute_type:
+                      name: Process Type
+                    value: Extrusion
+                  - attribute_type:
+                      name: Region
+                    value: EMEA
+            schema:
+              $ref: "#/components/schemas/search_lines_by_attribute_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Line"
+                type: array
+          description: The matching lines.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Find lines by attribute value
+      tags:
+      - Line Attributes
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
   /v2/target/search:
     post:
       description: |
@@ -11266,6 +11875,69 @@ components:
         match:
           $ref: "#/components/schemas/Match"
       type: object
+    AttributeType:
+      description: |
+        A line attribute type of your organization: a name plus the values it allows
+        (for example "Process Type" with values "Extrusion" and "Molding"). Wherever a
+        request references an attribute type, identify it by `id` or exact `name`;
+        `id` wins when both are sent.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        values:
+        - values
+        - values
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        values:
+          description: "The values the type allows. On `set_attribute_type`, the complete\
+            \ new list."
+          items:
+            type: string
+          type: array
+        created_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_at:
+          format: date-time
+          nullable: true
+          readOnly: true
+          type: string
+      type: object
+    LineAttribute:
+      description: "One value of one attribute type, set on a line."
+      example:
+        attribute_type:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          values:
+          - values
+          - values
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        value: value
+        created_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        attribute_type:
+          $ref: "#/components/schemas/AttributeType"
+        value:
+          type: string
+        created_at:
+          description: When the value was set on the line.
+          format: date-time
+          readOnly: true
+          type: string
+      required:
+      - attribute_type
+      - value
+      type: object
     StateCategory:
       description: "An entity representing a state category. During search, ID will\
         \ take precedence over name."
@@ -14712,6 +15384,152 @@ components:
       required:
       - ids
       - line
+      type: object
+    search_line_attributes_request:
+      description: The lines whose attributes to return.
+      properties:
+        lines:
+          items:
+            $ref: "#/components/schemas/Line"
+          minItems: 1
+          type: array
+      required:
+      - lines
+      type: object
+    search_line_attributes_200_response_inner:
+      description: The attribute values currently set on a line.
+      example:
+        line:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        attributes:
+        - attribute_type:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            values:
+            - values
+            - values
+            created_at: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          value: value
+          created_at: 2000-01-23T04:56:07.000+00:00
+        - attribute_type:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            values:
+            - values
+            - values
+            created_at: 2000-01-23T04:56:07.000+00:00
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          value: value
+          created_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        attributes:
+          items:
+            $ref: "#/components/schemas/LineAttribute"
+          type: array
+      type: object
+    set_line_attributes_request:
+      description: Attribute values to set on one line.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        attributes:
+          items:
+            $ref: "#/components/schemas/LineAttribute"
+          type: array
+        mode:
+          default: replace_types
+          description: |
+            How values already on the line are treated:
+            - `replace_types`: replace the line's values of each mentioned type; keep other types
+            - `replace_all`: the sent list becomes the line's complete set
+            - `add`: add the values; remove nothing
+          enum:
+          - replace_types
+          - replace_all
+          - add
+          type: string
+          x-enum-varnames:
+          - LineAttributesSetModeReplaceTypes
+          - LineAttributesSetModeReplaceAll
+          - LineAttributesSetModeAdd
+      required:
+      - attributes
+      - line
+      type: object
+    delete_line_attributes_request:
+      description: Attribute values to remove from one line.
+      properties:
+        line:
+          $ref: "#/components/schemas/Line"
+        attributes:
+          items:
+            $ref: "#/components/schemas/LineAttribute"
+          minItems: 1
+          type: array
+      required:
+      - attributes
+      - line
+      type: object
+    search_lines_by_attribute_request_conditions_inner:
+      description: One attribute condition a line must satisfy.
+      properties:
+        attribute_type:
+          $ref: "#/components/schemas/AttributeType"
+        value:
+          type: string
+        operator:
+          default: equal
+          description: "`equal`: the line carries the value. `not_equal`: it does\
+            \ not."
+          enum:
+          - equal
+          - not_equal
+          type: string
+          x-enum-varnames:
+          - LineAttributeOperatorEqual
+          - LineAttributeOperatorNotEqual
+      required:
+      - attribute_type
+      - value
+      type: object
+    search_lines_by_attribute_request:
+      description: Conditions on line attribute values.
+      properties:
+        conditions:
+          items:
+            $ref: "#/components/schemas/search_lines_by_attribute_request_conditions_inner"
+          minItems: 1
+          type: array
+        combiner:
+          default: and
+          description: "`and`: every condition must hold. `or`: at least one must."
+          enum:
+          - and
+          - or
+          type: string
+          x-enum-varnames:
+          - LineAttributeCombinerAnd
+          - LineAttributeCombinerOr
+      required:
+      - conditions
       type: object
     bulk_set_targets_request:
       description: A list of targets to create or update together.

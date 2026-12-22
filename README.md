@@ -263,6 +263,13 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**SetIntervalTypeLineWorkflows**](docs/IntervalsApi.md#setintervaltypelineworkflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type
 *IntervalsApi* | [**SetMetricIntervalTypeMapping**](docs/IntervalsApi.md#setmetricintervaltypemapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type
 *IntervalsApi* | [**UpdateInterval**](docs/IntervalsApi.md#updateinterval) | **POST** /v2/interval/update | Update an interval
+*LineAttributesApi* | [**DeleteAttributeType**](docs/LineAttributesApi.md#deleteattributetype) | **POST** /v2/attribute_type/delete | Delete a line attribute type
+*LineAttributesApi* | [**DeleteLineAttributes**](docs/LineAttributesApi.md#deletelineattributes) | **POST** /v2/line_attributes/delete | Remove attribute values from a line
+*LineAttributesApi* | [**SearchAttributeTypes**](docs/LineAttributesApi.md#searchattributetypes) | **POST** /v2/attribute_type/search | Search line attribute types
+*LineAttributesApi* | [**SearchLineAttributes**](docs/LineAttributesApi.md#searchlineattributes) | **POST** /v2/line_attributes/search | Get the attribute values set on lines
+*LineAttributesApi* | [**SearchLinesByAttribute**](docs/LineAttributesApi.md#searchlinesbyattribute) | **POST** /v2/line/search_by_attributes | Find lines by attribute value
+*LineAttributesApi* | [**SetAttributeType**](docs/LineAttributesApi.md#setattributetype) | **POST** /v2/attribute_type/set | Create or update a line attribute type
+*LineAttributesApi* | [**SetLineAttributes**](docs/LineAttributesApi.md#setlineattributes) | **POST** /v2/line_attributes/set | Set attribute values on a line
 *MachineGroupsApi* | [**SearchDevices**](docs/MachineGroupsApi.md#searchdevices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**SearchFactories**](docs/MachineGroupsApi.md#searchfactories) | **POST** /v2/factory/search | Search factories
 *MachineGroupsApi* | [**SearchLines**](docs/MachineGroupsApi.md#searchlines) | **POST** /v2/line/search | Search production lines
@@ -361,6 +368,7 @@ Class | Method | HTTP request | Description
  - [Model.AlertBound](docs/AlertBound.md)
  - [Model.AlertKind](docs/AlertKind.md)
  - [Model.AlertSubscription](docs/AlertSubscription.md)
+ - [Model.AttributeType](docs/AttributeType.md)
  - [Model.BatchMetadata](docs/BatchMetadata.md)
  - [Model.BulkDeleteIntervals200Response](docs/BulkDeleteIntervals200Response.md)
  - [Model.BulkDeleteQualityTestsRequest](docs/BulkDeleteQualityTestsRequest.md)
@@ -387,6 +395,7 @@ Class | Method | HTTP request | Description
  - [Model.DashboardUsergroupsInner](docs/DashboardUsergroupsInner.md)
  - [Model.DashboardVariable](docs/DashboardVariable.md)
  - [Model.DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
+ - [Model.DeleteLineAttributesRequest](docs/DeleteLineAttributesRequest.md)
  - [Model.DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [Model.DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [Model.DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
@@ -410,6 +419,7 @@ Class | Method | HTTP request | Description
  - [Model.IntervalTypeSet](docs/IntervalTypeSet.md)
  - [Model.IntervalTypeWorkflowType](docs/IntervalTypeWorkflowType.md)
  - [Model.Line](docs/Line.md)
+ - [Model.LineAttribute](docs/LineAttribute.md)
  - [Model.Machine](docs/Machine.md)
  - [Model.MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Model.Match](docs/Match.md)
@@ -452,9 +462,13 @@ Class | Method | HTTP request | Description
  - [Model.SearchDashboardsRequest](docs/SearchDashboardsRequest.md)
  - [Model.SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [Model.SearchIntervalTypeLineWorkflowsRequest](docs/SearchIntervalTypeLineWorkflowsRequest.md)
+ - [Model.SearchLineAttributes200ResponseInner](docs/SearchLineAttributes200ResponseInner.md)
+ - [Model.SearchLineAttributesRequest](docs/SearchLineAttributesRequest.md)
  - [Model.SearchLines400Response](docs/SearchLines400Response.md)
  - [Model.SearchLines409Response](docs/SearchLines409Response.md)
  - [Model.SearchLines500Response](docs/SearchLines500Response.md)
+ - [Model.SearchLinesByAttributeRequest](docs/SearchLinesByAttributeRequest.md)
+ - [Model.SearchLinesByAttributeRequestConditionsInner](docs/SearchLinesByAttributeRequestConditionsInner.md)
  - [Model.SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [Model.SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [Model.SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
@@ -481,6 +495,7 @@ Class | Method | HTTP request | Description
  - [Model.SetFactoryRequest](docs/SetFactoryRequest.md)
  - [Model.SetIntervalTypeLineWorkflowsRequest](docs/SetIntervalTypeLineWorkflowsRequest.md)
  - [Model.SetIntervalTypeLineWorkflowsRequestWorkflowsInner](docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md)
+ - [Model.SetLineAttributesRequest](docs/SetLineAttributesRequest.md)
  - [Model.SetLineRequest](docs/SetLineRequest.md)
  - [Model.SetMachineRequest](docs/SetMachineRequest.md)
  - [Model.SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
