@@ -275,6 +275,17 @@ Class | Method | HTTP request | Description
 *OQLApi* | [**SearchOqlMacroRevisions**](docs/OQLApi.md#searchoqlmacrorevisions) | **POST** /v2/oql_macro_revision/search | List an OQL macro's revisions
 *OQLApi* | [**SearchOqlMacros**](docs/OQLApi.md#searchoqlmacros) | **POST** /v2/oql_macro/search | Search OQL macros
 *OQLApi* | [**SetOqlMacro**](docs/OQLApi.md#setoqlmacro) | **POST** /v2/oql_macro/set | Create or update an OQL macro
+*PagesApi* | [**DeletePage**](docs/PagesApi.md#deletepage) | **POST** /v2/page/delete | Delete a page
+*PagesApi* | [**DeletePageComponentTemplate**](docs/PagesApi.md#deletepagecomponenttemplate) | **POST** /v2/page_component_template/delete | Delete a page component template
+*PagesApi* | [**GetPage**](docs/PagesApi.md#getpage) | **POST** /v2/page/get | Get a page's full configuration
+*PagesApi* | [**PublishPage**](docs/PagesApi.md#publishpage) | **POST** /v2/page/publish | Publish a page revision
+*PagesApi* | [**RestorePageRevision**](docs/PagesApi.md#restorepagerevision) | **POST** /v2/page_revision/restore | Restore an earlier page revision
+*PagesApi* | [**SearchPageComponentTemplates**](docs/PagesApi.md#searchpagecomponenttemplates) | **POST** /v2/page_component_template/search | Search page component templates
+*PagesApi* | [**SearchPageRevisions**](docs/PagesApi.md#searchpagerevisions) | **POST** /v2/page_revision/search | List a page's revisions
+*PagesApi* | [**SearchPageTemplates**](docs/PagesApi.md#searchpagetemplates) | **POST** /v2/page_template/search | Search page templates
+*PagesApi* | [**SearchPages**](docs/PagesApi.md#searchpages) | **POST** /v2/page/search | Search Page Builder pages
+*PagesApi* | [**SetPage**](docs/PagesApi.md#setpage) | **POST** /v2/page/set | Create a page, or save a new revision of one
+*PagesApi* | [**SetPageComponentTemplate**](docs/PagesApi.md#setpagecomponenttemplate) | **POST** /v2/page_component_template/set | Create or update a page component template
 *ProcessAIApi* | [**GetProcessAiConfig**](docs/ProcessAIApi.md#getprocessaiconfig) | **POST** /v2/process_ai_config/search | Get the Process AI config for a line
 *ProcessAIApi* | [**SearchProcessAiConfigRevisions**](docs/ProcessAIApi.md#searchprocessaiconfigrevisions) | **POST** /v2/process_ai_config_revisions/search | List revisions of a line's Process AI config
 *ProcessAIApi* | [**SetProcessAiConfig**](docs/ProcessAIApi.md#setprocessaiconfig) | **POST** /v2/process_ai_config/set | Save and publish a line's Process AI config
@@ -358,6 +369,7 @@ Class | Method | HTTP request | Description
  - [Model.DisableAlertRequest](docs/DisableAlertRequest.md)
  - [Model.Factory](docs/Factory.md)
  - [Model.GenericError](docs/GenericError.md)
+ - [Model.GetPageRequest](docs/GetPageRequest.md)
  - [Model.GetProcessAiConfigRequest](docs/GetProcessAiConfigRequest.md)
  - [Model.Interval](docs/Interval.md)
  - [Model.IntervalBulkCreate](docs/IntervalBulkCreate.md)
@@ -382,14 +394,22 @@ Class | Method | HTTP request | Description
  - [Model.OQLMacro](docs/OQLMacro.md)
  - [Model.OQLMacroRevision](docs/OQLMacroRevision.md)
  - [Model.OQLQuery](docs/OQLQuery.md)
+ - [Model.Page](docs/Page.md)
+ - [Model.PageComponent](docs/PageComponent.md)
+ - [Model.PageComponentTemplate](docs/PageComponentTemplate.md)
+ - [Model.PageRevision](docs/PageRevision.md)
+ - [Model.PageRevisionStatus](docs/PageRevisionStatus.md)
+ - [Model.PageTemplate](docs/PageTemplate.md)
  - [Model.ParameterError](docs/ParameterError.md)
  - [Model.ProcessAIConfig](docs/ProcessAIConfig.md)
  - [Model.Product](docs/Product.md)
  - [Model.ProductAttribute](docs/ProductAttribute.md)
  - [Model.ProductMapping](docs/ProductMapping.md)
+ - [Model.PublishPageRequest](docs/PublishPageRequest.md)
  - [Model.QualitySchema](docs/QualitySchema.md)
  - [Model.QualityTest](docs/QualityTest.md)
  - [Model.RestoreOqlMacroRevisionRequest](docs/RestoreOqlMacroRevisionRequest.md)
+ - [Model.RestorePageRevisionRequest](docs/RestorePageRevisionRequest.md)
  - [Model.RunMetadata](docs/RunMetadata.md)
  - [Model.ScheduledQuery](docs/ScheduledQuery.md)
  - [Model.ScheduledQueryTask](docs/ScheduledQueryTask.md)
@@ -411,6 +431,8 @@ Class | Method | HTTP request | Description
  - [Model.SearchOqlGeneratedMetricsRequest](docs/SearchOqlGeneratedMetricsRequest.md)
  - [Model.SearchOqlMacroRevisionsRequest](docs/SearchOqlMacroRevisionsRequest.md)
  - [Model.SearchOqlMacrosRequest](docs/SearchOqlMacrosRequest.md)
+ - [Model.SearchPageRevisionsRequest](docs/SearchPageRevisionsRequest.md)
+ - [Model.SearchPagesRequest](docs/SearchPagesRequest.md)
  - [Model.SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [Model.SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
  - [Model.SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
@@ -435,6 +457,9 @@ Class | Method | HTTP request | Description
  - [Model.SetMetricsRequest](docs/SetMetricsRequest.md)
  - [Model.SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [Model.SetOqlMacroRequest](docs/SetOqlMacroRequest.md)
+ - [Model.SetPageRequest](docs/SetPageRequest.md)
+ - [Model.SetPageRequestComponentsInner](docs/SetPageRequestComponentsInner.md)
+ - [Model.SetPageRequestLabelsInner](docs/SetPageRequestLabelsInner.md)
  - [Model.SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [Model.SetProcessAiConfigRequest](docs/SetProcessAiConfigRequest.md)
  - [Model.SetScrapCodesRequest](docs/SetScrapCodesRequest.md)

@@ -8593,6 +8593,872 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: true
+  /v2/page/search:
+    post:
+      description: |
+        Lists your organization's Page Builder pages (the successor to
+        dashboards). Returns metadata only; use `get_page` for a page's
+        components, variables and config.
+
+        Every filter is optional and they combine with AND: `id` and `url_slug`
+        match exactly, `name` is a case-insensitive substring match, `label`
+        matches any label value. Results are sorted by name.
+
+        Any user of the organization can read its pages.
+      operationId: search_pages
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All pages:
+                summary: List every page
+                value: {}
+              By name:
+                summary: Pages whose name contains "extruder"
+                value:
+                  name: extruder
+            schema:
+              $ref: "#/components/schemas/search_pages_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Page"
+                type: array
+          description: The matching pages.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search Page Builder pages
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/page/get:
+    post:
+      description: |
+        Returns one page with its component tree, variables and config.
+        Identify the page by `id` or by `url_slug`.
+
+        Which revision is returned:
+        - default: the active (published) revision, which is what users see.
+        - `draft: true`: the most recently written revision. This is an
+          unpublished draft when one has been saved since the last publish,
+          otherwise it is the active revision. Check `status`.
+        - `revision: N`: that revision from the page's history (see
+          `search_page_revisions`).
+
+        `revision` and `draft` cannot be combined.
+      operationId: get_page
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Active revision:
+                summary: The published page by slug
+                value:
+                  url_slug: extruder-overview
+              Latest draft:
+                summary: The latest draft of a page
+                value:
+                  id: 3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e
+                  draft: true
+            schema:
+              $ref: "#/components/schemas/get_page_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+          description: The page.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Get a page's full configuration
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/page/set:
+    post:
+      description: |
+        **Create** (no `id`): `name` and `url_slug` are required. The page is
+        created in your organization and published immediately; `as_draft` and
+        `expected_revision` are not accepted on create.
+
+        **Update** (with `id`): writes a new revision. Fields you omit keep
+        their current value. With `as_draft: true` the revision is saved as a
+        draft that users do not see until `publish_page`; drafts are based on
+        the latest revision. Without it the revision is published immediately
+        and is based on the active revision (an unpublished draft is left in
+        history, not merged).
+
+        `components`, when sent, is the **whole** component tree and replaces
+        the previous one; omit it to keep the current tree. To change one
+        component, read the page with `get_page`, edit the tree, and send it
+        back. An empty list is rejected.
+
+        Component ids: keep the `id` of components already on the page. For
+        new components use a placeholder such as `"new:tile-1"` and refer to it
+        from `parent_id` or from inside other components' `parameters` (e.g.
+        `childOrder`, layout entries); the server replaces it with a new UUID
+        everywhere it appears as a whole string or object key, so pick a
+        placeholder that is not otherwise used in `parameters`. Any id that
+        is not already on this page is treated as a placeholder. The response
+        carries the final ids. Every `parent_id` must name another component
+        in the request.
+
+        Datasets: every `datasetId` inside component `parameters` must be the
+        id of an OQL macro of the page's organization or a global macro, and
+        every `templateLink.templateId` must be a component template of the
+        page's organization or a global one.
+
+        `expected_revision` enables optimistic concurrency: the write is
+        refused with 409 when the page's latest revision is not that number.
+        The check runs just before the write and is not atomic with it.
+
+        Requires an organization admin token.
+      operationId: set_page
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a page with a grid holding one value tile
+                value:
+                  name: Extruder Overview
+                  url_slug: extruder-overview
+                  components:
+                  - id: new:grid
+                    type: grid
+                    parameters:
+                      cols: 12
+                      rowHeight: 20
+                      margin:
+                      - 6
+                      - 6
+                  - id: new:tile
+                    parent_id: new:grid
+                    type: gridTile
+                    parameters:
+                      layout:
+                        lg:
+                          x: 0
+                          "y": 0
+                          w: 3
+                          h: 6
+                  - id: new:speed
+                    parent_id: new:tile
+                    type: value
+                    parameters:
+                      dataset:
+                        datasetId: 6a1d0f8e-2b1c-4d3e-8f7a-9b0c1d2e3f40
+              Rename as draft:
+                summary: "Save a draft with a new name, keeping the components"
+                value:
+                  id: 3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e
+                  name: Extruder Overview (v2)
+                  as_draft: true
+                  expected_revision: 4
+            schema:
+              $ref: "#/components/schemas/set_page_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+          description: The revision that was written.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: "Create a page, or save a new revision of one"
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/page/publish:
+    post:
+      description: |
+        Makes a revision the active one users see. Omit `revision` to publish
+        the latest revision (normally the draft saved with
+        `set_page` `as_draft: true`). Publishing the revision that is already
+        active is a no-op that returns the page.
+
+        To bring back an older, superseded revision use
+        `restore_page_revision` instead, which copies it into a new revision.
+
+        Requires an organization admin token.
+      operationId: publish_page
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Latest draft:
+                summary: Publish the latest draft
+                value:
+                  id: 3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e
+            schema:
+              $ref: "#/components/schemas/publish_page_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+          description: The active revision after publishing.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Publish a page revision
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/page_revision/search:
+    post:
+      description: |
+        Lists a page's revisions, newest first, without their components. Use
+        `get_page` with `revision` to read one in full.
+
+        `status` is `active` for the published revision, `draft` for a
+        revision saved as a draft and never published, and `inactive` for a
+        revision that was active earlier and has been superseded.
+      operationId: search_page_revisions
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Recent:
+                summary: The ten most recent revisions
+                value:
+                  id: 3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e
+                  limit: 10
+            schema:
+              $ref: "#/components/schemas/search_page_revisions_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/PageRevision"
+                type: array
+          description: "The revisions, newest first."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: List a page's revisions
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/page_revision/restore:
+    post:
+      description: |
+        Copies revision `revision` (metadata and component tree) into a new
+        revision of the page. History is kept: the restored content gets the
+        next revision number. Published immediately unless `as_draft: true`.
+        The same dataset and template checks as `set_page` apply.
+
+        `expected_revision` works as in `set_page`.
+
+        Requires an organization admin token.
+      operationId: restore_page_revision
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Restore:
+                summary: Restore revision 2 as a draft
+                value:
+                  id: 3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e
+                  revision: 2
+                  as_draft: true
+            schema:
+              $ref: "#/components/schemas/restore_page_revision_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+          description: The new revision holding the restored content.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Restore an earlier page revision
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/page/delete:
+    post:
+      description: |
+        Deletes a page and its components. The history is kept but the page no
+        longer appears in searches and cannot be read or restored through the
+        API. Deleting a page that does not exist (or was already deleted) is a
+        404.
+
+        Requires an organization admin token.
+      operationId: delete_page
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete:
+                summary: Delete a page by id
+                value:
+                  id: 3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/disable_alert_request"
+          description: The page was deleted.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a page
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/page_template/search:
+    post:
+      description: |
+        Lists the whole-page templates available to your organization: its own
+        and Oden's global ones (`global: true`). Filter by `id` or by `name`
+        (case-insensitive substring). Read-only.
+      operationId: search_page_templates
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All:
+                summary: List every page template
+                value: {}
+            schema:
+              $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/PageTemplate"
+                type: array
+          description: The matching templates.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search page templates
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/page_component_template/search:
+    post:
+      description: |
+        Lists the reusable component subtrees available to your organization:
+        its own and Oden's global ones (`global: true`). Filter by `id` or by
+        `name` (case-insensitive substring).
+
+        A template's `config` is normally
+        `{"root_id": "...", "components": [{"id", "parent_id", "type", "parameters"}]}`.
+        To use one, copy its components into a page with `set_page` (new ids
+        are fine) and optionally set `templateLink: {"templateId": "<id>"}` in
+        the root component's `parameters`.
+      operationId: search_page_component_templates
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By name:
+                summary: Templates whose name contains "kpi"
+                value:
+                  name: kpi
+            schema:
+              $ref: "#/components/schemas/set_calculated_metric_request_machine"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/PageComponentTemplate"
+                type: array
+          description: The matching component templates.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search page component templates
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/page_component_template/set:
+    post:
+      description: |
+        **Create** (no `id`): `name` and `config` are required. The template
+        belongs to your organization, or is global when `global: true`.
+
+        **Update** (with `id`): fields you omit keep their current value. A
+        template cannot move between your organization and global.
+
+        Every `datasetId` inside `config` must be an OQL macro of the
+        template's organization or a global macro (global templates may only
+        reference global macros).
+
+        Requires an organization admin token; global templates can only be
+        written by Oden admins.
+      operationId: set_page_component_template
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Save a KPI tile subtree as a template
+                value:
+                  name: KPI tile
+                  description: Value tile bound to a line's OEE dataset
+                  config:
+                    root_id: tile
+                    components:
+                    - id: tile
+                      parent_id: null
+                      type: gridTile
+                      parameters: {}
+                    - id: oee
+                      parent_id: tile
+                      type: value
+                      parameters:
+                        dataset:
+                          datasetId: 6a1d0f8e-2b1c-4d3e-8f7a-9b0c1d2e3f40
+            schema:
+              $ref: "#/components/schemas/PageComponentTemplate"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageComponentTemplate"
+          description: The template after the write.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create or update a page component template
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/page_component_template/delete:
+    post:
+      description: |
+        Deletes one of your organization's component templates. Pages that
+        copied its components keep them; a `templateLink` to it no longer
+        resolves. Global templates can only be deleted by Oden admins.
+
+        Requires an organization admin token.
+      operationId: delete_page_component_template
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Delete:
+                summary: Delete a template by id
+                value:
+                  id: 0b9c8d7e-6f5a-4b3c-2d1e-0f9a8b7c6d5e
+            schema:
+              $ref: "#/components/schemas/disable_alert_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/disable_alert_request"
+          description: The template was deleted.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a page component template
+      tags:
+      - Pages
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
 components:
   parameters:
     FormatParam:
@@ -11226,6 +12092,234 @@ components:
         match:
           $ref: "#/components/schemas/Match"
       type: object
+    PageRevisionStatus:
+      description: |
+        `active`: the published revision users see. `draft`: saved as a draft
+        and never published. `inactive`: published earlier and since
+        superseded, or the last revision of a deleted page.
+      enum:
+      - active
+      - draft
+      - inactive
+      type: string
+      x-enum-varnames:
+      - PageRevisionStatusActive
+      - PageRevisionStatusDraft
+      - PageRevisionStatusInactive
+    Page:
+      description: |
+        A Page Builder page, as one revision. Searches return metadata only
+        (no `variables`, `config` or `components`).
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        description: description
+        url_slug: url_slug
+        enabled: true
+        labels:
+        - key: key
+          values:
+          - values
+          - values
+        - key: key
+          values:
+          - values
+          - values
+        revision: 0
+        status: active
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+        variables: ""
+        config: ""
+        components:
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          parent_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          type: type
+          parameters: ""
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          parent_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          type: type
+          parameters: ""
+      properties:
+        id:
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        url_slug:
+          type: string
+        enabled:
+          type: boolean
+        labels:
+          items:
+            $ref: "#/components/schemas/set_page_request_labels_inner"
+          type: array
+        revision:
+          format: int64
+          readOnly: true
+          type: integer
+        status:
+          $ref: "#/components/schemas/PageRevisionStatus"
+        updated_at:
+          description: When this revision was written.
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by:
+          description: Username of whoever wrote this revision.
+          readOnly: true
+          type: string
+        variables:
+          description: "Page variables (a JSON object), e.g. the line a page is scoped\
+            \ to. Null when unset."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        config:
+          description: "Page-level settings (a JSON object), e.g. `{\"canvas\":{\"\
+            width\":1920,\"height\":1080,\"fontBase\":16}}`. Null when unset."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        components:
+          items:
+            $ref: "#/components/schemas/PageComponent"
+          type: array
+      type: object
+    PageComponent:
+      description: One node of a page's component tree.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        parent_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        type: type
+        parameters: ""
+      properties:
+        id:
+          format: uuid
+          type: string
+        parent_id:
+          description: The parent component; null for a root.
+          format: uuid
+          nullable: true
+          type: string
+        type:
+          description: "Component type, e.g. `grid`, `gridTile`, `value`, `lineChart`,\
+            \ `bar`, `sidebar`, `alarms`, `text`, `collection`, `button`."
+          type: string
+        parameters:
+          description: The component's settings (a JSON object). Datasets are bound
+            with `dataset.datasetId` (an OQL macro id).
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+      required:
+      - id
+      - type
+      type: object
+    PageRevision:
+      description: "One revision of a page, without its components."
+      example:
+        revision: 0
+        status: active
+        name: name
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+        component_count: 6
+      properties:
+        revision:
+          format: int64
+          type: integer
+        status:
+          $ref: "#/components/schemas/PageRevisionStatus"
+        name:
+          type: string
+        updated_at:
+          description: When this revision was written.
+          format: date-time
+          type: string
+        updated_by:
+          type: string
+        component_count:
+          type: integer
+      type: object
+    PageTemplate:
+      description: A whole-page template.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        description: description
+        global: true
+        config: ""
+        revision: 0
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        global:
+          description: True for Oden's templates shared with every organization.
+          type: boolean
+        config:
+          description: The template body (JSON).
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        revision:
+          format: int64
+          type: integer
+        updated_at:
+          format: date-time
+          type: string
+        updated_by:
+          type: string
+      type: object
+    PageComponentTemplate:
+      description: |
+        A reusable component subtree. Create by omitting `id` (`name` and
+        `config` required); update with `id`, where omitted fields are
+        preserved.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+        description: description
+        global: true
+        config: ""
+        revision: 0
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        updated_by: updated_by
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        global:
+          description: True for Oden's templates shared with every organization. Set
+            on create (Oden admins only); cannot be changed on update.
+          type: boolean
+        config:
+          description: "The template body, a JSON object, normally `{\"root_id\",\
+            \ \"components\"}`."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        revision:
+          format: int64
+          readOnly: true
+          type: integer
+        updated_at:
+          format: date-time
+          readOnly: true
+          type: string
+        updated_by:
+          readOnly: true
+          type: string
+      type: object
     GenericError:
       example:
         error: error
@@ -12355,6 +13449,181 @@ components:
           type: string
         match:
           $ref: "#/components/schemas/Match"
+      type: object
+    search_pages_request:
+      description: Filters for a page search. All optional; omit all to list every
+        page.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          description: Case-insensitive substring of the page name.
+          type: string
+        url_slug:
+          type: string
+        label:
+          description: Matches pages carrying this label value (in any group).
+          type: string
+        enabled:
+          type: boolean
+      type: object
+    get_page_request:
+      description: Identify the page by `id` or `url_slug`; optionally pick a revision.
+      properties:
+        id:
+          format: uuid
+          type: string
+        url_slug:
+          type: string
+        revision:
+          description: A specific revision from the page's history.
+          format: int64
+          type: integer
+        draft:
+          description: Return the most recently written revision instead of the active
+            one.
+          type: boolean
+      type: object
+    set_page_request_labels_inner:
+      description: One group of labels. Omit `key` for plain tags that belong to no
+        group.
+      example:
+        key: key
+        values:
+        - values
+        - values
+      properties:
+        key:
+          type: string
+        values:
+          items:
+            type: string
+          minItems: 1
+          type: array
+      required:
+      - values
+      type: object
+    set_page_request_components_inner:
+      description: |
+        A component to write. `id` is the existing component's id, or any
+        unique string for a new component (replaced by a new UUID).
+      properties:
+        id:
+          type: string
+        parent_id:
+          description: The `id` of another component in the same request; null or
+            omitted for a root.
+          nullable: true
+          type: string
+        type:
+          type: string
+        parameters:
+          description: "The component's settings (a JSON object). Defaults to `{}`."
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+      required:
+      - type
+      type: object
+    set_page_request:
+      description: |
+        Create (omit `id`; `name` and `url_slug` required) or save a new
+        revision (with `id`) of a page. On update, omitted fields are
+        preserved, but `components`, when sent, replaces the whole component
+        tree.
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+        description:
+          description: Send an empty string to clear.
+          type: string
+        url_slug:
+          description: "The page's URL path segment, unique within your organization."
+          type: string
+        enabled:
+          default: true
+          type: boolean
+        labels:
+          description: Replaces the page's labels. Send an empty list to clear.
+          items:
+            $ref: "#/components/schemas/set_page_request_labels_inner"
+          type: array
+        variables:
+          description: Page variables (a JSON object). Replaces the current value.
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        config:
+          description: Page-level settings (a JSON object). Replaces the current value.
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+        components:
+          description: The whole component tree. Omit to keep the current tree.
+          items:
+            $ref: "#/components/schemas/set_page_request_components_inner"
+          type: array
+        as_draft:
+          default: false
+          description: Save as an unpublished draft (update only).
+          type: boolean
+        expected_revision:
+          description: Refuse the write with 409 unless the page's latest revision
+            is this number (update only).
+          format: int64
+          type: integer
+      type: object
+    publish_page_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        revision:
+          description: The revision to publish. Defaults to the latest revision.
+          format: int64
+          type: integer
+      required:
+      - id
+      type: object
+    search_page_revisions_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        limit:
+          default: 20
+          maximum: 200
+          minimum: 1
+          type: integer
+        offset:
+          default: 0
+          minimum: 0
+          type: integer
+      required:
+      - id
+      type: object
+    restore_page_revision_request:
+      properties:
+        id:
+          format: uuid
+          type: string
+        revision:
+          description: The revision whose content to restore.
+          format: int64
+          type: integer
+        as_draft:
+          default: false
+          description: Save the restored content as an unpublished draft.
+          type: boolean
+        expected_revision:
+          description: Refuse the write with 409 unless the page's latest revision
+            is this number.
+          format: int64
+          type: integer
+      required:
+      - id
+      - revision
       type: object
     Interval_metadata:
       description: |
