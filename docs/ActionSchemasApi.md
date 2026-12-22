@@ -12,7 +12,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deleteactionschema"></a>
 # **DeleteActionSchema**
-> ActionSchema DeleteActionSchema (DisableAlertRequest disableAlertRequest)
+> ActionSchema DeleteActionSchema (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete an action schema
 
@@ -44,12 +44,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ActionSchemasApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete an action schema
-                ActionSchema result = apiInstance.DeleteActionSchema(disableAlertRequest);
+                ActionSchema result = apiInstance.DeleteActionSchema(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,7 +70,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete an action schema
-    ApiResponse<ActionSchema> response = apiInstance.DeleteActionSchemaWithHttpInfo(disableAlertRequest);
+    ApiResponse<ActionSchema> response = apiInstance.DeleteActionSchemaWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -87,7 +87,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 

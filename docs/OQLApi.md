@@ -13,7 +13,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deleteoqlmacro"></a>
 # **DeleteOqlMacro**
-> OQLMacro DeleteOqlMacro (DisableAlertRequest disableAlertRequest)
+> OQLMacro DeleteOqlMacro (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete an OQL macro
 
@@ -45,12 +45,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new OQLApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete an OQL macro
-                OQLMacro result = apiInstance.DeleteOqlMacro(disableAlertRequest);
+                OQLMacro result = apiInstance.DeleteOqlMacro(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -71,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete an OQL macro
-    ApiResponse<OQLMacro> response = apiInstance.DeleteOqlMacroWithHttpInfo(disableAlertRequest);
+    ApiResponse<OQLMacro> response = apiInstance.DeleteOqlMacroWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,7 +88,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 

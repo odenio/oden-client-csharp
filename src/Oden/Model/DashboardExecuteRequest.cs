@@ -44,7 +44,7 @@ namespace Oden.Model
         /// <param name="dashboard">dashboard (required).</param>
         /// <param name="range">range.</param>
         /// <param name="filters">filters.</param>
-        public DashboardExecuteRequest(DisableAlertRequest dashboard = default, DashboardExecuteRange range = default, DashboardExecuteFilters filters = default)
+        public DashboardExecuteRequest(SearchUnmappedTagsRequestDevicesInner dashboard = default, DashboardExecuteRange range = default, DashboardExecuteFilters filters = default)
         {
             // to ensure "dashboard" is required (not null)
             if (dashboard == null)
@@ -60,7 +60,7 @@ namespace Oden.Model
         /// Gets or Sets Dashboard
         /// </summary>
         [DataMember(Name = "dashboard", IsRequired = true, EmitDefaultValue = true)]
-        public DisableAlertRequest Dashboard { get; set; }
+        public SearchUnmappedTagsRequestDevicesInner Dashboard { get; set; }
 
         /// <summary>
         /// Gets or Sets Range

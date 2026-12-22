@@ -1,4 +1,5 @@
-# Oden.Model.DisableAlertRequest
+# Oden.Model.SearchUnmappedTagsRequestDevicesInner
+A device that streams tags to Oden, identified by `id`.
 
 ## Properties
 

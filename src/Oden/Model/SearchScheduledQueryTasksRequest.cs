@@ -45,7 +45,7 @@ namespace Oden.Model
         /// <param name="start">start (required).</param>
         /// <param name="end">Exclusive; at most 24 hours after &#x60;start&#x60;. (required).</param>
         /// <param name="status">Defaults to &#x60;[failed]&#x60;..</param>
-        public SearchScheduledQueryTasksRequest(DisableAlertRequest scheduledQuery = default, DateTime start = default, DateTime end = default, List<ScheduledQueryTaskStatus> status = default)
+        public SearchScheduledQueryTasksRequest(SearchUnmappedTagsRequestDevicesInner scheduledQuery = default, DateTime start = default, DateTime end = default, List<ScheduledQueryTaskStatus> status = default)
         {
             this.Start = start;
             this.End = end;
@@ -57,7 +57,7 @@ namespace Oden.Model
         /// Gets or Sets ScheduledQuery
         /// </summary>
         [DataMember(Name = "scheduled_query", EmitDefaultValue = false)]
-        public DisableAlertRequest ScheduledQuery { get; set; }
+        public SearchUnmappedTagsRequestDevicesInner ScheduledQuery { get; set; }
 
         /// <summary>
         /// Gets or Sets Start

@@ -35,9 +35,9 @@ namespace Oden.Api
         /// Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>Alert</returns>
-        Alert DisableAlert(DisableAlertRequest disableAlertRequest);
+        Alert DisableAlert(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Disable a threshold alert
@@ -46,9 +46,9 @@ namespace Oden.Api
         /// Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of Alert</returns>
-        ApiResponse<Alert> DisableAlertWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        ApiResponse<Alert> DisableAlertWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Search threshold alerts
         /// </summary>
@@ -107,10 +107,10 @@ namespace Oden.Api
         /// Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Alert</returns>
-        System.Threading.Tasks.Task<Alert> DisableAlertAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Alert> DisableAlertAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Disable a threshold alert
@@ -119,10 +119,10 @@ namespace Oden.Api
         /// Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Alert)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Alert>> DisableAlertWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Alert>> DisableAlertWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search threshold alerts
         /// </summary>
@@ -386,11 +386,11 @@ namespace Oden.Api
         /// Disable a threshold alert Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>Alert</returns>
-        public Alert DisableAlert(DisableAlertRequest disableAlertRequest)
+        public Alert DisableAlert(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<Alert> localVarResponse = DisableAlertWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<Alert> localVarResponse = DisableAlertWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -398,13 +398,13 @@ namespace Oden.Api
         /// Disable a threshold alert Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of Alert</returns>
-        public Oden.Client.ApiResponse<Alert> DisableAlertWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        public Oden.Client.ApiResponse<Alert> DisableAlertWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling AlertsApi->DisableAlert");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling AlertsApi->DisableAlert");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -423,7 +423,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -447,12 +447,12 @@ namespace Oden.Api
         /// Disable a threshold alert Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Alert</returns>
-        public async System.Threading.Tasks.Task<Alert> DisableAlertAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Alert> DisableAlertAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<Alert> localVarResponse = await DisableAlertWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<Alert> localVarResponse = await DisableAlertWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -460,14 +460,14 @@ namespace Oden.Api
         /// Disable a threshold alert Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Alert)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Alert>> DisableAlertWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<Alert>> DisableAlertWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling AlertsApi->DisableAlert");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling AlertsApi->DisableAlert");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -488,7 +488,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))

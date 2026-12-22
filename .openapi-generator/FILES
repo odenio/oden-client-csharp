@@ -49,7 +49,8 @@ docs/DeleteShiftGroup200Response.md
 docs/DeleteShiftGroupRequest.md
 docs/DeleteStateReasonsRequest.md
 docs/Device.md
-docs/DisableAlertRequest.md
+docs/DeviceTags.md
+docs/DeviceTagsDevice.md
 docs/Factory.md
 docs/GenericError.md
 docs/GetDashboardRequest.md
@@ -144,6 +145,8 @@ docs/SearchScheduledQueryTasksRequest.md
 docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchShiftGroupsRequest.md
+docs/SearchUnmappedTagsRequest.md
+docs/SearchUnmappedTagsRequestDevicesInner.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetActionSchemaRequest.md
 docs/SetAlertRequest.md
@@ -263,8 +266,9 @@ src/Oden.Test/Model/DeleteMetricsRequestTests.cs
 src/Oden.Test/Model/DeleteShiftGroup200ResponseTests.cs
 src/Oden.Test/Model/DeleteShiftGroupRequestTests.cs
 src/Oden.Test/Model/DeleteStateReasonsRequestTests.cs
+src/Oden.Test/Model/DeviceTagsDeviceTests.cs
+src/Oden.Test/Model/DeviceTagsTests.cs
 src/Oden.Test/Model/DeviceTests.cs
-src/Oden.Test/Model/DisableAlertRequestTests.cs
 src/Oden.Test/Model/FactoryTests.cs
 src/Oden.Test/Model/GenericErrorTests.cs
 src/Oden.Test/Model/GetDashboardRequestTests.cs
@@ -345,6 +349,8 @@ src/Oden.Test/Model/SearchScheduledQueryTasksRequestTests.cs
 src/Oden.Test/Model/SearchScrapCodesRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
 src/Oden.Test/Model/SearchShiftGroupsRequestTests.cs
+src/Oden.Test/Model/SearchUnmappedTagsRequestDevicesInnerTests.cs
+src/Oden.Test/Model/SearchUnmappedTagsRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
 src/Oden.Test/Model/SetActionSchemaRequestTests.cs
 src/Oden.Test/Model/SetAlertRequestSubscriptionsTests.cs
@@ -478,7 +484,8 @@ src/Oden/Model/DeleteShiftGroup200Response.cs
 src/Oden/Model/DeleteShiftGroupRequest.cs
 src/Oden/Model/DeleteStateReasonsRequest.cs
 src/Oden/Model/Device.cs
-src/Oden/Model/DisableAlertRequest.cs
+src/Oden/Model/DeviceTags.cs
+src/Oden/Model/DeviceTagsDevice.cs
 src/Oden/Model/Factory.cs
 src/Oden/Model/GenericError.cs
 src/Oden/Model/GetDashboardRequest.cs
@@ -559,6 +566,8 @@ src/Oden/Model/SearchScheduledQueryTasksRequest.cs
 src/Oden/Model/SearchScrapCodesRequest.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
 src/Oden/Model/SearchShiftGroupsRequest.cs
+src/Oden/Model/SearchUnmappedTagsRequest.cs
+src/Oden/Model/SearchUnmappedTagsRequestDevicesInner.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
 src/Oden/Model/SetActionSchemaRequest.cs
 src/Oden/Model/SetAlertRequest.cs

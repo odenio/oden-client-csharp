@@ -6,6 +6,7 @@ All URIs are relative to *https://api.oden.app*
 |--------|--------------|-------------|
 | [**DeleteMetrics**](MetricsApi.md#deletemetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line |
 | [**SearchMetrics**](MetricsApi.md#searchmetrics) | **POST** /v2/metrics/search | Search metrics on a line |
+| [**SearchUnmappedTags**](MetricsApi.md#searchunmappedtags) | **POST** /v2/unmapped_tag/search | Search the unmapped tags devices are streaming |
 | [**SetMetrics**](MetricsApi.md#setmetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line |
 
 <a id="deletemetrics"></a>
@@ -215,6 +216,113 @@ catch (ApiException e)
 | **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 | **404** | Entity not found |  -  |
 | **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="searchunmappedtags"></a>
+# **SearchUnmappedTags**
+> List&lt;DeviceTags&gt; SearchUnmappedTags (SearchUnmappedTagsRequest searchUnmappedTagsRequest)
+
+Search the unmapped tags devices are streaming
+
+Lists, per device, the tags the device is currently streaming that are not mapped to any metric, so you can see which data is arriving but not yet usable. Read-only.  Scope the search with `factory` (by `id`, `name` or `secondary_name`; every device in that factory), `devices` (by `id`), or both (only the listed devices, each of which must be in `factory`). At least one is required; there is no organization-wide search. At most 100 devices can be searched per request, so a factory with more devices must be searched `devices` at a time (device ids are in each result and in the platform's device settings).  Tags are read from one telemetry message each device sent during the current clock hour (UTC); every message carries the device's full tag set. A device that has sent nothing this hour has `has_recent_message: false` and no `unmapped_tags`, which does not mean all of its tags are mapped. Tags that stopped streaming are not reported. A tag counts as mapped when an active metric on the device names it in its protocol config.  Any member of the organization with read access to the device's factory may call this. Every device and the factory must belong to your organization. This endpoint is rate limited separately from the rest of the API; on 429, wait and retry. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Oden.Api;
+using Oden.Client;
+using Oden.Model;
+
+namespace Example
+{
+    public class SearchUnmappedTagsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.oden.app";
+            // Configure API key authorization: APIKeyAuth
+            config.AddApiKey("Authorization", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("Authorization", "Bearer");
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new MetricsApi(httpClient, config, httpClientHandler);
+            var searchUnmappedTagsRequest = new SearchUnmappedTagsRequest(); // SearchUnmappedTagsRequest | 
+
+            try
+            {
+                // Search the unmapped tags devices are streaming
+                List<DeviceTags> result = apiInstance.SearchUnmappedTags(searchUnmappedTagsRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling MetricsApi.SearchUnmappedTags: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SearchUnmappedTagsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Search the unmapped tags devices are streaming
+    ApiResponse<List<DeviceTags>> response = apiInstance.SearchUnmappedTagsWithHttpInfo(searchUnmappedTagsRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling MetricsApi.SearchUnmappedTagsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **searchUnmappedTagsRequest** | [**SearchUnmappedTagsRequest**](SearchUnmappedTagsRequest.md) |  |  |
+
+### Return type
+
+[**List&lt;DeviceTags&gt;**](DeviceTags.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One entry per device searched, ordered by device display name then id. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **429** | Too many requests |  -  |
 | **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

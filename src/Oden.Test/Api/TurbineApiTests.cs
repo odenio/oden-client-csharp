@@ -61,8 +61,8 @@ namespace Oden.Test.Api
         public void DeleteOqlGeneratedMetricTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeleteOqlGeneratedMetric(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeleteOqlGeneratedMetric(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<OQLGeneratedMetric>(response);
         }
 
@@ -73,8 +73,8 @@ namespace Oden.Test.Api
         public void DeleteScheduledQueryTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeleteScheduledQuery(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeleteScheduledQuery(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<ScheduledQuery>(response);
         }
 

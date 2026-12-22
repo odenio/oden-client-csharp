@@ -35,9 +35,9 @@ namespace Oden.Api
         /// Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>OQLMacro</returns>
-        OQLMacro DeleteOqlMacro(DisableAlertRequest disableAlertRequest);
+        OQLMacro DeleteOqlMacro(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Delete an OQL macro
@@ -46,9 +46,9 @@ namespace Oden.Api
         /// Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of OQLMacro</returns>
-        ApiResponse<OQLMacro> DeleteOqlMacroWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        ApiResponse<OQLMacro> DeleteOqlMacroWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Restore an OQL macro to an earlier revision
         /// </summary>
@@ -172,10 +172,10 @@ namespace Oden.Api
         /// Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OQLMacro</returns>
-        System.Threading.Tasks.Task<OQLMacro> DeleteOqlMacroAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OQLMacro> DeleteOqlMacroAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete an OQL macro
@@ -184,10 +184,10 @@ namespace Oden.Api
         /// Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OQLMacro)</returns>
-        System.Threading.Tasks.Task<ApiResponse<OQLMacro>> DeleteOqlMacroWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<OQLMacro>> DeleteOqlMacroWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Restore an OQL macro to an earlier revision
         /// </summary>
@@ -522,11 +522,11 @@ namespace Oden.Api
         /// Delete an OQL macro Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>OQLMacro</returns>
-        public OQLMacro DeleteOqlMacro(DisableAlertRequest disableAlertRequest)
+        public OQLMacro DeleteOqlMacro(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<OQLMacro> localVarResponse = DeleteOqlMacroWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<OQLMacro> localVarResponse = DeleteOqlMacroWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -534,13 +534,13 @@ namespace Oden.Api
         /// Delete an OQL macro Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of OQLMacro</returns>
-        public Oden.Client.ApiResponse<OQLMacro> DeleteOqlMacroWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        public Oden.Client.ApiResponse<OQLMacro> DeleteOqlMacroWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling OQLApi->DeleteOqlMacro");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling OQLApi->DeleteOqlMacro");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -559,7 +559,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -583,12 +583,12 @@ namespace Oden.Api
         /// Delete an OQL macro Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OQLMacro</returns>
-        public async System.Threading.Tasks.Task<OQLMacro> DeleteOqlMacroAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OQLMacro> DeleteOqlMacroAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<OQLMacro> localVarResponse = await DeleteOqlMacroWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<OQLMacro> localVarResponse = await DeleteOqlMacroWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -596,14 +596,14 @@ namespace Oden.Api
         /// Delete an OQL macro Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OQLMacro)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<OQLMacro>> DeleteOqlMacroWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<OQLMacro>> DeleteOqlMacroWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling OQLApi->DeleteOqlMacro");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling OQLApi->DeleteOqlMacro");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -624,7 +624,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))

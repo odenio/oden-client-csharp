@@ -35,9 +35,9 @@ namespace Oden.Api
         /// Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>DisableAlertRequest</returns>
-        DisableAlertRequest DeletePage(DisableAlertRequest disableAlertRequest);
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>SearchUnmappedTagsRequestDevicesInner</returns>
+        SearchUnmappedTagsRequestDevicesInner DeletePage(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Delete a page
@@ -46,9 +46,9 @@ namespace Oden.Api
         /// Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>ApiResponse of DisableAlertRequest</returns>
-        ApiResponse<DisableAlertRequest> DeletePageWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>ApiResponse of SearchUnmappedTagsRequestDevicesInner</returns>
+        ApiResponse<SearchUnmappedTagsRequestDevicesInner> DeletePageWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Delete a page component template
         /// </summary>
@@ -56,9 +56,9 @@ namespace Oden.Api
         /// Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>DisableAlertRequest</returns>
-        DisableAlertRequest DeletePageComponentTemplate(DisableAlertRequest disableAlertRequest);
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>SearchUnmappedTagsRequestDevicesInner</returns>
+        SearchUnmappedTagsRequestDevicesInner DeletePageComponentTemplate(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Delete a page component template
@@ -67,9 +67,9 @@ namespace Oden.Api
         /// Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>ApiResponse of DisableAlertRequest</returns>
-        ApiResponse<DisableAlertRequest> DeletePageComponentTemplateWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>ApiResponse of SearchUnmappedTagsRequestDevicesInner</returns>
+        ApiResponse<SearchUnmappedTagsRequestDevicesInner> DeletePageComponentTemplateWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Get a page&#39;s full configuration
         /// </summary>
@@ -275,10 +275,10 @@ namespace Oden.Api
         /// Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DisableAlertRequest</returns>
-        System.Threading.Tasks.Task<DisableAlertRequest> DeletePageAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of SearchUnmappedTagsRequestDevicesInner</returns>
+        System.Threading.Tasks.Task<SearchUnmappedTagsRequestDevicesInner> DeletePageAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a page
@@ -287,10 +287,10 @@ namespace Oden.Api
         /// Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DisableAlertRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DisableAlertRequest>> DeletePageWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (SearchUnmappedTagsRequestDevicesInner)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SearchUnmappedTagsRequestDevicesInner>> DeletePageWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a page component template
         /// </summary>
@@ -298,10 +298,10 @@ namespace Oden.Api
         /// Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DisableAlertRequest</returns>
-        System.Threading.Tasks.Task<DisableAlertRequest> DeletePageComponentTemplateAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of SearchUnmappedTagsRequestDevicesInner</returns>
+        System.Threading.Tasks.Task<SearchUnmappedTagsRequestDevicesInner> DeletePageComponentTemplateAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a page component template
@@ -310,10 +310,10 @@ namespace Oden.Api
         /// Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DisableAlertRequest)</returns>
-        System.Threading.Tasks.Task<ApiResponse<DisableAlertRequest>> DeletePageComponentTemplateWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (SearchUnmappedTagsRequestDevicesInner)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SearchUnmappedTagsRequestDevicesInner>> DeletePageComponentTemplateWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get a page&#39;s full configuration
         /// </summary>
@@ -738,11 +738,11 @@ namespace Oden.Api
         /// Delete a page Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>DisableAlertRequest</returns>
-        public DisableAlertRequest DeletePage(DisableAlertRequest disableAlertRequest)
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>SearchUnmappedTagsRequestDevicesInner</returns>
+        public SearchUnmappedTagsRequestDevicesInner DeletePage(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<DisableAlertRequest> localVarResponse = DeletePageWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner> localVarResponse = DeletePageWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -750,13 +750,13 @@ namespace Oden.Api
         /// Delete a page Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>ApiResponse of DisableAlertRequest</returns>
-        public Oden.Client.ApiResponse<DisableAlertRequest> DeletePageWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>ApiResponse of SearchUnmappedTagsRequestDevicesInner</returns>
+        public Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner> DeletePageWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling PagesApi->DeletePage");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling PagesApi->DeletePage");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -775,7 +775,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -784,7 +784,7 @@ namespace Oden.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<DisableAlertRequest>("/v2/page/delete", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<SearchUnmappedTagsRequestDevicesInner>("/v2/page/delete", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -799,12 +799,12 @@ namespace Oden.Api
         /// Delete a page Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DisableAlertRequest</returns>
-        public async System.Threading.Tasks.Task<DisableAlertRequest> DeletePageAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of SearchUnmappedTagsRequestDevicesInner</returns>
+        public async System.Threading.Tasks.Task<SearchUnmappedTagsRequestDevicesInner> DeletePageAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<DisableAlertRequest> localVarResponse = await DeletePageWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner> localVarResponse = await DeletePageWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -812,14 +812,14 @@ namespace Oden.Api
         /// Delete a page Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DisableAlertRequest)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<DisableAlertRequest>> DeletePageWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (SearchUnmappedTagsRequestDevicesInner)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner>> DeletePageWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling PagesApi->DeletePage");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling PagesApi->DeletePage");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -840,7 +840,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -850,7 +850,7 @@ namespace Oden.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<DisableAlertRequest>("/v2/page/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SearchUnmappedTagsRequestDevicesInner>("/v2/page/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -865,11 +865,11 @@ namespace Oden.Api
         /// Delete a page component template Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>DisableAlertRequest</returns>
-        public DisableAlertRequest DeletePageComponentTemplate(DisableAlertRequest disableAlertRequest)
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>SearchUnmappedTagsRequestDevicesInner</returns>
+        public SearchUnmappedTagsRequestDevicesInner DeletePageComponentTemplate(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<DisableAlertRequest> localVarResponse = DeletePageComponentTemplateWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner> localVarResponse = DeletePageComponentTemplateWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -877,13 +877,13 @@ namespace Oden.Api
         /// Delete a page component template Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
-        /// <returns>ApiResponse of DisableAlertRequest</returns>
-        public Oden.Client.ApiResponse<DisableAlertRequest> DeletePageComponentTemplateWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
+        /// <returns>ApiResponse of SearchUnmappedTagsRequestDevicesInner</returns>
+        public Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner> DeletePageComponentTemplateWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling PagesApi->DeletePageComponentTemplate");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling PagesApi->DeletePageComponentTemplate");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -902,7 +902,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -911,7 +911,7 @@ namespace Oden.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<DisableAlertRequest>("/v2/page_component_template/delete", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<SearchUnmappedTagsRequestDevicesInner>("/v2/page_component_template/delete", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -926,12 +926,12 @@ namespace Oden.Api
         /// Delete a page component template Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of DisableAlertRequest</returns>
-        public async System.Threading.Tasks.Task<DisableAlertRequest> DeletePageComponentTemplateAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of SearchUnmappedTagsRequestDevicesInner</returns>
+        public async System.Threading.Tasks.Task<SearchUnmappedTagsRequestDevicesInner> DeletePageComponentTemplateAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<DisableAlertRequest> localVarResponse = await DeletePageComponentTemplateWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner> localVarResponse = await DeletePageComponentTemplateWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -939,14 +939,14 @@ namespace Oden.Api
         /// Delete a page component template Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (DisableAlertRequest)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<DisableAlertRequest>> DeletePageComponentTemplateWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (SearchUnmappedTagsRequestDevicesInner)</returns>
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<SearchUnmappedTagsRequestDevicesInner>> DeletePageComponentTemplateWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling PagesApi->DeletePageComponentTemplate");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling PagesApi->DeletePageComponentTemplate");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -967,7 +967,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -977,7 +977,7 @@ namespace Oden.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<DisableAlertRequest>("/v2/page_component_template/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SearchUnmappedTagsRequestDevicesInner>("/v2/page_component_template/delete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

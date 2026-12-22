@@ -35,9 +35,9 @@ namespace Oden.Api
         /// Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ActionSchema</returns>
-        ActionSchema DeleteActionSchema(DisableAlertRequest disableAlertRequest);
+        ActionSchema DeleteActionSchema(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Delete an action schema
@@ -46,9 +46,9 @@ namespace Oden.Api
         /// Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of ActionSchema</returns>
-        ApiResponse<ActionSchema> DeleteActionSchemaWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        ApiResponse<ActionSchema> DeleteActionSchemaWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Restore an action schema to an earlier revision
         /// </summary>
@@ -149,10 +149,10 @@ namespace Oden.Api
         /// Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ActionSchema</returns>
-        System.Threading.Tasks.Task<ActionSchema> DeleteActionSchemaAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ActionSchema> DeleteActionSchemaAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete an action schema
@@ -161,10 +161,10 @@ namespace Oden.Api
         /// Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ActionSchema)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ActionSchema>> DeleteActionSchemaWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ActionSchema>> DeleteActionSchemaWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Restore an action schema to an earlier revision
         /// </summary>
@@ -474,11 +474,11 @@ namespace Oden.Api
         /// Delete an action schema Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ActionSchema</returns>
-        public ActionSchema DeleteActionSchema(DisableAlertRequest disableAlertRequest)
+        public ActionSchema DeleteActionSchema(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<ActionSchema> localVarResponse = DeleteActionSchemaWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<ActionSchema> localVarResponse = DeleteActionSchemaWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -486,13 +486,13 @@ namespace Oden.Api
         /// Delete an action schema Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of ActionSchema</returns>
-        public Oden.Client.ApiResponse<ActionSchema> DeleteActionSchemaWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        public Oden.Client.ApiResponse<ActionSchema> DeleteActionSchemaWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling ActionSchemasApi->DeleteActionSchema");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling ActionSchemasApi->DeleteActionSchema");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -511,7 +511,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -535,12 +535,12 @@ namespace Oden.Api
         /// Delete an action schema Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ActionSchema</returns>
-        public async System.Threading.Tasks.Task<ActionSchema> DeleteActionSchemaAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ActionSchema> DeleteActionSchemaAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<ActionSchema> localVarResponse = await DeleteActionSchemaWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<ActionSchema> localVarResponse = await DeleteActionSchemaWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -548,14 +548,14 @@ namespace Oden.Api
         /// Delete an action schema Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ActionSchema)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ActionSchema>> DeleteActionSchemaWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ActionSchema>> DeleteActionSchemaWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling ActionSchemasApi->DeleteActionSchema");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling ActionSchemasApi->DeleteActionSchema");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -576,7 +576,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))

@@ -61,8 +61,8 @@ namespace Oden.Test.Api
         public void DeleteActionSchemaTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeleteActionSchema(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeleteActionSchema(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<ActionSchema>(response);
         }
 

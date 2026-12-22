@@ -5,7 +5,7 @@ Request envelope for executing every module in a dashboard.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dashboard** | [**DisableAlertRequest**](DisableAlertRequest.md) |  | 
+**Dashboard** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  | 
 **Range** | [**DashboardExecuteRange**](DashboardExecuteRange.md) |  | [optional] 
 **Filters** | [**DashboardExecuteFilters**](DashboardExecuteFilters.md) |  | [optional] 
 

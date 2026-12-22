@@ -18,7 +18,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deletepage"></a>
 # **DeletePage**
-> DisableAlertRequest DeletePage (DisableAlertRequest disableAlertRequest)
+> SearchUnmappedTagsRequestDevicesInner DeletePage (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete a page
 
@@ -50,12 +50,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new PagesApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete a page
-                DisableAlertRequest result = apiInstance.DeletePage(disableAlertRequest);
+                SearchUnmappedTagsRequestDevicesInner result = apiInstance.DeletePage(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -76,7 +76,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a page
-    ApiResponse<DisableAlertRequest> response = apiInstance.DeletePageWithHttpInfo(disableAlertRequest);
+    ApiResponse<SearchUnmappedTagsRequestDevicesInner> response = apiInstance.DeletePageWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -93,11 +93,11 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 
-[**DisableAlertRequest**](DisableAlertRequest.md)
+[**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)
 
 ### Authorization
 
@@ -123,7 +123,7 @@ catch (ApiException e)
 
 <a id="deletepagecomponenttemplate"></a>
 # **DeletePageComponentTemplate**
-> DisableAlertRequest DeletePageComponentTemplate (DisableAlertRequest disableAlertRequest)
+> SearchUnmappedTagsRequestDevicesInner DeletePageComponentTemplate (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete a page component template
 
@@ -155,12 +155,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new PagesApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete a page component template
-                DisableAlertRequest result = apiInstance.DeletePageComponentTemplate(disableAlertRequest);
+                SearchUnmappedTagsRequestDevicesInner result = apiInstance.DeletePageComponentTemplate(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -181,7 +181,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a page component template
-    ApiResponse<DisableAlertRequest> response = apiInstance.DeletePageComponentTemplateWithHttpInfo(disableAlertRequest);
+    ApiResponse<SearchUnmappedTagsRequestDevicesInner> response = apiInstance.DeletePageComponentTemplateWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -198,11 +198,11 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 
-[**DisableAlertRequest**](DisableAlertRequest.md)
+[**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)
 
 ### Authorization
 

@@ -79,6 +79,18 @@ namespace Oden.Test.Api
         }
 
         /// <summary>
+        /// Test SearchUnmappedTags
+        /// </summary>
+        [Fact]
+        public void SearchUnmappedTagsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //SearchUnmappedTagsRequest searchUnmappedTagsRequest = null;
+            //var response = instance.SearchUnmappedTags(searchUnmappedTagsRequest);
+            //Assert.IsType<List<DeviceTags>>(response);
+        }
+
+        /// <summary>
         /// Test SetMetrics
         /// </summary>
         [Fact]

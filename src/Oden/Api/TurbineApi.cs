@@ -35,9 +35,9 @@ namespace Oden.Api
         /// Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>OQLGeneratedMetric</returns>
-        OQLGeneratedMetric DeleteOqlGeneratedMetric(DisableAlertRequest disableAlertRequest);
+        OQLGeneratedMetric DeleteOqlGeneratedMetric(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Delete an OQL-generated metric
@@ -46,9 +46,9 @@ namespace Oden.Api
         /// Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of OQLGeneratedMetric</returns>
-        ApiResponse<OQLGeneratedMetric> DeleteOqlGeneratedMetricWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        ApiResponse<OQLGeneratedMetric> DeleteOqlGeneratedMetricWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Delete a scheduled OQL query
         /// </summary>
@@ -56,9 +56,9 @@ namespace Oden.Api
         /// Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ScheduledQuery</returns>
-        ScheduledQuery DeleteScheduledQuery(DisableAlertRequest disableAlertRequest);
+        ScheduledQuery DeleteScheduledQuery(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
 
         /// <summary>
         /// Delete a scheduled OQL query
@@ -67,9 +67,9 @@ namespace Oden.Api
         /// Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of ScheduledQuery</returns>
-        ApiResponse<ScheduledQuery> DeleteScheduledQueryWithHttpInfo(DisableAlertRequest disableAlertRequest);
+        ApiResponse<ScheduledQuery> DeleteScheduledQueryWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner);
         /// <summary>
         /// Search OQL-generated metrics
         /// </summary>
@@ -191,10 +191,10 @@ namespace Oden.Api
         /// Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OQLGeneratedMetric</returns>
-        System.Threading.Tasks.Task<OQLGeneratedMetric> DeleteOqlGeneratedMetricAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OQLGeneratedMetric> DeleteOqlGeneratedMetricAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete an OQL-generated metric
@@ -203,10 +203,10 @@ namespace Oden.Api
         /// Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OQLGeneratedMetric)</returns>
-        System.Threading.Tasks.Task<ApiResponse<OQLGeneratedMetric>> DeleteOqlGeneratedMetricWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<OQLGeneratedMetric>> DeleteOqlGeneratedMetricWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a scheduled OQL query
         /// </summary>
@@ -214,10 +214,10 @@ namespace Oden.Api
         /// Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ScheduledQuery</returns>
-        System.Threading.Tasks.Task<ScheduledQuery> DeleteScheduledQueryAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ScheduledQuery> DeleteScheduledQueryAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a scheduled OQL query
@@ -226,10 +226,10 @@ namespace Oden.Api
         /// Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </remarks>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScheduledQuery)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ScheduledQuery>> DeleteScheduledQueryWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ScheduledQuery>> DeleteScheduledQueryWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Search OQL-generated metrics
         /// </summary>
@@ -562,11 +562,11 @@ namespace Oden.Api
         /// Delete an OQL-generated metric Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>OQLGeneratedMetric</returns>
-        public OQLGeneratedMetric DeleteOqlGeneratedMetric(DisableAlertRequest disableAlertRequest)
+        public OQLGeneratedMetric DeleteOqlGeneratedMetric(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<OQLGeneratedMetric> localVarResponse = DeleteOqlGeneratedMetricWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<OQLGeneratedMetric> localVarResponse = DeleteOqlGeneratedMetricWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -574,13 +574,13 @@ namespace Oden.Api
         /// Delete an OQL-generated metric Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of OQLGeneratedMetric</returns>
-        public Oden.Client.ApiResponse<OQLGeneratedMetric> DeleteOqlGeneratedMetricWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        public Oden.Client.ApiResponse<OQLGeneratedMetric> DeleteOqlGeneratedMetricWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling TurbineApi->DeleteOqlGeneratedMetric");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling TurbineApi->DeleteOqlGeneratedMetric");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -599,7 +599,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -623,12 +623,12 @@ namespace Oden.Api
         /// Delete an OQL-generated metric Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OQLGeneratedMetric</returns>
-        public async System.Threading.Tasks.Task<OQLGeneratedMetric> DeleteOqlGeneratedMetricAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OQLGeneratedMetric> DeleteOqlGeneratedMetricAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<OQLGeneratedMetric> localVarResponse = await DeleteOqlGeneratedMetricWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<OQLGeneratedMetric> localVarResponse = await DeleteOqlGeneratedMetricWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -636,14 +636,14 @@ namespace Oden.Api
         /// Delete an OQL-generated metric Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OQLGeneratedMetric)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<OQLGeneratedMetric>> DeleteOqlGeneratedMetricWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<OQLGeneratedMetric>> DeleteOqlGeneratedMetricWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling TurbineApi->DeleteOqlGeneratedMetric");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling TurbineApi->DeleteOqlGeneratedMetric");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -664,7 +664,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -689,11 +689,11 @@ namespace Oden.Api
         /// Delete a scheduled OQL query Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ScheduledQuery</returns>
-        public ScheduledQuery DeleteScheduledQuery(DisableAlertRequest disableAlertRequest)
+        public ScheduledQuery DeleteScheduledQuery(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            Oden.Client.ApiResponse<ScheduledQuery> localVarResponse = DeleteScheduledQueryWithHttpInfo(disableAlertRequest);
+            Oden.Client.ApiResponse<ScheduledQuery> localVarResponse = DeleteScheduledQueryWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
             return localVarResponse.Data;
         }
 
@@ -701,13 +701,13 @@ namespace Oden.Api
         /// Delete a scheduled OQL query Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <returns>ApiResponse of ScheduledQuery</returns>
-        public Oden.Client.ApiResponse<ScheduledQuery> DeleteScheduledQueryWithHttpInfo(DisableAlertRequest disableAlertRequest)
+        public Oden.Client.ApiResponse<ScheduledQuery> DeleteScheduledQueryWithHttpInfo(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling TurbineApi->DeleteScheduledQuery");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling TurbineApi->DeleteScheduledQuery");
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
 
@@ -726,7 +726,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -750,12 +750,12 @@ namespace Oden.Api
         /// Delete a scheduled OQL query Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ScheduledQuery</returns>
-        public async System.Threading.Tasks.Task<ScheduledQuery> DeleteScheduledQueryAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ScheduledQuery> DeleteScheduledQueryAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            Oden.Client.ApiResponse<ScheduledQuery> localVarResponse = await DeleteScheduledQueryWithHttpInfoAsync(disableAlertRequest, cancellationToken).ConfigureAwait(false);
+            Oden.Client.ApiResponse<ScheduledQuery> localVarResponse = await DeleteScheduledQueryWithHttpInfoAsync(searchUnmappedTagsRequestDevicesInner, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -763,14 +763,14 @@ namespace Oden.Api
         /// Delete a scheduled OQL query Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
         /// </summary>
         /// <exception cref="Oden.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="disableAlertRequest"></param>
+        /// <param name="searchUnmappedTagsRequestDevicesInner"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScheduledQuery)</returns>
-        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ScheduledQuery>> DeleteScheduledQueryWithHttpInfoAsync(DisableAlertRequest disableAlertRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Oden.Client.ApiResponse<ScheduledQuery>> DeleteScheduledQueryWithHttpInfoAsync(SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'disableAlertRequest' is set
-            if (disableAlertRequest == null)
-                throw new Oden.Client.ApiException(400, "Missing required parameter 'disableAlertRequest' when calling TurbineApi->DeleteScheduledQuery");
+            // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+            if (searchUnmappedTagsRequestDevicesInner == null)
+                throw new Oden.Client.ApiException(400, "Missing required parameter 'searchUnmappedTagsRequestDevicesInner' when calling TurbineApi->DeleteScheduledQuery");
 
 
             Oden.Client.RequestOptions localVarRequestOptions = new Oden.Client.RequestOptions();
@@ -791,7 +791,7 @@ namespace Oden.Api
             var localVarAccept = Oden.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = disableAlertRequest;
+            localVarRequestOptions.Data = searchUnmappedTagsRequestDevicesInner;
 
             // authentication (APIKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))

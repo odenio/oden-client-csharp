@@ -61,9 +61,9 @@ namespace Oden.Test.Api
         public void DeletePageTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeletePage(disableAlertRequest);
-            //Assert.IsType<DisableAlertRequest>(response);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeletePage(searchUnmappedTagsRequestDevicesInner);
+            //Assert.IsType<SearchUnmappedTagsRequestDevicesInner>(response);
         }
 
         /// <summary>
@@ -73,9 +73,9 @@ namespace Oden.Test.Api
         public void DeletePageComponentTemplateTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeletePageComponentTemplate(disableAlertRequest);
-            //Assert.IsType<DisableAlertRequest>(response);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeletePageComponentTemplate(searchUnmappedTagsRequestDevicesInner);
+            //Assert.IsType<SearchUnmappedTagsRequestDevicesInner>(response);
         }
 
         /// <summary>

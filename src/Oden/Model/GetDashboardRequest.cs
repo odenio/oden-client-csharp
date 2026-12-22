@@ -42,7 +42,7 @@ namespace Oden.Model
         /// Initializes a new instance of the <see cref="GetDashboardRequest" /> class.
         /// </summary>
         /// <param name="dashboard">dashboard (required).</param>
-        public GetDashboardRequest(DisableAlertRequest dashboard = default)
+        public GetDashboardRequest(SearchUnmappedTagsRequestDevicesInner dashboard = default)
         {
             // to ensure "dashboard" is required (not null)
             if (dashboard == null)
@@ -56,7 +56,7 @@ namespace Oden.Model
         /// Gets or Sets Dashboard
         /// </summary>
         [DataMember(Name = "dashboard", IsRequired = true, EmitDefaultValue = true)]
-        public DisableAlertRequest Dashboard { get; set; }
+        public SearchUnmappedTagsRequestDevicesInner Dashboard { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

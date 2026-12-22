@@ -14,7 +14,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deleteoqlgeneratedmetric"></a>
 # **DeleteOqlGeneratedMetric**
-> OQLGeneratedMetric DeleteOqlGeneratedMetric (DisableAlertRequest disableAlertRequest)
+> OQLGeneratedMetric DeleteOqlGeneratedMetric (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete an OQL-generated metric
 
@@ -46,12 +46,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TurbineApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete an OQL-generated metric
-                OQLGeneratedMetric result = apiInstance.DeleteOqlGeneratedMetric(disableAlertRequest);
+                OQLGeneratedMetric result = apiInstance.DeleteOqlGeneratedMetric(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -72,7 +72,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete an OQL-generated metric
-    ApiResponse<OQLGeneratedMetric> response = apiInstance.DeleteOqlGeneratedMetricWithHttpInfo(disableAlertRequest);
+    ApiResponse<OQLGeneratedMetric> response = apiInstance.DeleteOqlGeneratedMetricWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -89,7 +89,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 
@@ -118,7 +118,7 @@ catch (ApiException e)
 
 <a id="deletescheduledquery"></a>
 # **DeleteScheduledQuery**
-> ScheduledQuery DeleteScheduledQuery (DisableAlertRequest disableAlertRequest)
+> ScheduledQuery DeleteScheduledQuery (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete a scheduled OQL query
 
@@ -150,12 +150,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TurbineApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete a scheduled OQL query
-                ScheduledQuery result = apiInstance.DeleteScheduledQuery(disableAlertRequest);
+                ScheduledQuery result = apiInstance.DeleteScheduledQuery(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -176,7 +176,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a scheduled OQL query
-    ApiResponse<ScheduledQuery> response = apiInstance.DeleteScheduledQueryWithHttpInfo(disableAlertRequest);
+    ApiResponse<ScheduledQuery> response = apiInstance.DeleteScheduledQueryWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -193,7 +193,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 

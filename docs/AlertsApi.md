@@ -10,7 +10,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="disablealert"></a>
 # **DisableAlert**
-> Alert DisableAlert (DisableAlertRequest disableAlertRequest)
+> Alert DisableAlert (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Disable a threshold alert
 
@@ -42,12 +42,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AlertsApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Disable a threshold alert
-                Alert result = apiInstance.DisableAlert(disableAlertRequest);
+                Alert result = apiInstance.DisableAlert(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -68,7 +68,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Disable a threshold alert
-    ApiResponse<Alert> response = apiInstance.DisableAlertWithHttpInfo(disableAlertRequest);
+    ApiResponse<Alert> response = apiInstance.DisableAlertWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -85,7 +85,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 

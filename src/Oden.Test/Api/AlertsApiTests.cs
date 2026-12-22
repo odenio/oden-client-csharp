@@ -61,8 +61,8 @@ namespace Oden.Test.Api
         public void DisableAlertTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DisableAlert(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DisableAlert(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<Alert>(response);
         }
 

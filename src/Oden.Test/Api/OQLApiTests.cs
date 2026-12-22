@@ -61,8 +61,8 @@ namespace Oden.Test.Api
         public void DeleteOqlMacroTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeleteOqlMacro(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeleteOqlMacro(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<OQLMacro>(response);
         }
 

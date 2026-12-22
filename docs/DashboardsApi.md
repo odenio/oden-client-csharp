@@ -17,7 +17,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="archivedashboard"></a>
 # **ArchiveDashboard**
-> Dashboard ArchiveDashboard (DisableAlertRequest disableAlertRequest)
+> Dashboard ArchiveDashboard (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Archive a dashboard
 
@@ -49,12 +49,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DashboardsApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Archive a dashboard
-                Dashboard result = apiInstance.ArchiveDashboard(disableAlertRequest);
+                Dashboard result = apiInstance.ArchiveDashboard(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -75,7 +75,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Archive a dashboard
-    ApiResponse<Dashboard> response = apiInstance.ArchiveDashboardWithHttpInfo(disableAlertRequest);
+    ApiResponse<Dashboard> response = apiInstance.ArchiveDashboardWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -92,7 +92,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 
@@ -436,7 +436,7 @@ catch (ApiException e)
 
 <a id="deletedashboardmodule"></a>
 # **DeleteDashboardModule**
-> DashboardModule DeleteDashboardModule (DisableAlertRequest disableAlertRequest)
+> DashboardModule DeleteDashboardModule (SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner)
 
 Delete an OQL dashboard module
 
@@ -468,12 +468,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DashboardsApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete an OQL dashboard module
-                DashboardModule result = apiInstance.DeleteDashboardModule(disableAlertRequest);
+                DashboardModule result = apiInstance.DeleteDashboardModule(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -494,7 +494,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete an OQL dashboard module
-    ApiResponse<DashboardModule> response = apiInstance.DeleteDashboardModuleWithHttpInfo(disableAlertRequest);
+    ApiResponse<DashboardModule> response = apiInstance.DeleteDashboardModuleWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -511,7 +511,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  |  |
 
 ### Return type
 

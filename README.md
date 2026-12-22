@@ -200,12 +200,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ActionSchemasApi(httpClient, config, httpClientHandler);
-            var disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+            var searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
 
             try
             {
                 // Delete an action schema
-                ActionSchema result = apiInstance.DeleteActionSchema(disableAlertRequest);
+                ActionSchema result = apiInstance.DeleteActionSchema(searchUnmappedTagsRequestDevicesInner);
                 Debug.WriteLine(result);
             }
             catch (ApiException e)
@@ -289,6 +289,7 @@ Class | Method | HTTP request | Description
 *MetricGroupsApi* | [**SetMetricGroupMappings**](docs/MetricGroupsApi.md#setmetricgroupmappings) | **POST** /v2/metric_group_mappings/set | Map metrics into metric groups
 *MetricsApi* | [**DeleteMetrics**](docs/MetricsApi.md#deletemetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 *MetricsApi* | [**SearchMetrics**](docs/MetricsApi.md#searchmetrics) | **POST** /v2/metrics/search | Search metrics on a line
+*MetricsApi* | [**SearchUnmappedTags**](docs/MetricsApi.md#searchunmappedtags) | **POST** /v2/unmapped_tag/search | Search the unmapped tags devices are streaming
 *MetricsApi* | [**SetMetrics**](docs/MetricsApi.md#setmetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 *OQLApi* | [**DeleteOqlMacro**](docs/OQLApi.md#deleteoqlmacro) | **POST** /v2/oql_macro/delete | Delete an OQL macro
 *OQLApi* | [**RestoreOqlMacroRevision**](docs/OQLApi.md#restoreoqlmacrorevision) | **POST** /v2/oql_macro_revision/restore | Restore an OQL macro to an earlier revision
@@ -403,7 +404,8 @@ Class | Method | HTTP request | Description
  - [Model.DeleteShiftGroupRequest](docs/DeleteShiftGroupRequest.md)
  - [Model.DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Model.Device](docs/Device.md)
- - [Model.DisableAlertRequest](docs/DisableAlertRequest.md)
+ - [Model.DeviceTags](docs/DeviceTags.md)
+ - [Model.DeviceTagsDevice](docs/DeviceTagsDevice.md)
  - [Model.Factory](docs/Factory.md)
  - [Model.GenericError](docs/GenericError.md)
  - [Model.GetDashboardRequest](docs/GetDashboardRequest.md)
@@ -484,6 +486,8 @@ Class | Method | HTTP request | Description
  - [Model.SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [Model.SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
+ - [Model.SearchUnmappedTagsRequest](docs/SearchUnmappedTagsRequest.md)
+ - [Model.SearchUnmappedTagsRequestDevicesInner](docs/SearchUnmappedTagsRequestDevicesInner.md)
  - [Model.SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [Model.SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [Model.SetAlertRequest](docs/SetAlertRequest.md)

@@ -61,8 +61,8 @@ namespace Oden.Test.Api
         public void ArchiveDashboardTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.ArchiveDashboard(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.ArchiveDashboard(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<Dashboard>(response);
         }
 
@@ -109,8 +109,8 @@ namespace Oden.Test.Api
         public void DeleteDashboardModuleTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //DisableAlertRequest disableAlertRequest = null;
-            //var response = instance.DeleteDashboardModule(disableAlertRequest);
+            //SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+            //var response = instance.DeleteDashboardModule(searchUnmappedTagsRequestDevicesInner);
             //Assert.IsType<DashboardModule>(response);
         }
 
