@@ -320,6 +320,9 @@ Class | Method | HTTP request | Description
 *ScrapYieldDataApi* | [**SetScrapCodes**](docs/ScrapYieldDataApi.md#setscrapcodes) | **POST** /v2/scrap_codes/set | Create scrap codes for a factory
 *ScrapYieldDataApi* | [**SetScrapYield**](docs/ScrapYieldDataApi.md#setscrapyield) | **POST** /v2/scrap_yield/set | Create or update a scrap/yield record
 *ScrapYieldDataApi* | [**SetScrapYieldSchema**](docs/ScrapYieldDataApi.md#setscrapyieldschema) | **POST** /v2/scrap_yield_schema/set | Create or update a factory's scrap/yield schema
+*ShiftsApi* | [**DeleteShiftGroup**](docs/ShiftsApi.md#deleteshiftgroup) | **POST** /v2/shift_group/delete | Delete a shift group and its shifts
+*ShiftsApi* | [**SearchShiftGroups**](docs/ShiftsApi.md#searchshiftgroups) | **POST** /v2/shift_group/search | Search shift groups by id, line, or factory
+*ShiftsApi* | [**SetShiftGroup**](docs/ShiftsApi.md#setshiftgroup) | **POST** /v2/shift_group/set | Create or update a shift group, its lines, and its shifts
 *StatesApi* | [**DeleteStateCategory**](docs/StatesApi.md#deletestatecategory) | **POST** /v2/state_category/delete | Delete a state category
 *StatesApi* | [**DeleteStateReasons**](docs/StatesApi.md#deletestatereasons) | **POST** /v2/state_reason/delete | Remove a state reason from one or more lines
 *StatesApi* | [**SearchStateCategories**](docs/StatesApi.md#searchstatecategories) | **POST** /v2/state_category/search | Search state categories
@@ -380,6 +383,8 @@ Class | Method | HTTP request | Description
  - [Model.DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [Model.DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [Model.DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [Model.DeleteShiftGroup200Response](docs/DeleteShiftGroup200Response.md)
+ - [Model.DeleteShiftGroupRequest](docs/DeleteShiftGroupRequest.md)
  - [Model.DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Model.Device](docs/Device.md)
  - [Model.DisableAlertRequest](docs/DisableAlertRequest.md)
@@ -456,6 +461,7 @@ Class | Method | HTTP request | Description
  - [Model.SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
  - [Model.SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [Model.SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [Model.SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
  - [Model.SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [Model.SetAlertRequest](docs/SetAlertRequest.md)
  - [Model.SetAlertRequestSubscriptions](docs/SetAlertRequestSubscriptions.md)
@@ -483,6 +489,8 @@ Class | Method | HTTP request | Description
  - [Model.SetScrapCodesRequest](docs/SetScrapCodesRequest.md)
  - [Model.SetScrapCodesRequestScrapCodesInner](docs/SetScrapCodesRequestScrapCodesInner.md)
  - [Model.SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
+ - [Model.Shift](docs/Shift.md)
+ - [Model.ShiftGroup](docs/ShiftGroup.md)
  - [Model.StateCategory](docs/StateCategory.md)
  - [Model.StateCategoryDetail](docs/StateCategoryDetail.md)
  - [Model.StateCategorySearch](docs/StateCategorySearch.md)

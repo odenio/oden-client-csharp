@@ -5999,6 +5999,310 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/shift_group/search:
+    post:
+      description: |
+        Returns shift groups with their lines and shifts. A shift group belongs
+        to a factory, lists the lines it applies to and the ISO weekdays it
+        covers (1 = Monday through 7 = Sunday), and contains shifts: named
+        blocks of time with a start hour and minute and a length in minutes,
+        in the factory's `timezone`.
+
+        Supply one of:
+        - `id`: one shift group.
+        - `line` (by `id`, or by `name` plus `factory`): the groups assigned
+          to that line.
+        - `factory` (by `id` or `name`): every group in the factory, including
+          groups assigned to no lines.
+
+        `name` narrows the result to an exact group name. Returns an empty
+        list when nothing matches (an unknown `id` is a 404).
+
+        Requires read access to the line, or to the factory.
+      operationId: search_shift_groups
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By factory:
+                summary: Every shift group in a factory
+                value:
+                  factory:
+                    name: Factory A
+              By line:
+                summary: Shift groups assigned to a line
+                value:
+                  line:
+                    name: Line 01
+                    factory:
+                      name: Factory A
+              By id:
+                summary: One shift group
+                value:
+                  id: 42
+            schema:
+              $ref: "#/components/schemas/search_shift_groups_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ShiftGroup"
+                type: array
+          description: "The matching shift groups, ordered by id."
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_409_response"
+          description: |
+            A {match: "unique"} was requested, but multiple entities matched the search parameters.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: "Search shift groups by id, line, or factory"
+      tags:
+      - Shifts
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/shift_group/set:
+    post:
+      description: |
+        Creates or updates a shift group in a factory, including the lines it
+        applies to and the shifts it contains. Omitted fields keep their
+        current value.
+
+        **Which group**: with `id`, that group is updated; `factory` may be
+        omitted, and if given must be the group's factory (a group cannot be
+        moved). Without `id`, `factory` is required and the group is found by
+        `name` in that factory: if one exists it is updated, otherwise a new
+        group is created, which needs `name` and `days`. Repeating a create is
+        therefore safe.
+
+        **lines**: when given, replaces the group's lines (an empty list
+        removes them all). Each entry is a line of the group's factory, by
+        `id` or `name`; other line fields are ignored.
+
+        **shifts**: when given, is the group's complete list of shifts. An
+        entry with `id`, or with the `name` of an existing shift of the group,
+        updates that shift (its omitted fields are kept); any other entry
+        creates a shift and needs `name`, `start_hour` and `length_minutes`.
+        Existing shifts not in the list are deleted, so `[]` removes them
+        all. Shift names must be unique within the group and at most one
+        shift may be `first_shift`.
+
+        `days` are ISO weekdays, 1 = Monday through 7 = Sunday. A line can
+        belong to at most one `primary` group, so a primary group cannot take
+        a line that is already in another primary group (400).
+
+        Renaming a group onto the name of another group in the same factory
+        is a 409.
+
+        Requires an organization admin token and write access to the factory
+        and to every line the group applies to before or after the change.
+      operationId: set_shift_group
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a two-shift weekday group on two lines
+                value:
+                  factory:
+                    name: Factory A
+                  name: Weekday Shifts
+                  days:
+                  - 1
+                  - 2
+                  - 3
+                  - 4
+                  - 5
+                  primary: true
+                  lines:
+                  - name: Line 01
+                  - name: Line 02
+                  shifts:
+                  - name: Day
+                    start_hour: 6
+                    length_minutes: 720
+                    first_shift: true
+                  - name: Night
+                    start_hour: 18
+                    length_minutes: 720
+              Reassign lines:
+                summary: Replace the lines of an existing group
+                value:
+                  id: 42
+                  lines:
+                  - id: 0b6c4c1e-8f2d-4c55-a1f5-3f0d9a7e2c11
+              Move a shift:
+                summary: "Start the Day shift at 07:00, keeping the other shifts"
+                value:
+                  id: 42
+                  shifts:
+                  - name: Day
+                    start_hour: 7
+                  - name: Night
+            schema:
+              $ref: "#/components/schemas/ShiftGroup"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftGroup"
+          description: The shift group after set.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: "Create or update a shift group, its lines, and its shifts"
+      tags:
+      - Shifts
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: false
+        openWorldHint: false
+  /v2/shift_group/delete:
+    post:
+      description: |
+        Permanently deletes the shift group with `id`, together with its
+        shifts. Its lines no longer have those shifts. Not reversible; find
+        the id with `search_shift_groups`.
+
+        Requires an organization admin token and write access to the group's
+        factory and lines.
+      operationId: delete_shift_group
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete shift group 42
+                value:
+                  id: 42
+            schema:
+              $ref: "#/components/schemas/delete_shift_group_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/delete_shift_group_200_response"
+          description: The shift group was deleted.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Delete a shift group and its shifts
+      tags:
+      - Shifts
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/scrap_yield_schema/search:
     post:
       description: |
@@ -11571,6 +11875,156 @@ components:
         match:
           $ref: "#/components/schemas/Match"
       type: object
+    ShiftGroup:
+      description: |
+        A shift group: a factory's set of shifts for the ISO weekdays in
+        `days`, applied to the lines in `lines`. As a `set_shift_group` body,
+        `id` selects the group to update; without `id` the group is found by
+        `name` in `factory`, or created (`name` and `days` required). Omitted
+        fields are kept.
+      example:
+        id: 0
+        name: name
+        description: description
+        factory:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
+          match: unique
+        days:
+        - 6
+        - 6
+        lines:
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          factory:
+            id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            name: name
+            secondary_name: secondary_name
+            timezone: timezone
+            organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+            visible: true
+            match: unique
+          visible: true
+          workflow_runs: "false"
+          workflow_batches: null
+          workflow_states: null
+          match: null
+        primary: true
+        timezone: timezone
+        shifts:
+        - id: 1
+          name: name
+          description: description
+          start_hour: 13
+          start_minute: 33
+          length_minutes: 1
+          first_shift: true
+        - id: 1
+          name: name
+          description: description
+          start_hour: 13
+          start_minute: 33
+          length_minutes: 1
+          first_shift: true
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
+        days:
+          description: "ISO weekdays, 1 = Monday through 7 = Sunday. At least one."
+          items:
+            type: integer
+          type: array
+        lines:
+          description: |
+            Lines of the group's factory the group applies to, each by `id`
+            or `name`. On set, replaces the group's current lines.
+          items:
+            $ref: "#/components/schemas/Line"
+          type: array
+        primary:
+          description: Whether this is the primary shift group of its lines. Defaults
+            to false on create.
+          type: boolean
+        timezone:
+          description: "The factory's timezone, in which shift times are expressed."
+          readOnly: true
+          type: string
+        shifts:
+          description: |
+            The group's shifts, ordered by id. On set, the complete list;
+            existing shifts not listed are deleted.
+          items:
+            $ref: "#/components/schemas/Shift"
+          type: array
+      type: object
+    Shift:
+      description: |
+        A shift, a named block of time inside a shift group. In a
+        `set_shift_group` request an entry matches an existing shift of the
+        group by `id`, else by `name`, and a match keeps the fields you omit.
+        A new shift needs `name`, `start_hour` and `length_minutes`.
+      example:
+        id: 1
+        name: name
+        description: description
+        start_hour: 13
+        start_minute: 33
+        length_minutes: 1
+        first_shift: true
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        start_hour:
+          description: "Hour of day the shift starts, in the factory's timezone."
+          maximum: 23
+          minimum: 0
+          type: integer
+        start_minute:
+          description: Minute of the hour the shift starts. Defaults to 0 for a new
+            shift.
+          maximum: 59
+          minimum: 0
+          type: integer
+        length_minutes:
+          description: Duration of the shift in minutes.
+          minimum: 1
+          type: integer
+        first_shift:
+          description: Whether this is the first shift of the day. At most one per
+            group; defaults to false for a new shift.
+          type: boolean
+      type: object
     QualityTest:
       description: |
         An object representing a QA test for a line for a particular run or batch interval.
@@ -14061,6 +14515,36 @@ components:
       required:
       - data
       - interval
+      type: object
+    search_shift_groups_request:
+      description: |
+        Shift group search. Supply `id`, `line`, or `factory`; `name`
+        narrows the result.
+      properties:
+        id:
+          type: integer
+        line:
+          $ref: "#/components/schemas/Line"
+        factory:
+          $ref: "#/components/schemas/Factory"
+        name:
+          type: string
+      type: object
+    delete_shift_group_request:
+      description: Identifies the shift group to delete.
+      properties:
+        id:
+          type: integer
+      required:
+      - id
+      type: object
+    delete_shift_group_200_response:
+      description: The id of the deleted shift group.
+      example:
+        id: 0
+      properties:
+        id:
+          type: integer
       type: object
     search_scrap_codes_request:
       description: Filters for a factory's scrap codes. `factory` is required.

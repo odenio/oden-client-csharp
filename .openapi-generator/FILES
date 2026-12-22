@@ -40,6 +40,8 @@ docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
+docs/DeleteShiftGroup200Response.md
+docs/DeleteShiftGroupRequest.md
 docs/DeleteStateReasonsRequest.md
 docs/Device.md
 docs/DisableAlertRequest.md
@@ -129,6 +131,7 @@ docs/SearchScheduledQueriesRequest.md
 docs/SearchScheduledQueryTasksRequest.md
 docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
+docs/SearchShiftGroupsRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetAlertRequest.md
 docs/SetAlertRequestSubscriptions.md
@@ -156,6 +159,9 @@ docs/SetProcessAiConfigRequest.md
 docs/SetScrapCodesRequest.md
 docs/SetScrapCodesRequestScrapCodesInner.md
 docs/SetScrapYieldRequest.md
+docs/Shift.md
+docs/ShiftGroup.md
+docs/ShiftsApi.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
 docs/StateCategorySearch.md
@@ -196,6 +202,7 @@ src/Oden.Test/Api/ProductMappingsApiTests.cs
 src/Oden.Test/Api/ProductsApiTests.cs
 src/Oden.Test/Api/QualityTestApiTests.cs
 src/Oden.Test/Api/ScrapYieldDataApiTests.cs
+src/Oden.Test/Api/ShiftsApiTests.cs
 src/Oden.Test/Api/StatesApiTests.cs
 src/Oden.Test/Api/TargetsApiTests.cs
 src/Oden.Test/Api/TurbineApiTests.cs
@@ -233,6 +240,8 @@ src/Oden.Test/Model/DeleteCalculatedMetricRequestTests.cs
 src/Oden.Test/Model/DeleteMetricGroupRequestTests.cs
 src/Oden.Test/Model/DeleteMetricIntervalTypeMappingRequestTests.cs
 src/Oden.Test/Model/DeleteMetricsRequestTests.cs
+src/Oden.Test/Model/DeleteShiftGroup200ResponseTests.cs
+src/Oden.Test/Model/DeleteShiftGroupRequestTests.cs
 src/Oden.Test/Model/DeleteStateReasonsRequestTests.cs
 src/Oden.Test/Model/DeviceTests.cs
 src/Oden.Test/Model/DisableAlertRequestTests.cs
@@ -309,6 +318,7 @@ src/Oden.Test/Model/SearchScheduledQueriesRequestTests.cs
 src/Oden.Test/Model/SearchScheduledQueryTasksRequestTests.cs
 src/Oden.Test/Model/SearchScrapCodesRequestTests.cs
 src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
+src/Oden.Test/Model/SearchShiftGroupsRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
 src/Oden.Test/Model/SetAlertRequestSubscriptionsTests.cs
 src/Oden.Test/Model/SetAlertRequestTests.cs
@@ -336,6 +346,8 @@ src/Oden.Test/Model/SetProcessAiConfigRequestTests.cs
 src/Oden.Test/Model/SetScrapCodesRequestScrapCodesInnerTests.cs
 src/Oden.Test/Model/SetScrapCodesRequestTests.cs
 src/Oden.Test/Model/SetScrapYieldRequestTests.cs
+src/Oden.Test/Model/ShiftGroupTests.cs
+src/Oden.Test/Model/ShiftTests.cs
 src/Oden.Test/Model/StateCategoryDetailTests.cs
 src/Oden.Test/Model/StateCategorySearchTests.cs
 src/Oden.Test/Model/StateCategorySetTests.cs
@@ -372,6 +384,7 @@ src/Oden/Api/ProductMappingsApi.cs
 src/Oden/Api/ProductsApi.cs
 src/Oden/Api/QualityTestApi.cs
 src/Oden/Api/ScrapYieldDataApi.cs
+src/Oden/Api/ShiftsApi.cs
 src/Oden/Api/StatesApi.cs
 src/Oden/Api/TargetsApi.cs
 src/Oden/Api/TurbineApi.cs
@@ -427,6 +440,8 @@ src/Oden/Model/DeleteCalculatedMetricRequest.cs
 src/Oden/Model/DeleteMetricGroupRequest.cs
 src/Oden/Model/DeleteMetricIntervalTypeMappingRequest.cs
 src/Oden/Model/DeleteMetricsRequest.cs
+src/Oden/Model/DeleteShiftGroup200Response.cs
+src/Oden/Model/DeleteShiftGroupRequest.cs
 src/Oden/Model/DeleteStateReasonsRequest.cs
 src/Oden/Model/Device.cs
 src/Oden/Model/DisableAlertRequest.cs
@@ -503,6 +518,7 @@ src/Oden/Model/SearchScheduledQueriesRequest.cs
 src/Oden/Model/SearchScheduledQueryTasksRequest.cs
 src/Oden/Model/SearchScrapCodesRequest.cs
 src/Oden/Model/SearchScrapYieldRequest.cs
+src/Oden/Model/SearchShiftGroupsRequest.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
 src/Oden/Model/SetAlertRequest.cs
 src/Oden/Model/SetAlertRequestSubscriptions.cs
@@ -530,6 +546,8 @@ src/Oden/Model/SetProcessAiConfigRequest.cs
 src/Oden/Model/SetScrapCodesRequest.cs
 src/Oden/Model/SetScrapCodesRequestScrapCodesInner.cs
 src/Oden/Model/SetScrapYieldRequest.cs
+src/Oden/Model/Shift.cs
+src/Oden/Model/ShiftGroup.cs
 src/Oden/Model/StateCategory.cs
 src/Oden/Model/StateCategoryDetail.cs
 src/Oden/Model/StateCategorySearch.cs
