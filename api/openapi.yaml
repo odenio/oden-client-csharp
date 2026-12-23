@@ -5241,9 +5241,8 @@ paths:
 
         Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed.
         A line may appear only once. If the interval type has never been used on a line's factory, it is
-        registered on that factory first (that requires the type to already be registered on another factory of
-        the organization; types that exist only through `set_interval_type` cannot be configured per line yet
-        and return 400). All changes are applied in one transaction.
+        registered on that factory first (400 if another interval type in the organization has the same name and
+        the type cannot be told apart from it). All changes are applied in one transaction.
 
         Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write
         permission on every listed line. Returns one entry per requested line, in request order, with the
@@ -8897,7 +8896,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/GenericError"
           description: |
-            The request is valid, but the data it needs is not available yet.
+            The request is valid, but cannot be carried out in the current state: the data it needs is not available yet, or the entity is still in use.
         "429":
           content:
             application/json:
@@ -9084,8 +9083,9 @@ paths:
     post:
       description: |
         Deletes a macro by `id` (required) and returns it as it was before deletion.
-        Page Builder components, dashboards and scheduled queries that reference the
-        macro stop working. The revision history is kept, and
+        A macro that is still in use, for example by a page, an app, a scheduled query
+        or an OQL-generated metric, is not deleted: the call returns a 412 that says
+        what uses it. Remove those uses first. The revision history is kept, and
         `search_oql_macro_revisions` still lists it. Deleting an already deleted
         macro, or another organization's macro, is a 404.
 
@@ -9129,6 +9129,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/GenericError"
           description: Entity not found
+        "412":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The request is valid, but cannot be carried out in the current state: the data it needs is not available yet, or the entity is still in use.
         "500":
           content:
             application/json:
@@ -12263,7 +12270,7 @@ components:
           schema:
             $ref: "#/components/schemas/GenericError"
       description: |
-        The request is valid, but the data it needs is not available yet.
+        The request is valid, but cannot be carried out in the current state: the data it needs is not available yet, or the entity is still in use.
     ServiceUnavailableError:
       content:
         application/json:
@@ -15881,10 +15888,12 @@ components:
           type: string
         port:
           format: int64
+          maximum: 65535
           minimum: 0
           type: integer
         batch_size:
           format: int64
+          maximum: 2147483647
           minimum: 0
           type: integer
         customer_slug:
@@ -15916,6 +15925,7 @@ components:
           items:
             $ref: "#/components/schemas/search_unmapped_tags_request_devices_inner"
           maxItems: 100
+          minItems: 1
           type: array
       type: object
     search_calculated_metrics_request:

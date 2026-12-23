@@ -142,10 +142,22 @@ namespace Oden.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Port (long) maximum
+            if (this.Port > (long)65535)
+            {
+                yield return new ValidationResult("Invalid value for Port, must be a value less than or equal to 65535.", new [] { "Port" });
+            }
+
             // Port (long) minimum
             if (this.Port < (long)0)
             {
                 yield return new ValidationResult("Invalid value for Port, must be a value greater than or equal to 0.", new [] { "Port" });
+            }
+
+            // BatchSize (long) maximum
+            if (this.BatchSize > (long)2147483647)
+            {
+                yield return new ValidationResult("Invalid value for BatchSize, must be a value less than or equal to 2147483647.", new [] { "BatchSize" });
             }
 
             // BatchSize (long) minimum
