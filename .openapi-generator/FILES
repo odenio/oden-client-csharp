@@ -24,6 +24,8 @@ docs/CalculatedMetricsApi.md
 docs/CloneDashboardRequest.md
 docs/CreateDashboardModuleRequest.md
 docs/CreateDashboardRequest.md
+docs/CreateFactoryUserRequest.md
+docs/CreateUserRequest.md
 docs/CustomMetadata.md
 docs/Dashboard.md
 docs/DashboardColumnSpec.md
@@ -48,6 +50,7 @@ docs/DeleteMetricsRequest.md
 docs/DeleteShiftGroup200Response.md
 docs/DeleteShiftGroupRequest.md
 docs/DeleteStateReasonsRequest.md
+docs/DeleteUser200Response.md
 docs/Device.md
 docs/DeviceTags.md
 docs/DeviceTagsDevice.md
@@ -147,6 +150,7 @@ docs/SearchScrapYieldRequest.md
 docs/SearchShiftGroupsRequest.md
 docs/SearchUnmappedTagsRequest.md
 docs/SearchUnmappedTagsRequestDevicesInner.md
+docs/SearchUsersRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetActionSchemaRequest.md
 docs/SetAlertRequest.md
@@ -196,7 +200,13 @@ docs/TurbineApi.md
 docs/Unit.md
 docs/UpdateDashboardModuleRequest.md
 docs/UpdateDashboardRequest.md
+docs/UpdateFactoryUserRequest.md
 docs/UpdateStateReasonsRequest.md
+docs/UpdateUserRequest.md
+docs/User.md
+docs/UserTeam.md
+docs/UserType.md
+docs/UsersApi.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
 docs/WindowedMetricTemplateFunction.md
@@ -225,6 +235,7 @@ src/Oden.Test/Api/ShiftsApiTests.cs
 src/Oden.Test/Api/StatesApiTests.cs
 src/Oden.Test/Api/TargetsApiTests.cs
 src/Oden.Test/Api/TurbineApiTests.cs
+src/Oden.Test/Api/UsersApiTests.cs
 src/Oden.Test/Api/WindowedMetricsApiTests.cs
 src/Oden.Test/Model/ActionSchemaRevisionTests.cs
 src/Oden.Test/Model/ActionSchemaTests.cs
@@ -243,6 +254,8 @@ src/Oden.Test/Model/CalculatedMetricTests.cs
 src/Oden.Test/Model/CloneDashboardRequestTests.cs
 src/Oden.Test/Model/CreateDashboardModuleRequestTests.cs
 src/Oden.Test/Model/CreateDashboardRequestTests.cs
+src/Oden.Test/Model/CreateFactoryUserRequestTests.cs
+src/Oden.Test/Model/CreateUserRequestTests.cs
 src/Oden.Test/Model/CustomMetadataTests.cs
 src/Oden.Test/Model/DashboardColumnSpecTests.cs
 src/Oden.Test/Model/DashboardExecuteFiltersCustomIntervalsInnerTests.cs
@@ -266,6 +279,7 @@ src/Oden.Test/Model/DeleteMetricsRequestTests.cs
 src/Oden.Test/Model/DeleteShiftGroup200ResponseTests.cs
 src/Oden.Test/Model/DeleteShiftGroupRequestTests.cs
 src/Oden.Test/Model/DeleteStateReasonsRequestTests.cs
+src/Oden.Test/Model/DeleteUser200ResponseTests.cs
 src/Oden.Test/Model/DeviceTagsDeviceTests.cs
 src/Oden.Test/Model/DeviceTagsTests.cs
 src/Oden.Test/Model/DeviceTests.cs
@@ -351,6 +365,7 @@ src/Oden.Test/Model/SearchScrapYieldRequestTests.cs
 src/Oden.Test/Model/SearchShiftGroupsRequestTests.cs
 src/Oden.Test/Model/SearchUnmappedTagsRequestDevicesInnerTests.cs
 src/Oden.Test/Model/SearchUnmappedTagsRequestTests.cs
+src/Oden.Test/Model/SearchUsersRequestTests.cs
 src/Oden.Test/Model/SearchWindowedMetricTemplateFunctionsRequestTests.cs
 src/Oden.Test/Model/SetActionSchemaRequestTests.cs
 src/Oden.Test/Model/SetAlertRequestSubscriptionsTests.cs
@@ -396,7 +411,12 @@ src/Oden.Test/Model/TargetTests.cs
 src/Oden.Test/Model/UnitTests.cs
 src/Oden.Test/Model/UpdateDashboardModuleRequestTests.cs
 src/Oden.Test/Model/UpdateDashboardRequestTests.cs
+src/Oden.Test/Model/UpdateFactoryUserRequestTests.cs
 src/Oden.Test/Model/UpdateStateReasonsRequestTests.cs
+src/Oden.Test/Model/UpdateUserRequestTests.cs
+src/Oden.Test/Model/UserTeamTests.cs
+src/Oden.Test/Model/UserTests.cs
+src/Oden.Test/Model/UserTypeTests.cs
 src/Oden.Test/Model/WindowedMetricSourceMetricsInnerTests.cs
 src/Oden.Test/Model/WindowedMetricTemplateFunctionTests.cs
 src/Oden.Test/Model/WindowedMetricTests.cs
@@ -424,6 +444,7 @@ src/Oden/Api/ShiftsApi.cs
 src/Oden/Api/StatesApi.cs
 src/Oden/Api/TargetsApi.cs
 src/Oden/Api/TurbineApi.cs
+src/Oden/Api/UsersApi.cs
 src/Oden/Api/WindowedMetricsApi.cs
 src/Oden/Client/ApiClient.cs
 src/Oden/Client/ApiException.cs
@@ -460,6 +481,8 @@ src/Oden/Model/CalculatedMetric.cs
 src/Oden/Model/CloneDashboardRequest.cs
 src/Oden/Model/CreateDashboardModuleRequest.cs
 src/Oden/Model/CreateDashboardRequest.cs
+src/Oden/Model/CreateFactoryUserRequest.cs
+src/Oden/Model/CreateUserRequest.cs
 src/Oden/Model/CustomMetadata.cs
 src/Oden/Model/Dashboard.cs
 src/Oden/Model/DashboardColumnSpec.cs
@@ -483,6 +506,7 @@ src/Oden/Model/DeleteMetricsRequest.cs
 src/Oden/Model/DeleteShiftGroup200Response.cs
 src/Oden/Model/DeleteShiftGroupRequest.cs
 src/Oden/Model/DeleteStateReasonsRequest.cs
+src/Oden/Model/DeleteUser200Response.cs
 src/Oden/Model/Device.cs
 src/Oden/Model/DeviceTags.cs
 src/Oden/Model/DeviceTagsDevice.cs
@@ -568,6 +592,7 @@ src/Oden/Model/SearchScrapYieldRequest.cs
 src/Oden/Model/SearchShiftGroupsRequest.cs
 src/Oden/Model/SearchUnmappedTagsRequest.cs
 src/Oden/Model/SearchUnmappedTagsRequestDevicesInner.cs
+src/Oden/Model/SearchUsersRequest.cs
 src/Oden/Model/SearchWindowedMetricTemplateFunctionsRequest.cs
 src/Oden/Model/SetActionSchemaRequest.cs
 src/Oden/Model/SetAlertRequest.cs
@@ -613,7 +638,12 @@ src/Oden/Model/Target.cs
 src/Oden/Model/Unit.cs
 src/Oden/Model/UpdateDashboardModuleRequest.cs
 src/Oden/Model/UpdateDashboardRequest.cs
+src/Oden/Model/UpdateFactoryUserRequest.cs
 src/Oden/Model/UpdateStateReasonsRequest.cs
+src/Oden/Model/UpdateUserRequest.cs
+src/Oden/Model/User.cs
+src/Oden/Model/UserTeam.cs
+src/Oden/Model/UserType.cs
 src/Oden/Model/WindowedMetric.cs
 src/Oden/Model/WindowedMetricSourceMetricsInner.cs
 src/Oden/Model/WindowedMetricTemplateFunction.cs

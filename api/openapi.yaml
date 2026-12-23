@@ -6723,6 +6723,575 @@ paths:
         destructiveHint: true
         idempotentHint: true
         openWorldHint: false
+  /v2/user/search:
+    post:
+      description: |
+        Returns your organization's active users, ordered by username, with their
+        type, organization admin status and teams. With no filters it returns
+        every user.
+
+        User types are `default` (a person who signs in to Oden), and `operator`
+        and `monitor` (a login shared by a factory's shop floor screens).
+
+        `username` matches the whole username, ignoring case. An unknown `id` is a
+        404; any other search with no match returns an empty list. The factory of
+        an operator or monitor user is not returned.
+
+        Requires an organization admin token.
+      operationId: search_users
+      requestBody:
+        content:
+          application/json:
+            examples:
+              All users:
+                summary: Every user in the organization
+                value: {}
+              By username:
+                summary: One user by username
+                value:
+                  username: jane@example.com
+              Admins:
+                summary: The organization's admins
+                value:
+                  org_admin: true
+            schema:
+              $ref: "#/components/schemas/search_users_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/User"
+                type: array
+          description: The matching users.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Search the users of your organization
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: true
+        openWorldHint: false
+  /v2/user/create:
+    post:
+      description: |
+        Creates a user in your organization who signs in to Oden with their own
+        email address, and emails them an invite to activate their account. No
+        email is sent when their email domain signs in through your organization's
+        SSO.
+
+        `username` must be an email address, and one already in use is a 409.
+        Set `org_admin` to make the user an organization admin, who can manage
+        users and change configuration for the whole organization. It defaults to
+        false.
+
+        Creating a user who was deleted earlier restores them with their previous
+        id and teams. Their organization admin status is set by this request.
+
+        For a shared operator or monitor login, use `create_factory_user`.
+
+        Requires an organization admin token.
+      operationId: create_user
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create a user
+                value:
+                  username: jane@example.com
+            schema:
+              $ref: "#/components/schemas/create_user_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+          description: The new user.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create a user and email them an invite
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: false
+        openWorldHint: true
+  /v2/user/update:
+    post:
+      description: |
+        Sets whether the user with `id` is an organization admin. Organization
+        admins can manage users and change configuration for the whole
+        organization. Only `default` users can be admins.
+
+        You cannot remove your own admin status (403).
+
+        Requires an organization admin token.
+      operationId: update_user
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Grant:
+                summary: Make a user an organization admin
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  org_admin: true
+            schema:
+              $ref: "#/components/schemas/update_user_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+          description: The user after the update.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Grant or remove a user's organization admin status
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/user/delete:
+    post:
+      description: |
+        Deletes the user with `id`, of any type, and their login, so they can no
+        longer sign in. The login of a user who signs in through SSO belongs to
+        your identity provider and is not deleted, but it no longer gives access
+        to Oden.
+
+        A 503 means the delete did not finish; send the same request again. You
+        cannot delete your own user (403).
+
+        Requires an organization admin token.
+      operationId: delete_user
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Delete a user
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+            schema:
+              $ref: "#/components/schemas/search_unmapped_tags_request_devices_inner"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/delete_user_200_response"
+          description: The user was deleted.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: The request did not finish. Send it again.
+      summary: Delete a user
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
+  /v2/user_invite/resend:
+    post:
+      description: |
+        Sends a new invite to a user who has not activated their account yet, for
+        example because the first invite expired.
+
+        A user who has already activated is a 409, and should reset their password
+        instead. A user with no login is also a 409, and must be deleted and
+        created again. SSO, operator and monitor users have no invite (400).
+
+        Requires an organization admin token.
+      operationId: resend_user_invite
+      requestBody:
+        content:
+          application/json:
+            examples:
+              By id:
+                summary: Resend an invite
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+            schema:
+              $ref: "#/components/schemas/search_unmapped_tags_request_devices_inner"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/delete_user_200_response"
+          description: The invite was sent.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Email a user a new invite
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: false
+        openWorldHint: true
+  /v2/factory_user/create:
+    post:
+      description: |
+        Creates an operator or monitor user: a login shared by a factory's shop
+        floor screens rather than one person's account. You choose the password;
+        no email is sent, and the password is never returned.
+
+        `username` must have the form of an email address. `factory` is a factory
+        of your organization, by `id` or `name`. A username already used in that
+        factory is a 400.
+
+        After a 500, check `search_users` before trying again: the user can exist
+        without a working login, in which case delete it and create it again.
+
+        Requires an organization admin token.
+      operationId: create_factory_user
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Create:
+                summary: Create an operator login
+                value:
+                  type: operator
+                  username: factory-a-operator@example.com
+                  password: a-long-unique-password
+                  factory:
+                    name: Factory A
+            schema:
+              $ref: "#/components/schemas/create_factory_user_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+          description: The new user.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: Create an operator or monitor login for a factory
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: false
+        idempotentHint: false
+        openWorldHint: false
+  /v2/factory_user/update:
+    post:
+      description: |
+        Updates the operator or monitor user with `id`. Fields you omit keep their
+        current value, and at least one is required. Changing the password affects
+        every screen that uses this login. The password is never returned.
+
+        `factory` is a factory of the user's organization, by `id` or `name`.
+
+        Requires an organization admin token.
+      operationId: update_factory_user
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Reset password:
+                summary: Set a new password
+                value:
+                  id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  password: a-long-unique-password
+            schema:
+              $ref: "#/components/schemas/update_factory_user_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+          description: The user after the update. `factory` is only set when the request
+            changed it.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_400_response"
+          description: |
+            The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed "Unimplemented:").
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: User has provided either no credentials or invalid credentials
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            User has provided valid credentials but is not authorized to access the entity
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: Entity not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenericError"
+          description: |
+            The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/search_lines_500_response"
+          description: |
+            An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.
+      summary: "Change the username, password or factory of an operator or monitor\
+        \ login"
+      tags:
+      - Users
+      x-mcp-annotations:
+        readOnlyHint: false
+        destructiveHint: true
+        idempotentHint: true
+        openWorldHint: false
   /v2/shift_group/search:
     post:
       description: |
@@ -11695,6 +12264,12 @@ components:
             $ref: "#/components/schemas/GenericError"
       description: |
         The request is valid, but the data it needs is not available yet.
+    ServiceUnavailableError:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GenericError"
+      description: The request did not finish. Send it again.
     TooManyRequestsError:
       content:
         application/json:
@@ -13090,6 +13665,78 @@ components:
           type: string
         match:
           $ref: "#/components/schemas/Match"
+      type: object
+    UserType:
+      description: |
+        `default` is a person who signs in to Oden. `operator` and `monitor`
+        are logins shared by a factory's shop floor screens.
+      enum:
+      - default
+      - operator
+      - monitor
+      type: string
+      x-enum-varnames:
+      - UserTypeDefault
+      - UserTypeOperator
+      - UserTypeMonitor
+    User:
+      description: A user of an organization.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        username: username
+        type: default
+        org_admin: true
+        teams:
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+        factory:
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          name: name
+          secondary_name: secondary_name
+          timezone: timezone
+          organization_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          visible: true
+          match: unique
+      properties:
+        id:
+          format: uuid
+          type: string
+        username:
+          type: string
+        type:
+          $ref: "#/components/schemas/UserType"
+        org_admin:
+          description: Whether the user is an organization admin.
+          type: boolean
+        teams:
+          description: The teams the user is in. Not returned when creating a user.
+          items:
+            $ref: "#/components/schemas/UserTeam"
+          type: array
+        factory:
+          $ref: "#/components/schemas/Factory"
+      required:
+      - id
+      - org_admin
+      - type
+      - username
+      type: object
+    UserTeam:
+      description: A team a user is in.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        name: name
+      properties:
+        id:
+          format: uuid
+          type: string
+        name:
+          type: string
+      required:
+      - id
+      - name
       type: object
     ShiftGroup:
       description: |
@@ -16085,6 +16732,94 @@ components:
       - data
       - interval
       type: object
+    search_users_request:
+      description: User search. All filters are optional and combine.
+      properties:
+        id:
+          format: uuid
+          type: string
+        username:
+          type: string
+        type:
+          $ref: "#/components/schemas/UserType"
+        org_admin:
+          type: boolean
+      type: object
+    create_user_request:
+      description: The user to create.
+      properties:
+        username:
+          description: The user's email address.
+          type: string
+        org_admin:
+          default: false
+          type: boolean
+      required:
+      - username
+      type: object
+    update_user_request:
+      description: The user to update and their new admin status.
+      properties:
+        id:
+          format: uuid
+          type: string
+        org_admin:
+          type: boolean
+          x-go-type: '*bool'
+      required:
+      - id
+      - org_admin
+      type: object
+    delete_user_200_response:
+      description: The id of the user.
+      example:
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        id:
+          format: uuid
+          type: string
+      type: object
+    create_factory_user_request:
+      description: The operator or monitor user to create.
+      properties:
+        type:
+          enum:
+          - operator
+          - monitor
+          type: string
+          x-enum-varnames:
+          - FactoryUserTypeOperator
+          - FactoryUserTypeMonitor
+        username:
+          type: string
+        password:
+          format: password
+          type: string
+        factory:
+          $ref: "#/components/schemas/Factory"
+      required:
+      - factory
+      - password
+      - type
+      - username
+      type: object
+    update_factory_user_request:
+      description: The operator or monitor user to update.
+      properties:
+        id:
+          format: uuid
+          type: string
+        username:
+          type: string
+        password:
+          format: password
+          type: string
+          writeOnly: true
+        factory:
+          $ref: "#/components/schemas/Factory"
+      required:
+      - id
+      type: object
     search_shift_groups_request:
       description: |
         Shift group search. Supply `id`, `line`, or `factory`; `name`
@@ -16950,6 +17685,11 @@ x-mcp-annotation-presets:
     destructiveHint: false
     idempotentHint: false
     openWorldHint: false
+  create-event:
+    readOnlyHint: false
+    destructiveHint: false
+    idempotentHint: false
+    openWorldHint: true
   overwrite:
     readOnlyHint: false
     destructiveHint: true
